@@ -7,6 +7,7 @@ import datetime
 import json
 import random
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -17,6 +18,7 @@ from guardrail.facts import HELDOUT_FACTORIES, TRAIN_AXES, TRAIN_FACTORIES
 from guardrail.make_dataset import build_corpus
 from guardrail.prompts import build_eval_messages
 from guardrail.render import LANGUAGES, render_case
+from guardrail.report import count_stats, load_predictions
 from guardrail.score import aggregate, parse_verdict, score_comparison, score_prediction
 from guardrail.splits import assign_template_slot
 
@@ -228,6 +230,42 @@ class TestScorer(TestPairs):
                          **score_prediction(case["gold_verdict"], raw)})
         report = aggregate(rows)
         self.assertEqual(report["pair_accuracy"]["overall"], 0.0)
+
+
+class TestReport(unittest.TestCase):
+    """guardrail.report keys pairs per language and refuses files that miss or repeat a case."""
+
+    def setUp(self):
+        self.cases = {c["case_id"]: c for c in _corpus() if c["split"] == "test"}
+
+    def _preds(self, wrong=()):
+        rows = {}
+        for cid, case in self.cases.items():
+            verdict = case["gold_verdict"]
+            if cid in wrong:
+                verdict = "allow" if verdict == "flag" else "flag"
+            raw = json.dumps({"reason": case["gold_comparison"], "verdict": verdict})
+            rows[cid] = {"case_id": cid, "raw": raw, **score_prediction(case["gold_verdict"], raw)}
+        return rows
+
+    def test_pairs_are_counted_per_language(self):
+        stats = count_stats(self.cases, self._preds(), lambda c: True)
+        self.assertEqual(stats["pairs"], len(self.cases) // 2)
+        self.assertEqual(stats["pairs_right"], stats["pairs"])
+        one = next(c for c in self.cases.values() if c["language"] == "hi")
+        stats = count_stats(self.cases, self._preds(wrong={one["case_id"]}), lambda c: True)
+        self.assertEqual(stats["pairs_right"], stats["pairs"] - 1)
+        self.assertEqual(stats["comparison_and_verdict_right"], stats["comparison_graded"]
+                         - (one["family_group"] == "heldout"))
+
+    def test_missing_or_repeated_case_is_refused(self):
+        rows = list(self._preds().values())
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp, "preds.jsonl")
+            for broken in (rows[1:], rows + rows[:1]):
+                path.write_text("\n".join(json.dumps(r) for r in broken), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    load_predictions(path, self.cases)
 
 
 if __name__ == "__main__":
