@@ -72,8 +72,15 @@ def upload_dataset(train_jsonl: bytes, filename: str = "train.jsonl") -> str:
 
 
 def _prepare_scratch() -> None:
+    """Create scratch dirs on the volume and point every temp-file user at them.
+    Modal can leave the temp dir on a read-only path, where whitehalo cannot
+    write its generated config."""
+    import tempfile
+
     for subdir in ("hf", "hf/datasets", "tmp", "checkpoints"):
         Path("/mnt/halo", subdir).mkdir(parents=True, exist_ok=True)
+    os.environ["TMPDIR"] = "/mnt/halo/tmp"
+    tempfile.tempdir = "/mnt/halo/tmp"
 
 
 @app.function(

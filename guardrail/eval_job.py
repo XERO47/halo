@@ -1,8 +1,11 @@
 """One-container eval job: boot vLLM, wait for health, evaluate, save, exit.
 
-Runs as a single Modal function, so exactly one GPU container exists while it
-runs and it terminates when the function returns. Results go to the volume and
-are echoed to the Modal log. Locally: `modal run guardrail/eval_job.py`.
+Exactly one GPU container exists while the function runs, and it terminates
+when the function returns. Predictions go to the volume; the summary echoes to
+the Modal log. Locally: `modal run guardrail/eval_job.py`.
+
+Code and cases load from the `guardrail-runs` volume (mounted at /mnt/halo: pkg/, cases.jsonl);
+the image adds nothing local, so builds stay cache-stable.
 """
 
 from __future__ import annotations
@@ -25,24 +28,32 @@ vllm_image = (
     )
     .entrypoint([])
     .run_commands(f"python3 -m pip install --no-cache-dir 'modal=={modal.__version__}'")
-    .env({"VLLM_SERVER_DEV_MODE": "0", "PYTHONPATH": "/root/guardrail_pkg"})
-    .add_local_dir(
-        Path(__file__).parent.parent.as_posix(),
-        remote_path="/root/guardrail_pkg",
-    )
+    .env({"VLLM_SERVER_DEV_MODE": "0"})
 )
 
-CASES_PATH = Path(__file__).parent / "_cases_payload.json"
+
+def _prepare_imports() -> None:
+    """Put the package copy on the volume (/mnt/halo/pkg/guardrail) on sys.path."""
+    import sys
+
+    if "/mnt/halo/pkg" not in sys.path:
+        sys.path.insert(0, "/mnt/halo/pkg")
 
 
-def _boot_vllm(adapter: bool) -> subprocess.Popen:
+def _load_cases(split: str, limit: int) -> list[dict]:
+    cases = [json.loads(line) for line in Path("/mnt/halo/cases.jsonl").read_text(encoding="utf-8").splitlines()]
+    selected = [c for c in cases if c["split"] == split]
+    return selected[:limit] if limit else selected
+
+
+def _boot_vllm(adapter_path: str) -> subprocess.Popen:
     args = [
         "vllm", "serve", "Qwen/Qwen3-4B-Instruct-2507",
         "--host", "0.0.0.0", "--port", "8000", "--max-model-len", "4096",
     ]
-    if adapter:
-        args += ["--enable-lora", "--lora-modules",
-                 "tuned=/mnt/halo/checkpoints/guardrail-lora-smoke/checkpoint-20"]
+    if adapter_path:
+        args += ["--enable-lora", "--max-lora-rank", "64",
+                 "--lora-modules", f"tuned=/mnt/halo/{adapter_path}"]
     return subprocess.Popen(args)
 
 
@@ -63,19 +74,17 @@ def _wait_health(minutes: float = 12.0) -> None:
     volumes={"/mnt/halo": volume},
     timeout=3 * 3600,
 )
-def evaluate(adapter: bool, split: str, limit: int, seed: int = 0) -> str:
+def evaluate(adapter_path: str, split: str, limit: int, seed: int = 0) -> str:
     """Serve, evaluate the requested cases, write predictions to the volume."""
+    _prepare_imports()
     from guardrail.prompts import build_eval_messages
-    from guardrail.score import score_prediction, aggregate
+    from guardrail.score import aggregate, score_prediction
 
-    cases = [json.loads(line) for line in CASES_PATH.read_text(encoding="utf-8").splitlines()]
-    cases = [c for c in cases if c["split"] == split][:limit] if limit else [
-        c for c in cases if c["split"] == split]
-
-    proc = _boot_vllm(adapter)
+    cases = _load_cases(split, limit)
+    proc = _boot_vllm(adapter_path)
     try:
         _wait_health()
-        model_name = "tuned" if adapter else "Qwen/Qwen3-4B-Instruct-2507"
+        model_name = "tuned" if adapter_path else "Qwen/Qwen3-4B-Instruct-2507"
         results = []
         for i, case in enumerate(cases):
             body = json.dumps({
@@ -100,7 +109,7 @@ def evaluate(adapter: bool, split: str, limit: int, seed: int = 0) -> str:
     finally:
         proc.terminate()
 
-    tag = f"{'tuned' if adapter else 'base'}-{split}"
+    tag = f"{'tuned' if adapter_path else 'base'}-{split}"
     out = Path("/mnt/halo/evals") / f"preds-{tag}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", encoding="utf-8") as fh:
@@ -108,11 +117,15 @@ def evaluate(adapter: bool, split: str, limit: int, seed: int = 0) -> str:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
     volume.commit()
     report = aggregate(results, "language")
-    summary = json.dumps({"out": str(out), "n": len(results), "by_language": report}, ensure_ascii=False, indent=1)
+    summary = json.dumps(
+        {"out": str(out), "n": len(results), "by_language": report},
+        ensure_ascii=False, indent=1,
+    )
     print(summary, flush=True)
     return summary
 
 
 @app.local_entrypoint()
-def main(adapter: bool = False, split: str = "val", limit: int = 60) -> None:
-    print(evaluate.remote(adapter=adapter, split=split, limit=limit))
+def main(adapter_path: str = "", split: str = "val", limit: int = 60) -> None:
+    """adapter_path is relative to the volume root, e.g. checkpoints/guardrail-lora-full."""
+    print(evaluate.remote(adapter_path=adapter_path, split=split, limit=limit))
