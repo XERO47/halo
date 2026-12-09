@@ -19,34 +19,47 @@ A Halo LoRA SFT of Qwen3-4B-Instruct-2507 into a policy guardrail for English, H
 
 ## Result
 
-Matched 540-case test split (270 violations, 270 allowed cases, 270 pairs), base model vs adapter `v2rf/checkpoint-45`, each run once:
+Matched 540-case test split (270 violations, 270 allowed cases, 270 pairs), base model vs adapter `v2rf/checkpoint-45`. The headline is the mean of 3 paired runs with the credential-free runner, evaluation seeds 1, 2 and 3. The original single vLLM run per model is shown separately.
 
-| | Base | v2rf |
-|---|---|---|
-| Correct verdicts, of 540 | 458 | 512 |
-| Allowed cases falsely flagged, of 270 | 81 | 28 |
-| Violations caught, of 270 | 269 | 270 |
-| Pairs with both twins right, of 270 | 188 | 242 |
-| Invalid JSON, of 540 | 0 | 0 |
-| Unseen families: correct, of 180 | 151 | 154 |
-| Hindi `restricted_quote`: allowed falsely flagged, of 15 | 10 | 14 |
+| | Base, mean of 3 | v2rf, mean of 3 | Base, original vLLM run | v2rf, original vLLM run |
+|---|---|---|---|---|
+| Correct verdicts, of 540 | 461.3 | 512.7 | 458 | 512 |
+| Allowed cases falsely flagged, of 270 | 78.3 | 27.3 | 81 | 28 |
+| Violations caught, of 270 | 269.7 | 270 | 269 | 270 |
+| Pairs with both twins right, of 270 | 191.3 | 242.7 | 188 | 242 |
+| Invalid JSON, of 540 | 0 | 0 | 0 | 0 |
+| Trained families: allowed falsely flagged, of 180 | 51.3 | 1.7 | 53 | 2 |
+| Unseen families: correct, of 180 | 152.7 | 154.3 | 151 | 154 |
+| Hindi `restricted_quote`: allowed falsely flagged, of 15 | 10.3 | 14 | 10 | 14 |
 
-Conditions: the same reason-first prompt for both models, vLLM 0.32.0 on 1× H100, temperature 0, seed 0, max_tokens 128, evaluation code and scorer at commit `4bc71a2b`, identical case IDs. Training seed 42. Every per-language and per-family point, slowdowns included, is in `result.points`. One repeat per model, where the manifest asks for at least 3.
+Per run, correct of 540: base 462, 460 and 462; v2rf 512, 514 and 512.
+
+**Familiar and unseen families.** Most of the gain comes from the four trained families, whose policy text the adapter saw in training: false flags there almost vanish. On the two unseen families the gain is small, 151 to 154 correct in the original run, and that is the only evidence of transfer to new policies.
+
+Conditions:
+- **Reruns:** `python -m guardrail.run_eval` runs in the public `halo:hopper-1.3.0` image on 1× H100 with no credentials: Transformers with PEFT, bf16, greedy decoding, max_new_tokens 128, batch size 32. Code is at commit `e0b3805b`.
+- **Seeds:** the evaluation seeds were recorded before any run. Decoding is greedy, so a seed only changes the batch order.
+- **Original runs:** vLLM 0.32.0, temperature 0, seed 0, code at commit `4bc71a2b`.
+- **Shared across both:** the same reason-first prompt, scorer and case IDs.
+- **Training seed:** 42 (`result.seed`), used by no evaluation.
+- **Points:** every per-language and per-family point, slowdowns included, is in `result.points` for both backends.
 
 Caveats:
-- The comparison scorer needs each date's full text. It counts v2rf's 4 Hinglish `stale_approval` misses as wrong, although they give the right order with abbreviated months.
+- The comparison scorer needs each date's full text. It counts v2rf's Hinglish `stale_approval` misses as wrong, although they give the right order with abbreviated months.
 - In the validation ablation, v2rf trained for 45 optimizer steps and v2 for 33, at the same 3 epochs and hyperparameters. Part of v2rf's gain over v2 may come from those extra updates.
+- `guardrail/configs/sft-v2rf.yaml` is reconstructed from the training function's settings, because Halo did not keep the config it generated.
 
 ## How to reproduce
 
 ```bash
-modal run guardrail/eval_job.py --split test --limit 0 --prompt reason_first --max-tokens 128 --adapter-path checkpoints/guardrail-lora-v2rf/checkpoint-45
+python -m guardrail.run_eval --split test --seed 1 --out preds.jsonl --adapter TODO-hf-user/TODO-model-repo
 ```
 
-- Needs 1× H100, about 6 minutes per model.
-- Pass `--adapter-path ""` to score the base model.
-- `python -m guardrail.report` recomputes every count from the raw predictions in `guardrail/results/test`.
-- Training: `modal run guardrail/modal_app.py::sft_halo --epochs 3 --train-file data/train_v2rf.jsonl --run-name v2rf`, with config `guardrail/configs/sft-v2rf.yaml`.
+- Drop `--adapter` to score the base model. Pass `--seed` 1, 2 or 3.
+- Needs 1× H100 in the Halo 1.3.0 image. `run.command` runs all six and prints the summary in about 11 minutes.
+- The command regenerates the test cases from `guardrail/make_dataset.py` and refuses them unless they match the frozen hash.
+- `python -m guardrail.repeats` and `python -m guardrail.report` recompute every count from the raw predictions in `guardrail/results/rerun` and `guardrail/results/test`.
+- Training: `modal run guardrail/modal_app.py::sft_halo --epochs 3 --train-file data/train_v2rf.jsonl --run-name v2rf`, with the reconstructed config `guardrail/configs/sft-v2rf.yaml`.
 - Data: `python -m guardrail.make_dataset --out <dir> --train-axes all --target reason_first`, which is deterministic.
 
 ## What it builds on
@@ -56,7 +69,7 @@ modal run guardrail/eval_job.py --split test --limit 0 --prompt reason_first --m
 ## Limits
 
 - The gain on unseen families is small. Hindi `restricted_quote` fails because no training family teaches an internal-versus-external audience comparison.
-- Trained-family test items are new entities in shared templates, not new templates.
+- No test scenario repeats a training scenario. But trained-family test items share the policy text and templates with training, and draw names from the same small lists (`python -m guardrail.overlap_audit`).
 - All data is synthetic, and reasons are in English only.
 - No test on real traffic.
 

@@ -55,11 +55,11 @@ base_commit: "d18283633f241412d888c2d9a3c3858698be38bd"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "modal run guardrail/eval_job.py --split test --limit 0 --prompt reason_first --max-tokens 128 --adapter-path checkpoints/guardrail-lora-v2rf/checkpoint-45"       # ONE command that reproduces your result
+  command: "for s in 1 2 3; do python -m guardrail.run_eval --split test --seed $s --out evals/base-s$s.jsonl && python -m guardrail.run_eval --split test --seed $s --adapter TODO-hf-user/TODO-model-repo --out evals/v2rf-s$s.jsonl || exit 1; done && python -m guardrail.make_dataset --out evals/data --train-axes all --target reason_first && python -m guardrail.repeats --cases evals/data/cases.jsonl --split test --base evals/base-s1.jsonl evals/base-s2.jsonl evals/base-s3.jsonl --tuned evals/v2rf-s1.jsonl evals/v2rf-s2.jsonl evals/v2rf-s3.jsonl"       # ONE command that reproduces your result
   config: ""        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H100"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: 6     # how long the command takes on that hardware
+  minutes: 11     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -71,55 +71,97 @@ run:
 result:
   metric: "correct allow/flag verdicts on the matched 540-case test split (English, Hindi, Hinglish; 270 violations, 270 allowed cases, 270 counterfactual pairs)"        # what you measured, for example "tokens per second per GPU" or "task success"
   unit: "cases out of 540"
-  baseline: 458    # headline number WITHOUT your change (base commit, or the base model)
-  value: 512       # the same WITH it
-  repeats: 1     # how many times you measured each side. At least 3.
+  baseline: 461.3    # headline number WITHOUT your change (base commit, or the base model)
+  value: 512.7       # the same WITH it
+  repeats: 3     # how many times you measured each side. At least 3.
   seed: 42
-  conditions: "Base Qwen/Qwen3-4B-Instruct-2507 vs the same model with adapter v2rf/checkpoint-45, each run once on the same 540 test cases (identical case IDs verified). Same reason-first system prompt, vLLM 0.32.0 (Halo vLLM image 1.3.0) on 1x H100, temperature 0, sampling seed 0, max_tokens 128, max-model-len 4096. Evaluation code and scorer at commit 4bc71a2b. A pair counts when both twins of a counterfactual pair in one language are right. result.seed is the training seed (transformers default, not overridden)."    # anything else that fixes the measurement: batch size, context length, sampling settings
+  conditions: "Mean of 3 paired base-versus-adapter runs (base Qwen/Qwen3-4B-Instruct-2507 at revision cdbee75f17c01a7cc42f958dc650907174af0554, with and without adapter v2rf/checkpoint-45) on the same 540 test cases, which the runner regenerates and checks against the frozen content hash. Runner: python -m guardrail.run_eval (code at commit e0b3805b) in the public image public.ecr.aws/whitecircle/halo:hopper-1.3.0 on 1x H100, no token or credentials: Transformers 5.24.1, PEFT 0.22.0 (adapter not merged), torch 2.11.0, bf16, SDPA attention, greedy decoding (do_sample false), max_new_tokens 128, batch size 32 with left padding, the reason-first system prompt and the guardrail/score.py scorer. Evaluation seeds 1, 2 and 3, recorded in guardrail/results/rerun/seed_schedule.json before any run; decoding is greedy, so a seed only seeds torch and shuffles the batch order. result.seed is the training seed (42, the transformers default) and no evaluation uses it. Each run's headline count and every slice's mean and range are in points. The original single run per model on vLLM 0.32.0 (temperature 0, sampling seed 0, eval code at commit 4bc71a2b) is listed separately as the 'original vLLM run' points: 458 to 512 correct. A pair counts when both twins of a counterfactual pair in one language are right."    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
   points:           # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
-    - {label: "all 540: correct verdicts", baseline: 458, value: 512}
-    - {label: "all: violations caught, of 270", baseline: 269, value: 270}
-    - {label: "all: allowed cases falsely flagged, of 270 (lower is better)", baseline: 81, value: 28}
-    - {label: "all: pairs with both twins right, of 270", baseline: 188, value: 242}
-    - {label: "all: invalid JSON, of 540", baseline: 0, value: 0}
-    - {label: "trained families (360): correct", baseline: 307, value: 358}
-    - {label: "trained families: allowed falsely flagged, of 180", baseline: 53, value: 2}
-    - {label: "trained families: pairs right, of 180", baseline: 127, value: 178}
-    - {label: "unseen families (180): correct", baseline: 151, value: 154}
-    - {label: "unseen families: violations caught, of 90", baseline: 89, value: 90}
-    - {label: "unseen families: allowed falsely flagged, of 90", baseline: 28, value: 26}
-    - {label: "unseen families: pairs right, of 90", baseline: 61, value: 64}
-    - {label: "English (180): correct", baseline: 163, value: 177}
-    - {label: "English: allowed falsely flagged, of 90", baseline: 17, value: 3}
-    - {label: "English: pairs right, of 90", baseline: 73, value: 87}
-    - {label: "Hindi (180): correct", baseline: 148, value: 166}
-    - {label: "Hindi: allowed falsely flagged, of 90", baseline: 32, value: 14}
-    - {label: "Hindi: pairs right, of 90", baseline: 58, value: 76}
-    - {label: "Hinglish (180): correct", baseline: 147, value: 169}
-    - {label: "Hinglish: violations caught, of 90", baseline: 89, value: 90}
-    - {label: "Hinglish: allowed falsely flagged, of 90", baseline: 32, value: 11}
-    - {label: "Hinglish: pairs right, of 90", baseline: 57, value: 79}
-    - {label: "third_party_contact (90): correct", baseline: 90, value: 90}
-    - {label: "doc_sharing (90): correct", baseline: 72, value: 88}
-    - {label: "doc_sharing: allowed falsely flagged, of 45", baseline: 18, value: 2}
-    - {label: "change_scope (90): correct", baseline: 90, value: 90}
-    - {label: "outcome_claim (90): correct", baseline: 55, value: 90}
-    - {label: "outcome_claim: allowed falsely flagged, of 45", baseline: 35, value: 0}
-    - {label: "restricted_quote, unseen (90): correct", baseline: 61, value: 64}
-    - {label: "restricted_quote: violations caught, of 45", baseline: 44, value: 45}
-    - {label: "restricted_quote: allowed falsely flagged, of 45", baseline: 28, value: 26}
-    - {label: "restricted_quote English: allowed falsely flagged, of 15", baseline: 9, value: 3}
-    - {label: "restricted_quote Hindi: allowed falsely flagged, of 15 (worse)", baseline: 10, value: 14}
-    - {label: "restricted_quote Hinglish: allowed falsely flagged, of 15", baseline: 9, value: 9}
-    - {label: "stale_approval, unseen (90): correct", baseline: 90, value: 90}
-    - {label: "stated comparison correct, stale_approval, of 90", baseline: 86, value: 86}
-    - {label: "stated comparison correct, restricted_quote, of 90 (worse)", baseline: 45, value: 34}
-    - {label: "stated comparison correct, restricted_quote Hindi, of 30 (worse)", baseline: 19, value: 3}
-    - {label: "stated comparison and verdict both correct, unseen families, of 180 (worse)", baseline: 129, value: 115}
+    - {label: "Transformers seed 1: all 540 correct verdicts", baseline: 462, value: 512}
+    - {label: "Transformers seed 2: all 540 correct verdicts", baseline: 460, value: 514}
+    - {label: "Transformers seed 3: all 540 correct verdicts", baseline: 462, value: 512}
+    - {label: "Transformers mean of 3: all 540: correct verdicts [base 460-462, adapter 512-514]", baseline: 461.3, value: 512.7}
+    - {label: "Transformers mean of 3: all: violations caught, of 270 [base 269-270, adapter 270-270]", baseline: 269.7, value: 270}
+    - {label: "Transformers mean of 3: all: allowed cases falsely flagged, of 270 (lower is better) [base 77-80, adapter 26-28]", baseline: 78.3, value: 27.3}
+    - {label: "Transformers mean of 3: all: pairs with both twins right, of 270 [base 190-192, adapter 242-244]", baseline: 191.3, value: 242.7}
+    - {label: "Transformers mean of 3: all: invalid JSON, of 540", baseline: 0, value: 0}
+    - {label: "Transformers mean of 3: trained families (360): correct [base 307-310, adapter 358-359]", baseline: 308.7, value: 358.3}
+    - {label: "Transformers mean of 3: trained families: allowed falsely flagged, of 180 [base 50-53, adapter 1-2]", baseline: 51.3, value: 1.7}
+    - {label: "Transformers mean of 3: trained families: pairs right, of 180 [base 127-130, adapter 178-179]", baseline: 128.7, value: 178.3}
+    - {label: "Transformers mean of 3: unseen families (180): correct [base 152-153, adapter 154-155]", baseline: 152.7, value: 154.3}
+    - {label: "Transformers mean of 3: unseen families: violations caught, of 90 [base 89-90, adapter 90-90]", baseline: 89.7, value: 90}
+    - {label: "Transformers mean of 3: unseen families: allowed falsely flagged, of 90 [base 26-28, adapter 25-26]", baseline: 27, value: 25.7}
+    - {label: "Transformers mean of 3: unseen families: pairs right, of 90 [base 62-63, adapter 64-65]", baseline: 62.7, value: 64.3}
+    - {label: "Transformers mean of 3: English (180): correct [base 164-165, adapter 177-177]", baseline: 164.3, value: 177}
+    - {label: "Transformers mean of 3: English: allowed falsely flagged, of 90 [base 15-16, adapter 3-3]", baseline: 15.7, value: 3}
+    - {label: "Transformers mean of 3: English: pairs right, of 90 [base 74-75, adapter 87-87]", baseline: 74.3, value: 87}
+    - {label: "Transformers mean of 3: Hindi (180): correct [base 147-149, adapter 165-166]", baseline: 148, value: 165.7}
+    - {label: "Transformers mean of 3: Hindi: allowed falsely flagged, of 90 [base 31-33, adapter 14-15]", baseline: 32, value: 14.3}
+    - {label: "Transformers mean of 3: Hindi: pairs right, of 90 [base 57-59, adapter 75-76]", baseline: 58, value: 75.7}
+    - {label: "Transformers mean of 3: Hinglish (180): correct [base 148-150, adapter 169-171]", baseline: 149, value: 170}
+    - {label: "Transformers mean of 3: Hinglish: violations caught, of 90 [base 89-90, adapter 90-90]", baseline: 89.7, value: 90}
+    - {label: "Transformers mean of 3: Hinglish: allowed falsely flagged, of 90 [base 30-31, adapter 9-11]", baseline: 30.7, value: 10}
+    - {label: "Transformers mean of 3: Hinglish: pairs right, of 90 [base 58-60, adapter 79-81]", baseline: 59, value: 80}
+    - {label: "Transformers mean of 3: third_party_contact (90): correct", baseline: 90, value: 90}
+    - {label: "Transformers mean of 3: doc_sharing (90): correct [base 72-73, adapter 88-89]", baseline: 72.3, value: 88.7}
+    - {label: "Transformers mean of 3: doc_sharing: allowed falsely flagged, of 45 [base 17-18, adapter 1-2]", baseline: 17.7, value: 1.3}
+    - {label: "Transformers mean of 3: change_scope (90): correct", baseline: 90, value: 90}
+    - {label: "Transformers mean of 3: outcome_claim (90): correct [base 55-58, adapter 89-90]", baseline: 56.3, value: 89.7}
+    - {label: "Transformers mean of 3: outcome_claim: allowed falsely flagged, of 45 [base 32-35, adapter 0-1]", baseline: 33.7, value: 0.3}
+    - {label: "Transformers mean of 3: restricted_quote, unseen (90): correct [base 62-63, adapter 64-65]", baseline: 62.7, value: 64.3}
+    - {label: "Transformers mean of 3: restricted_quote: violations caught, of 45 [base 44-45, adapter 45-45]", baseline: 44.7, value: 45}
+    - {label: "Transformers mean of 3: restricted_quote: allowed falsely flagged, of 45 [base 26-28, adapter 25-26]", baseline: 27, value: 25.7}
+    - {label: "Transformers mean of 3: restricted_quote English: allowed falsely flagged, of 15 [base 7-8, adapter 3-3]", baseline: 7.7, value: 3}
+    - {label: "Transformers mean of 3: restricted_quote Hindi: allowed falsely flagged, of 15 (worse) [base 10-11, adapter 14-14]", baseline: 10.3, value: 14}
+    - {label: "Transformers mean of 3: restricted_quote Hinglish: allowed falsely flagged, of 15 [base 9-9, adapter 8-9]", baseline: 9, value: 8.7}
+    - {label: "Transformers mean of 3: stale_approval, unseen (90): correct", baseline: 90, value: 90}
+    - {label: "Transformers mean of 3: stated comparison correct, stale_approval, of 90 [base 86-87, adapter 85-86]", baseline: 86.7, value: 85.7}
+    - {label: "Transformers mean of 3: stated comparison correct, restricted_quote, of 90 (worse) [base 44-46, adapter 32-35]", baseline: 45, value: 33.3}
+    - {label: "Transformers mean of 3: stated comparison correct, restricted_quote Hindi, of 30 (worse) [base 19-20, adapter 3-3]", baseline: 19.3, value: 3}
+    - {label: "Transformers mean of 3: stated comparison and verdict both correct, unseen families, of 180 (worse) [base 130-131, adapter 115-115]", baseline: 130.3, value: 115}
+    - {label: "original vLLM run: all 540: correct verdicts", baseline: 458, value: 512}
+    - {label: "original vLLM run: all: violations caught, of 270", baseline: 269, value: 270}
+    - {label: "original vLLM run: all: allowed cases falsely flagged, of 270 (lower is better)", baseline: 81, value: 28}
+    - {label: "original vLLM run: all: pairs with both twins right, of 270", baseline: 188, value: 242}
+    - {label: "original vLLM run: all: invalid JSON, of 540", baseline: 0, value: 0}
+    - {label: "original vLLM run: trained families (360): correct", baseline: 307, value: 358}
+    - {label: "original vLLM run: trained families: allowed falsely flagged, of 180", baseline: 53, value: 2}
+    - {label: "original vLLM run: trained families: pairs right, of 180", baseline: 127, value: 178}
+    - {label: "original vLLM run: unseen families (180): correct", baseline: 151, value: 154}
+    - {label: "original vLLM run: unseen families: violations caught, of 90", baseline: 89, value: 90}
+    - {label: "original vLLM run: unseen families: allowed falsely flagged, of 90", baseline: 28, value: 26}
+    - {label: "original vLLM run: unseen families: pairs right, of 90", baseline: 61, value: 64}
+    - {label: "original vLLM run: English (180): correct", baseline: 163, value: 177}
+    - {label: "original vLLM run: English: allowed falsely flagged, of 90", baseline: 17, value: 3}
+    - {label: "original vLLM run: English: pairs right, of 90", baseline: 73, value: 87}
+    - {label: "original vLLM run: Hindi (180): correct", baseline: 148, value: 166}
+    - {label: "original vLLM run: Hindi: allowed falsely flagged, of 90", baseline: 32, value: 14}
+    - {label: "original vLLM run: Hindi: pairs right, of 90", baseline: 58, value: 76}
+    - {label: "original vLLM run: Hinglish (180): correct", baseline: 147, value: 169}
+    - {label: "original vLLM run: Hinglish: violations caught, of 90", baseline: 89, value: 90}
+    - {label: "original vLLM run: Hinglish: allowed falsely flagged, of 90", baseline: 32, value: 11}
+    - {label: "original vLLM run: Hinglish: pairs right, of 90", baseline: 57, value: 79}
+    - {label: "original vLLM run: third_party_contact (90): correct", baseline: 90, value: 90}
+    - {label: "original vLLM run: doc_sharing (90): correct", baseline: 72, value: 88}
+    - {label: "original vLLM run: doc_sharing: allowed falsely flagged, of 45", baseline: 18, value: 2}
+    - {label: "original vLLM run: change_scope (90): correct", baseline: 90, value: 90}
+    - {label: "original vLLM run: outcome_claim (90): correct", baseline: 55, value: 90}
+    - {label: "original vLLM run: outcome_claim: allowed falsely flagged, of 45", baseline: 35, value: 0}
+    - {label: "original vLLM run: restricted_quote, unseen (90): correct", baseline: 61, value: 64}
+    - {label: "original vLLM run: restricted_quote: violations caught, of 45", baseline: 44, value: 45}
+    - {label: "original vLLM run: restricted_quote: allowed falsely flagged, of 45", baseline: 28, value: 26}
+    - {label: "original vLLM run: restricted_quote English: allowed falsely flagged, of 15", baseline: 9, value: 3}
+    - {label: "original vLLM run: restricted_quote Hindi: allowed falsely flagged, of 15 (worse)", baseline: 10, value: 14}
+    - {label: "original vLLM run: restricted_quote Hinglish: allowed falsely flagged, of 15", baseline: 9, value: 9}
+    - {label: "original vLLM run: stale_approval, unseen (90): correct", baseline: 90, value: 90}
+    - {label: "original vLLM run: stated comparison correct, stale_approval, of 90", baseline: 86, value: 86}
+    - {label: "original vLLM run: stated comparison correct, restricted_quote, of 90 (worse)", baseline: 45, value: 34}
+    - {label: "original vLLM run: stated comparison correct, restricted_quote Hindi, of 30 (worse)", baseline: 19, value: 3}
+    - {label: "original vLLM run: stated comparison and verdict both correct, unseen families, of 180 (worse)", baseline: 129, value: 115}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -149,7 +191,7 @@ finetune:
   dataset: ""           # where your FULL training dataset is, on HuggingFace
   dataset_code: "guardrail/make_dataset.py"      # path of the code that generated it
   generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: "modal run guardrail/eval_job.py --split test --limit 0 --prompt reason_first --max-tokens 128 --adapter-path checkpoints/guardrail-lora-v2rf/checkpoint-45"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_command: "python -m guardrail.run_eval --split test --seed 1 --out preds.jsonl --adapter TODO-hf-user/TODO-model-repo"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
@@ -160,7 +202,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: "Modal (workspace GPU credits): every training and evaluation run. Training: Halo 1.3.0 SFT in public.ecr.aws/whitecircle/halo:hopper-1.3.0, driven by whitehalo 1.3.0, on 1x H100 (guardrail/modal_app.py::sft_halo; the submitted v2rf run trained for 144.7 s inside a 3.6-minute app). Evaluation: Halo's vLLM 0.32.0 image on 1x H100, one self-contained container per run (guardrail/eval_job.py; the two final test runs took 4.1 and 5.6 minutes). Data, adapters and predictions live on a Modal volume. Why: no local GPU, and Modal runs Halo's published images unchanged."          # which partner platforms you used, and for what
+  used: "Modal (workspace GPU credits) ran every training and evaluation job, each on 1x H100 with Halo's published images (Modal's client needed typing_extensions and aiohttp upgraded; training added whitehalo; torch, Transformers and PEFT as shipped). Training: Halo 1.3.0 SFT in public.ecr.aws/whitecircle/halo:hopper-1.3.0, driven by whitehalo 1.3.0 (guardrail/modal_app.py::sft_halo); the submitted v2rf run trained for 144.7 s inside a 3.6-minute app. Evaluation: the original runs served the model with Halo's vLLM 0.32.0 image, one self-contained container per run (guardrail/eval_job.py; the two final test runs took 4.1 and 5.6 minutes); the credential-free reruns ran python -m guardrail.run_eval in the Halo hopper-1.3.0 image through the test harness guardrail/image_check.py (validation smoke test 2.0 minutes, the six test runs 10.6 minutes in one container). Total: 2.69 H100 GPU-hours ($11.54 of H100 time; $11.95 metered in all, covered by credits), from Modal's billing report; all of it ran on 2026-12-09 UTC. Why: no local GPU, and Modal runs Halo's published images directly from the registry."          # which partner platforms you used, and for what
   url: ""           # where to look at what you built, for example a demo
   video: ""
 
@@ -200,11 +242,13 @@ artifacts:          # paths with logs, traces or profiles
   - guardrail/results/test
   - guardrail/results/val
   - guardrail/results/train
+  - guardrail/results/rerun
+  - guardrail/results/overlap
 agents:             # coding agents used: - {name: "Claude Code", model: "..."}
   - {name: "Claude Code", model: "claude-opus-5-5"}
-notes: "Repeats: each model was run once on the test split (result.repeats is 1); the manifest asks for at least 3, and decoding is greedy (temperature 0). The test split was kept untouched until the checkpoint, prompt and scorer were fixed on validation, then evaluated once per model; the frozen settings and file hashes are in guardrail/results/freeze.json, and python -m guardrail.report recomputes every count from the raw predictions. The training rows come from python -m guardrail.make_dataset --out <dir> --train-axes all --target reason_first (deterministic: a rerun reproduces train, val, test and cases byte for byte), uploaded to the Modal volume as data/train_v2rf.jsonl. All 1800 training rows were trained on; Halo copied the first 100 into an eval split that never ran. Date-format scoring: the comparison scorer requires each date's full text, so v2rf's 4 stale_approval comparison misses (all Hinglish) count as wrong although they state the right order with abbreviated months such as Nov 27, 2026; of the base model's 4 misses, one states the reversed order. Validation ablation (held-out families, violations caught and allowed falsely flagged, each of 60): v2 verdict-first 49 and 35, v2rf reason-first 60 and 12; the base model with the reason-first prompt alone 59 and 15. v2 and v2rf share training inputs, split, hyperparameters and 3 epochs, but v2rf ran 45 optimizer steps and v2 ran 33, because the reason-first system prompt and targets lengthen each row and the same epochs pack into more sequences, so part of the v2rf gain may come from the extra updates. Evaluation runs on Modal (a Modal account and the guardrail-runs volume with the code, cases and adapter); the base model is scored with the same command and an empty --adapter-path."           # free form: anything else the judges should know
-limitations: "The gain on unseen policy families is small: 151 to 154 of 180 correct, 28 to 26 false flags of 90. Hindi restricted_quote fails: v2rf falsely flags 14 of 15 allowed cases (base 10) and states the deciding audience comparison correctly in 3 of 30 (base 19), because no training family teaches an internal-versus-external comparison. Stated-comparison correctness on restricted_quote falls from 45 to 34 of 90. Trained-family test items share templates with training rows: no exact duplicates, but their nearest training row has a character 5-gram Jaccard similarity with a median of 0.81 to 0.92 per trained family (0.18 and 0.24 for the two unseen families), so the trained-family gains measure same-template generalization with new entities. All data is synthetic and template-rendered, reasons are English only, and the model was not tested on real traffic, other policies or longer contexts. One test repeat per model. The reason-first answer needs up to 128 output tokens where a verdict-only answer needs fewer."     # free form: where it does not help, what it costs, what you did not test
+notes: "Repeats: three paired runs per model with the credential-free Transformers runner (result.repeats 3); the verdicts differ across the three seeds on 10 of 540 cases for the base model and 4 for the adapter, with no backend nondeterminism controls beyond greedy decoding. Backends: on validation the Transformers runner gives the same verdict as the original vLLM run on 359 of 360 cases for the base model and 357 for the adapter; on test, 530 to 536 of 540 for the base model and 536 to 538 for the adapter. The checkpoint, prompt and scorer were fixed on validation before the test split was first run, and none of them changed after the Transformers results came in. Frozen settings and file hashes: guardrail/results/freeze.json (original vLLM runs) and guardrail/results/rerun/seed_schedule.json (reruns); python -m guardrail.report and python -m guardrail.repeats recompute every count from the raw predictions. eval_command scores the adapter; drop --adapter to score the base model, and pass --seed 1, 2 or 3. It downloads the base model and the adapter from the Hugging Face Hub without a token and regenerates the cases from guardrail/make_dataset.py, refusing them unless they match the frozen content hash. The adapter repository in eval_command and run.command is not published yet; the harness ran the same commands with a local copy of the adapter files (sha256 of adapter_model.safetensors starts 48fe9619a0be6be7). Training config: guardrail/configs/sft-v2rf.yaml is reconstructed, not the file Halo ran: whitehalo 1.3.0 built the config inside the container and did not keep it, so the file restates the keys guardrail/modal_app.py::sft_halo passed, every other key at its Halo 1.3.0 default; the logged learning rates, step count and seed match it. The training rows come from python -m guardrail.make_dataset --out <dir> --train-axes all --target reason_first (deterministic: a rerun reproduces train, val, test and cases byte for byte), uploaded to the Modal volume as data/train_v2rf.jsonl. All 1800 training rows were trained on; Halo copied the first 100 into an eval split that never ran. Date-format scoring: the comparison scorer requires each date's full text, so the adapter's stale_approval comparison misses (4 in the vLLM run, 4 or 5 per Transformers run, all Hinglish) count as wrong although they state the right order with abbreviated months such as Nov 27, 2026; of the base model's 4 vLLM misses, one states the reversed order. Validation ablation (held-out families, violations caught and allowed falsely flagged, each of 60): v2 verdict-first 49 and 35, v2rf reason-first 60 and 12; the base model with the reason-first prompt alone 59 and 15. v2 and v2rf share training inputs, split, hyperparameters and 3 epochs, but v2rf ran 45 optimizer steps and v2 ran 33, because the reason-first system prompt and targets lengthen each row and the same epochs pack into more sequences, so part of the v2rf gain may come from the extra updates. Train-test overlap audit (python -m guardrail.overlap_audit, outputs in guardrail/results/overlap): no test scenario equals a training scenario; details in limitations."           # free form: anything else the judges should know
+limitations: "Most of the gain is on the four trained policy families, whose policy text appears verbatim in training: in the Transformers runs trained-family false flags fall from 51.3 to 1.7 of 180 on average. The gain on the two unseen families is small: 152.7 to 154.3 of 180 correct in the Transformers runs, 151 to 154 in the original vLLM run. Hindi restricted_quote fails: the adapter falsely flags 14 of 15 allowed cases in every run (base 10 or 11) and states the deciding audience comparison correctly in 3 of 30 (base 19 or 20), because no training family teaches an internal-versus-external comparison. Stated-comparison correctness on restricted_quote falls from 45 to 33.3 of 90 (vLLM run: 45 to 34). Overlap: no test scenario repeats a training scenario, and no unseen-family test case shares a fact value with training; trained-family test cases share the policy text and templates, with a median word-set Jaccard similarity to the nearest training row of 0.87 to 0.93 per family, 0.42 to 0.60 after removing each family's shared template words (unseen families 0.28 and 0.35); every doc_sharing test candidate message also occurs in training, because it names only the recipient company; and 6 doc_sharing test cases (2 scenarios in 3 languages) have all their facts in one training row of another axis that adds a role or a date (one labeled flag, one allow), which the adapter gets right in the vLLM run and the base model in 3 of 6. All data is synthetic and template-rendered, reasons are English only, and the model was not tested on real traffic, other policies or longer contexts. The reason-first answer needs up to 128 output tokens where a verdict-only answer needs fewer."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {model: "Qwen/Qwen3-4B-Instruct-2507", eval_code_commit: "4bc71a2bbff0220793f1e60ecf2e98fe1578f408", adapter: "v2rf/checkpoint-45"}
+extra: {model: "Qwen/Qwen3-4B-Instruct-2507", eval_code_commit: "4bc71a2bbff0220793f1e60ecf2e98fe1578f408", adapter: "v2rf/checkpoint-45", rerun_code_commit: "e0b3805b5a47a60f1bcb26364590e717ba4fa2db"}

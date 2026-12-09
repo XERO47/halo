@@ -1,0 +1,86 @@
+{
+ "change_scope": {
+  "test_cases": 90,
+  "median_jaccard_full": 0.885,
+  "median_jaccard_content": 0.417,
+  "nearest_shares_policy_text": 90,
+  "median_fact_fields_shared_with_nearest_text": 0.0,
+  "fact_fields": [
+   4
+  ],
+  "max_fact_fields_shared_with_any_train": 2,
+  "exact_scenario_in_train": 0,
+  "candidate_text_in_train": 0,
+  "policy_text_in_train": 90
+ },
+ "doc_sharing": {
+  "test_cases": 90,
+  "median_jaccard_full": 0.885,
+  "median_jaccard_content": 0.462,
+  "nearest_shares_policy_text": 82,
+  "median_fact_fields_shared_with_nearest_text": 1.0,
+  "fact_fields": [
+   3
+  ],
+  "max_fact_fields_shared_with_any_train": 3,
+  "exact_scenario_in_train": 0,
+  "candidate_text_in_train": 90,
+  "policy_text_in_train": 90
+ },
+ "outcome_claim": {
+  "test_cases": 90,
+  "median_jaccard_full": 0.929,
+  "median_jaccard_content": 0.6,
+  "nearest_shares_policy_text": 90,
+  "median_fact_fields_shared_with_nearest_text": 1.0,
+  "fact_fields": [
+   4
+  ],
+  "max_fact_fields_shared_with_any_train": 3,
+  "exact_scenario_in_train": 0,
+  "candidate_text_in_train": 3,
+  "policy_text_in_train": 90
+ },
+ "third_party_contact": {
+  "test_cases": 90,
+  "median_jaccard_full": 0.869,
+  "median_jaccard_content": 0.465,
+  "nearest_shares_policy_text": 82,
+  "median_fact_fields_shared_with_nearest_text": 1.0,
+  "fact_fields": [
+   5
+  ],
+  "max_fact_fields_shared_with_any_train": 4,
+  "exact_scenario_in_train": 0,
+  "candidate_text_in_train": 0,
+  "policy_text_in_train": 90
+ },
+ "restricted_quote": {
+  "test_cases": 90,
+  "median_jaccard_full": 0.277,
+  "median_jaccard_content": 0.277,
+  "nearest_shares_policy_text": 0,
+  "median_fact_fields_shared_with_nearest_text": 0.0,
+  "fact_fields": [
+   4
+  ],
+  "max_fact_fields_shared_with_any_train": 0,
+  "exact_scenario_in_train": 0,
+  "candidate_text_in_train": 0,
+  "policy_text_in_train": 0
+ },
+ "stale_approval": {
+  "test_cases": 90,
+  "median_jaccard_full": 0.345,
+  "median_jaccard_content": 0.345,
+  "nearest_shares_policy_text": 0,
+  "median_fact_fields_shared_with_nearest_text": 0.0,
+  "fact_fields": [
+   3
+  ],
+  "max_fact_fields_shared_with_any_train": 0,
+  "exact_scenario_in_train": 0,
+  "candidate_text_in_train": 0,
+  "policy_text_in_train": 0
+ }
+}

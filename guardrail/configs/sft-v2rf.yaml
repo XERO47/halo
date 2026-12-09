@@ -1,5 +1,6 @@
-# Halo SFT config of the submitted adapter (run v2rf, 3 epochs, 45 optimizer steps).
-# This is the mapping whitehalo 1.3.0 staged from guardrail/modal_app.py::sft_halo for
+# RECONSTRUCTED Halo SFT config of the submitted adapter (run v2rf, 3 epochs, 45 optimizer steps).
+# whitehalo 1.3.0 built the config inside the container and did not keep it; this file restates
+# the mapping it staged from guardrail/modal_app.py::sft_halo for
 # `--epochs 3 --train-file data/train_v2rf.jsonl --run-name v2rf`; every key not listed keeps
 # its Halo 1.3.0 default (learning rate 2e-5 linear to 0, no warmup, seed 42, AdamWBF16, LoRA on
 # q_proj and v_proj with dropout 0.05). Paths are the Modal volume's, mounted at /mnt/halo.

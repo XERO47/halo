@@ -20,7 +20,7 @@ from guardrail.score import parse_verdict, score_comparison
 LANGUAGES = ("en", "hi", "hic")
 
 
-def _load_cases(path: Path, split: str) -> dict[str, dict]:
+def load_cases(path: Path, split: str) -> dict[str, dict]:
     rows = (json.loads(line) for line in path.read_text(encoding="utf-8").splitlines())
     return {c["case_id"]: c for c in rows if c["split"] == split}
 
@@ -82,7 +82,7 @@ def main() -> None:
     parser.add_argument("--tuned", type=Path, required=True)
     args = parser.parse_args()
 
-    cases = _load_cases(args.cases, args.split)
+    cases = load_cases(args.cases, args.split)
     runs = {"base": load_predictions(args.base, cases), "tuned": load_predictions(args.tuned, cases)}
     _emit(f"Both files hold the same {len(cases)} {args.split} case IDs, each once, with matching gold labels.")
     families = sorted({c["family"] for c in cases.values()}, key=lambda f: _family_order(cases, f))

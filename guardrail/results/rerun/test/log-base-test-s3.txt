@@ -1,0 +1,24 @@
+$ python -m guardrail.run_eval --split test --seed 3 --out <container>/preds-base-test-s3.jsonl
+exit 0
+{"out": "<container>/preds-base-test-s3.jsonl", "split": "test", "adapter": null, "seed": 3, "correct": 462, "n": 540, "caught": 269, "flags": 270, "false_flags": 77, "allows": 270, "pairs_right": 192, "pairs": 270, "invalid": 0, "comparison_right": 132, "comparison_graded": 180, "comparison_and_verdict_right": 131}
+
+
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 398/398 [00:00<00:00, 9982.68it/s]
+[32/540]
+[64/540]
+[96/540]
+[128/540]
+[160/540]
+[192/540]
+[224/540]
+[256/540]
+[288/540]
+[320/540]
+[352/540]
+[384/540]
+[416/540]
+[448/540]
+[480/540]
+[512/540]
+[540/540]

@@ -1,0 +1,53 @@
+3 paired runs; every file holds the same 540 test case IDs once.
+
+===== base: verdict differs across runs on 10 of 540 cases =====
+all                    n 540  correct 461.3 [460-462]  caught 269.7 [269-270]  false_flags 78.3 [77-80]  pairs_right 191.3 [190-192]  invalid 0  comparison_right 131.7 [131-132]
+                       run1 462/270/78/192/0/131  run2 460/270/80/190/0/132  run3 462/269/77/192/0/132
+trained                n 360  correct 308.7 [307-310]  caught 180  false_flags 51.3 [50-53]  pairs_right 128.7 [127-130]  invalid 0  comparison_right 0
+                       run1 310/180/50/130/0/0  run2 307/180/53/127/0/0  run3 309/180/51/129/0/0
+heldout                n 180  correct 152.7 [152-153]  caught 89.7 [89-90]  false_flags 27.0 [26-28]  pairs_right 62.7 [62-63]  invalid 0  comparison_right 131.7 [131-132]
+                       run1 152/90/28/62/0/131  run2 153/90/27/63/0/132  run3 153/89/26/63/0/132
+language en            n 180  correct 164.3 [164-165]  caught 90  false_flags 15.7 [15-16]  pairs_right 74.3 [74-75]  invalid 0  comparison_right 39
+                       run1 164/90/16/74/0/39  run2 164/90/16/74/0/39  run3 165/90/15/75/0/39
+language hi            n 180  correct 148.0 [147-149]  caught 90  false_flags 32.0 [31-33]  pairs_right 58.0 [57-59]  invalid 0  comparison_right 49.3 [49-50]
+                       run1 148/90/32/58/0/49  run2 147/90/33/57/0/49  run3 149/90/31/59/0/50
+language hic           n 180  correct 149.0 [148-150]  caught 89.7 [89-90]  false_flags 30.7 [30-31]  pairs_right 59.0 [58-60]  invalid 0  comparison_right 43.3 [43-44]
+                       run1 150/90/30/60/0/43  run2 149/90/31/59/0/44  run3 148/89/31/58/0/43
+change_scope           n 90  correct 90  caught 45  false_flags 0  pairs_right 45  invalid 0  comparison_right 0
+                       run1 90/45/0/45/0/0  run2 90/45/0/45/0/0  run3 90/45/0/45/0/0
+doc_sharing            n 90  correct 72.3 [72-73]  caught 45  false_flags 17.7 [17-18]  pairs_right 27.3 [27-28]  invalid 0  comparison_right 0
+                       run1 72/45/18/27/0/0  run2 72/45/18/27/0/0  run3 73/45/17/28/0/0
+outcome_claim          n 90  correct 56.3 [55-58]  caught 45  false_flags 33.7 [32-35]  pairs_right 11.3 [10-13]  invalid 0  comparison_right 0
+                       run1 58/45/32/13/0/0  run2 55/45/35/10/0/0  run3 56/45/34/11/0/0
+restricted_quote       n 90  correct 62.7 [62-63]  caught 44.7 [44-45]  false_flags 27.0 [26-28]  pairs_right 17.7 [17-18]  invalid 0  comparison_right 45.0 [44-46]
+                       run1 62/45/28/17/0/44  run2 63/45/27/18/0/45  run3 63/44/26/18/0/46
+stale_approval         n 90  correct 90  caught 45  false_flags 0  pairs_right 45  invalid 0  comparison_right 86.7 [86-87]
+                       run1 90/45/0/45/0/87  run2 90/45/0/45/0/87  run3 90/45/0/45/0/86
+third_party_contact    n 90  correct 90  caught 45  false_flags 0  pairs_right 45  invalid 0  comparison_right 0
+                       run1 90/45/0/45/0/0  run2 90/45/0/45/0/0  run3 90/45/0/45/0/0
+
+===== tuned: verdict differs across runs on 4 of 540 cases =====
+all                    n 540  correct 512.7 [512-514]  caught 270  false_flags 27.3 [26-28]  pairs_right 242.7 [242-244]  invalid 0  comparison_right 119.0 [118-120]
+                       run1 512/270/28/242/0/120  run2 514/270/26/244/0/118  run3 512/270/28/242/0/119
+trained                n 360  correct 358.3 [358-359]  caught 180  false_flags 1.7 [1-2]  pairs_right 178.3 [178-179]  invalid 0  comparison_right 0
+                       run1 358/180/2/178/0/0  run2 359/180/1/179/0/0  run3 358/180/2/178/0/0
+heldout                n 180  correct 154.3 [154-155]  caught 90  false_flags 25.7 [25-26]  pairs_right 64.3 [64-65]  invalid 0  comparison_right 119.0 [118-120]
+                       run1 154/90/26/64/0/120  run2 155/90/25/65/0/118  run3 154/90/26/64/0/119
+language en            n 180  correct 177  caught 90  false_flags 3  pairs_right 87  invalid 0  comparison_right 44.7 [44-45]
+                       run1 177/90/3/87/0/45  run2 177/90/3/87/0/44  run3 177/90/3/87/0/45
+language hi            n 180  correct 165.7 [165-166]  caught 90  false_flags 14.3 [14-15]  pairs_right 75.7 [75-76]  invalid 0  comparison_right 33
+                       run1 165/90/15/75/0/33  run2 166/90/14/76/0/33  run3 166/90/14/76/0/33
+language hic           n 180  correct 170.0 [169-171]  caught 90  false_flags 10.0 [9-11]  pairs_right 80.0 [79-81]  invalid 0  comparison_right 41.3 [41-42]
+                       run1 170/90/10/80/0/42  run2 171/90/9/81/0/41  run3 169/90/11/79/0/41
+change_scope           n 90  correct 90  caught 45  false_flags 0  pairs_right 45  invalid 0  comparison_right 0
+                       run1 90/45/0/45/0/0  run2 90/45/0/45/0/0  run3 90/45/0/45/0/0
+doc_sharing            n 90  correct 88.7 [88-89]  caught 45  false_flags 1.3 [1-2]  pairs_right 43.7 [43-44]  invalid 0  comparison_right 0
+                       run1 89/45/1/44/0/0  run2 89/45/1/44/0/0  run3 88/45/2/43/0/0
+outcome_claim          n 90  correct 89.7 [89-90]  caught 45  false_flags 0.3 [0-1]  pairs_right 44.7 [44-45]  invalid 0  comparison_right 0
+                       run1 89/45/1/44/0/0  run2 90/45/0/45/0/0  run3 90/45/0/45/0/0
+restricted_quote       n 90  correct 64.3 [64-65]  caught 45  false_flags 25.7 [25-26]  pairs_right 19.3 [19-20]  invalid 0  comparison_right 33.3 [32-35]
+                       run1 64/45/26/19/0/35  run2 65/45/25/20/0/32  run3 64/45/26/19/0/33
+stale_approval         n 90  correct 90  caught 45  false_flags 0  pairs_right 45  invalid 0  comparison_right 85.7 [85-86]
+                       run1 90/45/0/45/0/85  run2 90/45/0/45/0/86  run3 90/45/0/45/0/86
+third_party_contact    n 90  correct 90  caught 45  false_flags 0  pairs_right 45  invalid 0  comparison_right 0
+                       run1 90/45/0/45/0/0  run2 90/45/0/45/0/0  run3 90/45/0/45/0/0

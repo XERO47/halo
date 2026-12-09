@@ -16,8 +16,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from guardrail.export_rows import sft_row
 from guardrail.facts import HELDOUT_FACTORIES, TRAIN_AXES, TRAIN_FACTORIES
 from guardrail.make_dataset import build_corpus
+from guardrail.overlap_audit import build_audit
 from guardrail.prompts import build_eval_messages
 from guardrail.render import LANGUAGES, render_case
+from guardrail.repeats import format_range
 from guardrail.report import count_stats, load_predictions
 from guardrail.score import aggregate, parse_verdict, score_comparison, score_prediction
 from guardrail.splits import assign_template_slot
@@ -266,6 +268,22 @@ class TestReport(unittest.TestCase):
                 path.write_text("\n".join(json.dumps(r) for r in broken), encoding="utf-8")
                 with self.assertRaises(ValueError):
                     load_predictions(path, self.cases)
+
+
+class TestRepeatsAndOverlap(unittest.TestCase):
+    """Repeat cells show a range only when runs disagree; the frozen test split repeats no training scenario."""
+
+    def test_repeat_cell_shows_range_only_on_disagreement(self):
+        self.assertEqual(format_range([512, 512, 512]), "512")
+        self.assertEqual(format_range([510, 512, 514]), "512.0 [510-514]")
+
+    def test_frozen_test_split_repeats_no_training_scenario(self):
+        corpus = _corpus(train=75, val=10, test=15, heldout_test=15, train_axes="all")
+        rows = build_audit(corpus)["rows"]
+        self.assertEqual(len(rows), 540)
+        self.assertFalse(any(r["exact_scenario_in_train"] for r in rows))
+        self.assertTrue(all(r["most_fact_fields_shared_with_any_train"] == 0
+                            for r in rows if r["family_group"] == "heldout"))
 
 
 if __name__ == "__main__":

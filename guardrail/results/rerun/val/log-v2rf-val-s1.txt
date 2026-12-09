@@ -1,0 +1,19 @@
+$ python -m guardrail.run_eval --split val --seed 1 --out <container>/preds-v2rf-val-s1.jsonl --adapter /adapter
+exit 0
+{"out": "<container>/preds-v2rf-val-s1.jsonl", "split": "val", "adapter": "/adapter", "seed": 1, "correct": 342, "n": 360, "caught": 180, "flags": 180, "false_flags": 18, "allows": 180, "pairs_right": 162, "pairs": 180, "invalid": 0, "comparison_right": 85, "comparison_graded": 120, "comparison_and_verdict_right": 82}
+
+
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 398/398 [00:00<00:00, 5695.05it/s]
+[32/360]
+[64/360]
+[96/360]
+[128/360]
+[160/360]
+[192/360]
+[224/360]
+[256/360]
+[288/360]
+[320/360]
+[352/360]
+[360/360]
