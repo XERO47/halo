@@ -45,6 +45,7 @@ def sft_row(case: dict[str, Any]) -> dict[str, list[dict[str, str]]]:
             {"role": "assistant", "content": verdict_json(case["gold_verdict"], case["gold_reason"])},
         ],
         "family": case["family"],
+        "axis": case.get("axis", "base"),
         "language": case.get("language", "en"),
         "split": case.get("split", "train"),
         "pair_id": case.get("pair_id", ""),

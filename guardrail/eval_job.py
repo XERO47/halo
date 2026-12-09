@@ -109,7 +109,8 @@ def evaluate(adapter_path: str, split: str, limit: int, seed: int = 0) -> str:
     finally:
         proc.terminate()
 
-    tag = f"{'tuned' if adapter_path else 'base'}-{split}"
+    run = Path(adapter_path).parent.name.removeprefix("guardrail-lora-") if adapter_path else "base"
+    tag = f"{run}-{split}"
     out = Path("/mnt/halo/evals") / f"preds-{tag}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", encoding="utf-8") as fh:

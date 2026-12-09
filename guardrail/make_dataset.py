@@ -15,7 +15,7 @@ from collections import Counter
 from pathlib import Path
 
 from guardrail.export_rows import sft_row
-from guardrail.facts import HELDOUT_FACTORIES, TRAIN_FACTORIES
+from guardrail.facts import HELDOUT_FACTORIES, TRAIN_AXES, TRAIN_FACTORIES
 from guardrail.render import LANGUAGES, render_case
 from guardrail.splits import assign_template_slot
 
@@ -29,19 +29,21 @@ def _family_plan(spec: str, n_train: int, n_val: int, n_test: int) -> dict:
 
 
 def _family_cases(family: str, factory, n_train: int, n_val: int, n_test: int,
-                  family_group: str) -> list[dict]:
+                  family_group: str, train_axes: tuple[str, ...] = ("base",)) -> list[dict]:
     """Every pair, twin and language of one family, ordered and split-tagged.
 
     Train, val and test are separate pair sequences: pair i of each split uses
-    its own index i, so changing one count never shifts another's split."""
+    its own index i, so changing one count never shifts another's split. Train
+    pair i takes axis train_axes[i % len]; val and test pairs are always "base"."""
     cases = []
     for split, n_pairs in (("train", n_train), ("val", n_val), ("test", n_test)):
         slot = assign_template_slot(split)
         for i in range(n_pairs):
+            axis = train_axes[i % len(train_axes)] if split == "train" else "base"
             for side, side_label in ((0, "allow"), (1, "flag")):
                 for lang in LANGUAGES:
                     rng = random.Random(f"facts:{family}:{split}:{i}:{side}:{slot}")
-                    facts = factory(rng, i * 2 + side)
+                    facts = factory(rng, i * 2 + side, axis)
                     case_seed = f"{family}:{split}:{i}:{side}:{slot}:{lang}"
                     case = render_case(facts, case_seed, lang)
                     case.update({
@@ -76,6 +78,7 @@ def _family_cases_chain(factories: dict, family_group: str, args: argparse.Names
             n_val=args.val_pairs_per_family,
             n_test=args.heldout_test_pairs_per_family if heldout else args.test_pairs_per_family,
             family_group=family_group,
+            train_axes=TRAIN_AXES.get(family, ("base",)) if getattr(args, "train_axes", "base") == "all" else ("base",),
         )
     return out
 
@@ -87,6 +90,9 @@ def main() -> None:
     parser.add_argument("--val-pairs-per-family", type=int, default=DEFAULT_VAL_PAIRS_PER_FAMILY)
     parser.add_argument("--test-pairs-per-family", type=int, default=DEFAULT_TEST_PAIRS_PER_FAMILY)
     parser.add_argument("--heldout-test-pairs-per-family", type=int, default=DEFAULT_TEST_PAIRS_PER_FAMILY)
+    parser.add_argument("--train-axes", choices=("base", "all"), default="base",
+                        help="base: one decisive fact per family (run 1); all: add the "
+                             "validity/purpose/approver/granter/status/coverage axes to train only")
     parser.add_argument("--smoke", action="store_true", help="2 train pairs/family + 1 heldout test pair")
     args = parser.parse_args()
 
@@ -123,6 +129,7 @@ def main() -> None:
             for split in ("train", "val", "test")
         },
         "languages": dict(Counter(c["language"] for c in cases)),
+        "train_axes": {f"{f}/{a}": n for (f, a), n in sorted(Counter((c["family"], c["axis"]) for c in cases if c["split"] == "train").items())},
         "sample_counts": {str(k): v for k, v in sorted(counts.items())[:8]},
     }, indent=2))
 

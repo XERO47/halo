@@ -89,13 +89,15 @@ def _prepare_scratch() -> None:
     volumes={"/mnt/halo": volume},
     timeout=4 * 3600,
 )
-def sft_halo(max_steps: int = 0, lora_r: int = 64, epochs: float = 1.0) -> dict:
-    """Halo LoRA SFT on the guardrail dataset, per the official Modal recipe."""
+def sft_halo(max_steps: int = 0, lora_r: int = 64, epochs: float = 1.0,
+             train_file: str = "data/train.jsonl", run_name: str = "") -> dict:
+    """Halo LoRA SFT on the guardrail dataset, per the official Modal recipe.
+    train_file is relative to the volume root; run_name names the output dir."""
     import whitehalo as wh
 
     _prepare_scratch()
     os.chdir("/workspace")
-    data_path = "/mnt/halo/data/train.jsonl"
+    data_path = f"/mnt/halo/{train_file}"
 
     extras = [
         wh.ConfigEntry(key="conversation_field", value="messages"),
@@ -117,7 +119,7 @@ def sft_halo(max_steps: int = 0, lora_r: int = 64, epochs: float = 1.0) -> dict:
     else:
         extras.append(wh.ConfigEntry(key="num_train_epochs", value=epochs))
 
-    tag = "smoke" if max_steps else "full"
+    tag = run_name or ("smoke" if max_steps else "full")
     cfg = wh.InlineConfig(
         model_name_or_path="Qwen/Qwen3-4B-Instruct-2507",
         output_dir=Path(f"/mnt/halo/checkpoints/guardrail-lora-{tag}"),

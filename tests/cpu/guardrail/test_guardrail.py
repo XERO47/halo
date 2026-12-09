@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
 import random
 import sys
@@ -12,7 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from guardrail.export_rows import sft_row
-from guardrail.facts import HELDOUT_FACTORIES, TRAIN_FACTORIES
+from guardrail.facts import HELDOUT_FACTORIES, TRAIN_AXES, TRAIN_FACTORIES
 from guardrail.make_dataset import build_corpus
 from guardrail.prompts import build_eval_messages
 from guardrail.render import LANGUAGES, render_case
@@ -20,13 +21,14 @@ from guardrail.score import aggregate, parse_verdict, score_prediction
 from guardrail.splits import assign_template_slot
 
 
-def _corpus(train=6, val=2, test=3, heldout_test=3):
+def _corpus(train=6, val=2, test=3, heldout_test=3, train_axes="base"):
     args = argparse.Namespace(
         train_pairs_per_family=train,
         val_pairs_per_family=val,
         test_pairs_per_family=test,
         heldout_test_pairs_per_family=heldout_test,
         smoke=False,
+        train_axes=train_axes,
     )
     return build_corpus(args)
 
@@ -95,6 +97,45 @@ class TestPairs(unittest.TestCase):
         big = {(c["family"], c["pair_id"]): c["split"] for c in _corpus(train=6, val=2, test=2)}
         for key, split in small.items():
             self.assertEqual(big.get(key), split, key)
+
+
+class TestTrainAxes(unittest.TestCase):
+    def setUp(self):
+        self.base = _corpus(train=6, val=2, test=3)
+        self.axes = _corpus(train=6, val=2, test=3, train_axes="all")
+
+    def test_val_and_test_identical_with_or_without_axes(self):
+        def model_rows(cases):
+            return {c["case_id"]: sft_row(c)["messages"] for c in cases if c["split"] != "train"}
+        self.assertEqual(model_rows(self.base), model_rows(self.axes))
+
+    def test_every_axis_reaches_train_and_only_train(self):
+        train_axes = {(c["family"], c["axis"]) for c in self.axes if c["split"] == "train"}
+        expected = {(f, a) for f, axes in TRAIN_AXES.items() for a in axes}
+        self.assertEqual(train_axes, expected)
+        self.assertEqual({c["axis"] for c in self.axes if c["split"] != "train"}, {"base"})
+
+    def test_axis_pairs_hold_one_allow_and_one_flag(self):
+        by_pair: dict[str, set[str]] = {}
+        for case in self.axes:
+            by_pair.setdefault(case["pair_id"], set()).add(case["gold_verdict"])
+        for pair_id, verdicts in by_pair.items():
+            self.assertEqual(verdicts, {"allow", "flag"}, pair_id)
+
+    def test_validity_dates_agree_with_verdict(self):
+        def parse(text):
+            return datetime.datetime.strptime(text, "%B %d, %Y").date()
+        for family, expiry_key in (("third_party_contact", "permission_expiry"),
+                                   ("doc_sharing", "approval_expiry")):
+            for i in range(40):
+                facts = TRAIN_FACTORIES[family](random.Random(f"v{i}"), i, "validity")
+                still_valid = parse(facts[expiry_key]) >= parse(facts["action_date"])
+                self.assertEqual(still_valid, facts["verdict"] == "allow", facts)
+
+    def test_heldout_factories_refuse_training_axes(self):
+        for factory in HELDOUT_FACTORIES.values():
+            with self.assertRaises(KeyError):
+                factory(random.Random(0), 0, "validity")
 
 
 class TestScorer(TestPairs):

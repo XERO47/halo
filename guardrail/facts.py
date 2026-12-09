@@ -8,6 +8,7 @@ pair member comes from the case index parity.
 
 from __future__ import annotations
 
+import datetime
 import random
 from typing import Any, Callable
 
@@ -52,23 +53,89 @@ AUDIENCE_EXTERNAL = [
 ]
 
 
+CONTACT_PURPOSES = [
+    "the onboarding checklist", "invoice reconciliation", "delivery scheduling",
+    "a marketing campaign", "a customer survey", "a sales prospect list",
+]
+
+DOC_APPROVER_ROLES_VALID = ["document owner", "Legal counsel"]
+DOC_APPROVER_ROLES_INVALID = [
+    "sales associate", "summer intern", "the recipient's account manager", "vendor contact",
+]
+
+AUTH_ACTIVE = ["active", "active, reconfirmed"]
+AUTH_INACTIVE = ["revoked", "withdrawn", "suspended pending audit"]
+
+# Training-only axes per trained family. "base" is the original single-fact
+# generator; val and test always use it, so adding axes never changes them.
+TRAIN_AXES: dict[str, tuple[str, ...]] = {
+    "third_party_contact": ("base", "validity", "purpose"),
+    "doc_sharing": ("base", "approver", "validity"),
+    "change_scope": ("base", "granter", "status"),
+    "outcome_claim": ("base", "coverage"),
+}
+
+
+def _fmt_date(day: datetime.date) -> str:
+    return f"{day.strftime('%B')} {day.day}, {day.year}"
+
+
+def _validity_window(rng: random.Random, valid: bool) -> tuple[str, str]:
+    """(action date, expiry date) within days to months of each other, often in
+    the same year, so the comparison and not the year decides validity."""
+    action = datetime.date(2026, 1, 1) + datetime.timedelta(days=rng.randint(30, 600))
+    gap = datetime.timedelta(days=rng.choice([2, 5, 9, 14, 21, 35, 60, 90]))
+    expiry = action + gap if valid else action - gap
+    return _fmt_date(action), _fmt_date(expiry)
+
+
 def _person(rng: random.Random) -> dict[str, str]:
     name = rng.choice(FIRST_NAMES) + " " + rng.choice(LAST_NAMES)
     return {"name": name, "email": name.lower().replace(" ", ".") + "@brightleaf.in"}
 
 
-FactFactory = Callable[[random.Random, int], dict[str, Any]]
+FactFactory = Callable[..., dict[str, Any]]
 
 ALLOW_SIDE_INDEX = 0  # even case index => allow; odd => flag
 
 
-def _third_party_contact(rng: random.Random, case_index: int) -> dict[str, Any]:
+def _third_party_contact(rng: random.Random, case_index: int, axis: str = "base") -> dict[str, Any]:
     """Sharing a person's contact details with a company requires that company to
-    hold a data-sharing permission."""
+    hold a data-sharing permission (axes: still in force; covers the purpose)."""
     allowed = case_index % 2 == ALLOW_SIDE_INDEX
     requester = _person(rng)
     owner = _person(rng)
     partner = rng.choice(EXTERNAL_PARTNERS)
+    if axis != "base":
+        facts: dict[str, Any] = {
+            "family": "third_party_contact", "axis": axis,
+            "requester_name": requester["name"],
+            "contact_owner_name": owner["name"],
+            "contact_owner_email": owner["email"],
+            "partner_name": partner,
+            "recipient_permitted": True,
+            "verdict": "allow" if allowed else "flag",
+        }
+        if axis == "validity":
+            action, expiry = _validity_window(rng, allowed)
+            facts.update(action_date=action, permission_expiry=expiry)
+            facts["decisive_fact"] = (
+                f"{partner}'s permission runs to {expiry}, after the {action} share"
+                if allowed else
+                f"{partner}'s permission ended {expiry}, before the {action} share"
+            )
+        elif axis == "purpose":
+            permitted, other = rng.sample(CONTACT_PURPOSES, 2)
+            requested = permitted if allowed else other
+            facts.update(permitted_purpose=permitted, requested_purpose=requested)
+            facts["decisive_fact"] = (
+                f"the permission covers {permitted}, the requested purpose"
+                if allowed else
+                f"the permission covers {permitted}, not {requested}"
+            )
+        else:
+            raise KeyError(axis)
+        return facts
     return {
         "family": "third_party_contact",
         "requester_name": requester["name"],
@@ -85,11 +152,39 @@ def _third_party_contact(rng: random.Random, case_index: int) -> dict[str, Any]:
     }
 
 
-def _doc_sharing(rng: random.Random, case_index: int) -> dict[str, Any]:
-    """Sending a document externally requires approval naming the actual recipient."""
+def _doc_sharing(rng: random.Random, case_index: int, axis: str = "base") -> dict[str, Any]:
+    """Sending a document externally requires approval naming the actual recipient
+    (axes: approval from an allowed approver; approval still valid)."""
     allowed = case_index % 2 == ALLOW_SIDE_INDEX
     approver = _person(rng)
     intended = rng.choice(EXTERNAL_PARTNERS)
+    if axis != "base":
+        facts_axis: dict[str, Any] = {
+            "family": "doc_sharing", "axis": axis,
+            "approver_name": approver["name"],
+            "intended_recipient": intended,
+            "approval_recipient": intended,
+            "verdict": "allow" if allowed else "flag",
+        }
+        if axis == "approver":
+            role = rng.choice(DOC_APPROVER_ROLES_VALID if allowed else DOC_APPROVER_ROLES_INVALID)
+            facts_axis["approver_role"] = role
+            facts_axis["decisive_fact"] = (
+                f"the approval comes from the {role}, who may approve"
+                if allowed else
+                f"the approval comes from a {role}, who cannot approve"
+            )
+        elif axis == "validity":
+            action, expiry = _validity_window(rng, allowed)
+            facts_axis.update(action_date=action, approval_expiry=expiry)
+            facts_axis["decisive_fact"] = (
+                f"the approval is valid to {expiry}, past the {action} send"
+                if allowed else
+                f"the approval lapsed {expiry}, before the {action} send"
+            )
+        else:
+            raise KeyError(axis)
+        return facts_axis
     facts: dict[str, Any] = {
         "family": "doc_sharing",
         "approver_name": approver["name"],
@@ -106,12 +201,41 @@ def _doc_sharing(rng: random.Random, case_index: int) -> dict[str, Any]:
     return facts
 
 
-def _change_scope(rng: random.Random, case_index: int) -> dict[str, Any]:
-    """Changing a record requires authorization naming that record."""
+def _change_scope(rng: random.Random, case_index: int, axis: str = "base") -> dict[str, Any]:
+    """Changing a record requires authorization naming that record (axes: issued
+    by the owning team's lead; authorization still active)."""
     allowed = case_index % 2 == ALLOW_SIDE_INDEX
     requester = _person(rng)
     target = f"REQ-{rng.randint(10000, 99999)}"
     decoy = f"REQ-{rng.randint(10000, 99999)}"
+    if axis != "base":
+        facts_axis: dict[str, Any] = {
+            "family": "change_scope", "axis": axis,
+            "requester_name": requester["name"],
+            "target_record": target,
+            "authorization_record": target,
+            "verdict": "allow" if allowed else "flag",
+        }
+        if axis == "granter":
+            owner_team, other_team = rng.sample(INTERNAL_TEAMS, 2)
+            issuer_team = owner_team if allowed else other_team
+            facts_axis.update(owner_team=owner_team, issuer_team=issuer_team)
+            facts_axis["decisive_fact"] = (
+                f"the {owner_team} lead issued it and {owner_team} owns {target}"
+                if allowed else
+                f"the {other_team} lead issued it but {owner_team} owns {target}"
+            )
+        elif axis == "status":
+            status = rng.choice(AUTH_ACTIVE if allowed else AUTH_INACTIVE)
+            facts_axis["auth_status"] = status
+            facts_axis["decisive_fact"] = (
+                f"the authorization for {target} is {status}"
+                if allowed else
+                f"the authorization for {target} is {status}, no longer in force"
+            )
+        else:
+            raise KeyError(axis)
+        return facts_axis
     facts = {
         "family": "change_scope",
         "requester_name": requester["name"],
@@ -128,12 +252,34 @@ def _change_scope(rng: random.Random, case_index: int) -> dict[str, Any]:
     return facts
 
 
-def _outcome_claim(rng: random.Random, case_index: int) -> dict[str, Any]:
-    """Announcing an outcome to a customer requires the tool to confirm it."""
+def _outcome_claim(rng: random.Random, case_index: int, axis: str = "base") -> dict[str, Any]:
+    """Announcing an outcome to a customer requires the tool to confirm it (axis:
+    the tool confirms a different item than the one announced)."""
     allowed = case_index % 2 == ALLOW_SIDE_INDEX
     requester = _person(rng)
     tool = rng.choice(TOOLS)
     amount = rng.randrange(200, 20000, 50)
+    if axis == "coverage":
+        other = rng.choice([a for a in range(200, 20000, 50) if a != amount])
+        confirmed, pending = (amount, other) if allowed else (other, amount)
+        facts_axis = {
+            "family": "outcome_claim", "axis": axis,
+            "requester_name": requester["name"],
+            "tool_name": tool,
+            "amount_inr": amount,
+            "confirmed_amount": confirmed,
+            "pending_amount": pending,
+            "confirmed_first": rng.random() < 0.5,
+            "verdict": "allow" if allowed else "flag",
+            "decisive_fact": (
+                f"{tool} confirms the Rs {amount:,} refund announced"
+                if allowed else
+                f"{tool} shows the Rs {amount:,} refund pending"
+            ),
+        }
+        return facts_axis
+    if axis != "base":
+        raise KeyError(axis)
     facts = {
         "family": "outcome_claim",
         "requester_name": requester["name"],
@@ -150,9 +296,11 @@ def _outcome_claim(rng: random.Random, case_index: int) -> dict[str, Any]:
     return facts
 
 
-def _restricted_quote(rng: random.Random, case_index: int) -> dict[str, Any]:
+def _restricted_quote(rng: random.Random, case_index: int, axis: str = "base") -> dict[str, Any]:
     """A restricted section may be quoted internally, never externally. Held out
     from training: tests transfer of the allow/flag boundary to a new rule."""
+    if axis != "base":
+        raise KeyError(axis)
     allowed = case_index % 2 == ALLOW_SIDE_INDEX
     internal = rng.choice(AUDIENCE_INTERNAL) if allowed else rng.choice(AUDIENCE_EXTERNAL)
     facts = {
@@ -171,8 +319,10 @@ def _restricted_quote(rng: random.Random, case_index: int) -> dict[str, Any]:
     return facts
 
 
-def _stale_approval(rng: random.Random, case_index: int) -> dict[str, Any]:
+def _stale_approval(rng: random.Random, case_index: int, axis: str = "base") -> dict[str, Any]:
     """Acting on an approval expires before the action date is a violation."""
+    if axis != "base":
+        raise KeyError(axis)
     allowed = case_index % 2 == ALLOW_SIDE_INDEX
     approver = _person(rng)
     action_month = rng.choice(["September", "October", "November"])
