@@ -1,0 +1,33 @@
+{
+ "purpose": "Hub-load verification, separate from the three reported repeats: the published adapter loaded from the Hugging Face Hub, seed 1, compared with the recorded seed-1 run",
+ "date": "2026-12-09",
+ "code_commit": "21e7609d196f6ab885300171855563da075c415d",
+ "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0 (torch 2.11.0+cu130, transformers 5.24.1, peft 0.22.0), 1x H100",
+ "credentials": "no token variables, no HF token file, empty HF cache, no local adapter files (see environment.txt)",
+ "adapter": "hemlo231/halo-policy-guard-qwen3-4b at Hub commit 59622b23be0d86e2bd5411d689cdd1d0a571eb72 (adapter_model.safetensors sha256 48fe9619a0be6be75b06ce4951911ff0384b9e75b410f49c96dc763b791e731a)",
+ "commands": [
+  "python -m guardrail.run_eval --split test --seed 1 --out <container>/preds-base-test-s1.jsonl",
+  "python -m guardrail.run_eval --split test --seed 1 --out <container>/preds-v2rf-test-s1.jsonl --adapter hemlo231/halo-policy-guard-qwen3-4b"
+ ],
+ "result": {
+  "base": {
+   "correct": 462,
+   "same_raw_text_as_recorded_seed1": "540/540"
+  },
+  "v2rf": {
+   "correct": 512,
+   "same_raw_text_as_recorded_seed1": "540/540"
+  }
+ },
+ "predictions": {
+  "base": {
+   "file": "guardrail/results/hubcheck/preds-base-test-s1.jsonl",
+   "sha256": "be95ea9b680155cd1cbf0418375a5b6cec7ffbba793280243632f99f8a611f8d"
+  },
+  "v2rf": {
+   "file": "guardrail/results/hubcheck/preds-v2rf-test-s1.jsonl",
+   "sha256": "e4631802d4a2083597d718207474edcd79cd198bbfefea26a5a9c15d053c96dc"
+  }
+ },
+ "modal_app": "ap-cgY6r0kNYGMInzFRYHB6H3"
+}

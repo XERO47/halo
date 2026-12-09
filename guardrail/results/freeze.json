@@ -1,7 +1,7 @@
 {
  "status": "final: the test split was evaluated once per model with everything below frozen",
  "date": "2026-12-09",
- "eval_code_commit": "4bc71a2bbff0220793f1e60ecf2e98fe1578f408",
+ "eval_code_commit": "791c6810b331378f47a507f3793ab7112bb3d310",
  "adapter": {
   "run": "v2rf",
   "checkpoint": "checkpoint-45",
@@ -41,5 +41,6 @@
   "modal_app": "ap-qFoHEKYEpHPbV08hw5W4KM",
   "log": "guardrail/results/train/sft-v2rf-run.log",
   "train_file_sha256": "0537babe50868e62734dac08ec0dd0cb4c0a641a95041064f91a0a711f05c9a4"
- }
+ },
+ "eval_code_commit_note": "commits re-authored as XERO47 on 2026-12-09 with identical trees; this commit was first recorded as 4bc71a2bbff0220793f1e60ecf2e98fe1578f408"
 }

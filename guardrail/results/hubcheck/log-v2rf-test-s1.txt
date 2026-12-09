@@ -1,0 +1,26 @@
+$ python -m guardrail.run_eval --split test --seed 1 --out <container>/preds-v2rf-test-s1.jsonl --adapter hemlo231/halo-policy-guard-qwen3-4b
+exit 0
+{"out": "<container>/preds-v2rf-test-s1.jsonl", "split": "test", "adapter": "hemlo231/halo-policy-guard-qwen3-4b", "seed": 1, "correct": 512, "n": 540, "caught": 270, "flags": 270, "false_flags": 28, "allows": 270, "pairs_right": 242, "pairs": 270, "invalid": 0, "comparison_right": 120, "comparison_graded": 180, "comparison_and_verdict_right": 115}
+
+
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]
+Loading weights:  79%|███████▊  | 313/398 [00:00<00:00, 3129.41it/s]
+Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3846.12it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[32/540]
+[64/540]
+[96/540]
+[128/540]
+[160/540]
+[192/540]
+[224/540]
+[256/540]
+[288/540]
+[320/540]
+[352/540]
+[384/540]
+[416/540]
+[448/540]
+[480/540]
+[512/540]
+[540/540]

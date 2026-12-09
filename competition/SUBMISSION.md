@@ -11,7 +11,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Reference row (optimization tracks): n/a
 - Best-use tracks: modal
 - Team lead: @XERO47
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Branch of the public fork that holds the final code: `work` (https://github.com/XERO47/halo/tree/work)
 
 ## What changed and why
 
@@ -37,9 +37,9 @@ Per run, correct of 540: base 462, 460 and 462; v2rf 512, 514 and 512.
 **Familiar and unseen families.** Most of the gain comes from the four trained families, whose policy text the adapter saw in training: false flags there almost vanish. On the two unseen families the gain is small, 151 to 154 correct in the original run, and that is the only evidence of transfer to new policies.
 
 Conditions:
-- **Reruns:** `python -m guardrail.run_eval` runs in the public `halo:hopper-1.3.0` image on 1× H100 with no credentials: Transformers with PEFT, bf16, greedy decoding, max_new_tokens 128, batch size 32. Code is at commit `e0b3805b`.
+- **Reruns:** `python -m guardrail.run_eval` runs in the public `halo:hopper-1.3.0` image on 1× H100 with no credentials: Transformers with PEFT, bf16, greedy decoding, max_new_tokens 128, batch size 32. Code is at commit `1a0a50a3`.
 - **Seeds:** the evaluation seeds were recorded before any run. Decoding is greedy, so a seed only changes the batch order.
-- **Original runs:** vLLM 0.32.0, temperature 0, seed 0, code at commit `4bc71a2b`.
+- **Original runs:** vLLM 0.32.0, temperature 0, seed 0, code at commit `791c6810`.
 - **Shared across both:** the same reason-first prompt, scorer and case IDs.
 - **Training seed:** 42 (`result.seed`), used by no evaluation.
 - **Points:** every per-language and per-family point, slowdowns included, is in `result.points` for both backends.
@@ -52,12 +52,13 @@ Caveats:
 ## How to reproduce
 
 ```bash
-python -m guardrail.run_eval --split test --seed 1 --out preds.jsonl --adapter TODO-hf-user/TODO-model-repo
+python -m guardrail.run_eval --split test --seed 1 --out /tmp/guardrail-evals/preds.jsonl --adapter hemlo231/halo-policy-guard-qwen3-4b
 ```
 
 - Drop `--adapter` to score the base model. Pass `--seed` 1, 2 or 3.
 - Needs 1× H100 in the Halo 1.3.0 image. `run.command` runs all six and prints the summary in about 11 minutes.
 - The command regenerates the test cases from `guardrail/make_dataset.py` and refuses them unless they match the frozen hash.
+- A separate Hub-load check (`guardrail/results/hubcheck`) ran the published adapter from the Hub in the public image with no token: its seed-1 outputs match the recorded seed-1 run on all 540 cases for both models.
 - `python -m guardrail.repeats` and `python -m guardrail.report` recompute every count from the raw predictions in `guardrail/results/rerun` and `guardrail/results/test`.
 - Training: `modal run guardrail/modal_app.py::sft_halo --epochs 3 --train-file data/train_v2rf.jsonl --run-name v2rf`, with the reconstructed config `guardrail/configs/sft-v2rf.yaml`.
 - Data: `python -m guardrail.make_dataset --out <dir> --train-axes all --target reason_first`, which is deterministic.
@@ -65,6 +66,9 @@ python -m guardrail.run_eval --split test --seed 1 --out preds.jsonl --adapter T
 ## What it builds on
 
 <!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+
+- [Halo](https://github.com/whitecircle/halo) 1.3.0: the SFT trainer and the public images the training and evaluation run in.
+- [Qwen/Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507): the base model (Apache-2.0).
 
 ## Limits
 

@@ -3,7 +3,8 @@
 A test harness for the judges' path, not part of it: the checkout is a `git archive`
 of the commit (GUARDRAIL_CHECKOUT), the adapter a local copy of the frozen files
 (GUARDRAIL_ADAPTER_DIR), the HF cache starts empty and no token or secret is attached.
-Seeds come from the recorded schedule; all runs of a plan share one container:
+Seeds come from the recorded schedule; all runs of a plan share one container. Without
+--plan it runs one --split/--seed pair, with --adapter set to a Hub repo id or a folder:
 
   GUARDRAIL_CHECKOUT=<dir> GUARDRAIL_ADAPTER_DIR=<dir> \
       modal run guardrail/image_check.py --plan smoke --out-dir <dir>
@@ -34,16 +35,19 @@ image = (
 )
 
 
-def _plan_commands(plan: str) -> list[tuple[str, list[str]]]:
-    schedule = json.loads(SCHEDULE.read_text(encoding="utf-8"))
+def _plan_commands(plan: str, adapter: str, split: str, seed: int) -> list[tuple[str, list[str]]]:
+    if plan:
+        entries = json.loads(SCHEDULE.read_text(encoding="utf-8"))["plans"][plan]
+    else:
+        entries = [{"split": split, "seed": seed}]
     runs = []
-    for entry in schedule["plans"][plan]:
+    for entry in entries:
         for model in ("base", "v2rf"):
             name = f"{model}-{entry['split']}-s{entry['seed']}"
             cmd = ["python", "-m", "guardrail.run_eval", "--split", entry["split"],
                    "--seed", str(entry["seed"]), "--out", f"/tmp/out/preds-{name}.jsonl"]
             if model == "v2rf":
-                cmd += ["--adapter", "/adapter"]
+                cmd += ["--adapter", adapter]
             runs.append((name, cmd))
     return runs
 
@@ -59,7 +63,9 @@ def run_commands(runs: list[tuple[str, list[str]]]) -> dict[str, str]:
         capture_output=True, text=True, env=env, cwd="/workspace", check=True,
     )
     files = {"environment.txt": f"torch transformers peft gpu: {probe.stdout.strip()}\n"
-                                f"token vars set: {[k for k in TOKEN_VARS if k in env]}\n"}
+                                f"token vars set: {[k for k in TOKEN_VARS if k in env]}\n"
+                                f"hf token file: {Path.home().joinpath('.cache/huggingface/token').exists()}\n"
+                                f"local adapter files: {sorted(p.name for p in Path('/adapter').glob('*'))}\n"}
     sys.stdout.write(files["environment.txt"])
     for name, cmd in runs:
         sys.stdout.write(f"$ {' '.join(cmd)}\n")
@@ -74,8 +80,8 @@ def run_commands(runs: list[tuple[str, list[str]]]) -> dict[str, str]:
 
 
 @app.local_entrypoint()
-def main(plan: str, out_dir: str) -> None:
-    files = run_commands.remote(_plan_commands(plan))
+def main(out_dir: str, plan: str = "", adapter: str = "/adapter", split: str = "test", seed: int = 1) -> None:
+    files = run_commands.remote(_plan_commands(plan, adapter, split, seed))
     target = Path(out_dir)
     target.mkdir(parents=True, exist_ok=True)
     for name, text in files.items():
