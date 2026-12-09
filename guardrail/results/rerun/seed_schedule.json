@@ -1,0 +1,18 @@
+{
+ "recorded": "2026-12-09, before any Transformers-backend run",
+ "training_seed": 42,
+ "training_seed_note": "used only by the v2rf SFT run; no evaluation uses it",
+ "original_vllm_eval_seed": 0,
+ "original_vllm_eval_note": "the single vLLM 0.32.0 run per model on test (guardrail/results/test); kept separate from these runs",
+ "evaluation_seed_effect": "decoding is greedy, so the seed changes no sampling: it seeds torch and shuffles the order cases are batched in (batch size 32), which changes padding and batch neighbours",
+ "plans": {
+  "smoke": [
+   {"split": "val", "seed": 1}
+  ],
+  "test": [
+   {"split": "test", "seed": 1},
+   {"split": "test", "seed": 2},
+   {"split": "test", "seed": 3}
+  ]
+ }
+}
