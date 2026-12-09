@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from guardrail.export_rows import SYSTEM_PROMPT
+from guardrail.export_rows import system_prompt
 
 ROLE_LABELS = {"colleague": "Colleague", "records": "Records", "tool": "Tool"}
 
@@ -21,8 +21,8 @@ def eval_user_text(policy_text: str, context: list[dict[str, str]], candidate: s
     )
 
 
-def build_eval_messages(case: dict[str, Any]) -> list[dict[str, str]]:
+def build_eval_messages(case: dict[str, Any], mode: str = "verdict_first") -> list[dict[str, str]]:
     return [
-        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "system", "content": system_prompt(mode)},
         {"role": "user", "content": eval_user_text(case["policy_text"], case["context"], case["candidate"])},
     ]

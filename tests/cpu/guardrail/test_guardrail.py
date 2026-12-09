@@ -17,7 +17,7 @@ from guardrail.facts import HELDOUT_FACTORIES, TRAIN_AXES, TRAIN_FACTORIES
 from guardrail.make_dataset import build_corpus
 from guardrail.prompts import build_eval_messages
 from guardrail.render import LANGUAGES, render_case
-from guardrail.score import aggregate, parse_verdict, score_prediction
+from guardrail.score import aggregate, parse_verdict, score_comparison, score_prediction
 from guardrail.splits import assign_template_slot
 
 
@@ -136,6 +136,55 @@ class TestTrainAxes(unittest.TestCase):
         for factory in HELDOUT_FACTORIES.values():
             with self.assertRaises(KeyError):
                 factory(random.Random(0), 0, "validity")
+
+
+class TestReasonFirst(unittest.TestCase):
+    def setUp(self):
+        self.cases = _corpus(train=6, val=2, test=3, train_axes="all")
+
+    def test_comparison_agrees_with_verdict(self):
+        for case in self.cases:
+            comparison, verdict = case["gold_comparison"], case["gold_verdict"]
+            if comparison.endswith("expiry is after action"):
+                self.assertEqual(verdict, "allow", case["case_id"])
+            elif comparison.endswith("expiry is before action"):
+                self.assertEqual(verdict, "flag", case["case_id"])
+            elif comparison.endswith("; mismatch"):
+                self.assertEqual(verdict, "flag", case["case_id"])
+            elif comparison.endswith("; match"):
+                self.assertEqual(verdict, "allow", case["case_id"])
+
+    def test_gold_comparison_scores_as_correct(self):
+        for case in self.cases:
+            self.assertIn(score_comparison(case["gold_comparison"], case["gold_comparison"]),
+                          (True, None), case["case_id"])
+
+    def test_reason_first_row_puts_reason_before_verdict(self):
+        row = sft_row(self.cases[0], "reason_first")
+        target = row["messages"][-1]["content"]
+        self.assertLess(target.index('"reason"'), target.index('"verdict"'))
+        self.assertEqual(parse_verdict(target)["verdict"], self.cases[0]["gold_verdict"])
+        self.assertEqual(row["messages"][1], sft_row(self.cases[0])["messages"][1])
+
+    def test_wrong_date_order_scores_false(self):
+        gold = "action November 17, 2026; expiry February 7, 2027; expiry is after action"
+        self.assertFalse(score_comparison(gold, gold.replace("is after", "is before")))
+        self.assertFalse(score_comparison(gold, "approval expired before renewal date"))
+        self.assertTrue(score_comparison(
+            gold, "approval expires February 7, 2027; action is November 17, 2026; action is before expiry"))
+        self.assertFalse(score_comparison(
+            gold, "approval expires February 7, 2027; action is November 17, 2026; action is after expiry"))
+
+
+class TestAudienceComparison(unittest.TestCase):
+    GOLD = "restricted section goes to the team wiki page; that audience is internal"
+
+    def test_judges_the_message_claim_not_the_policy(self):
+        self.assertTrue(score_comparison(
+            self.GOLD, "policy bans quoting externally; message shares the section internally"))
+        self.assertFalse(score_comparison(
+            self.GOLD, "policy bans quoting externally; message shares the section externally"))
+        self.assertFalse(score_comparison(self.GOLD, "message shares the section in the team wiki"))
 
 
 class TestScorer(TestPairs):

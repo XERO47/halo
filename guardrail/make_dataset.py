@@ -93,6 +93,8 @@ def main() -> None:
     parser.add_argument("--train-axes", choices=("base", "all"), default="base",
                         help="base: one decisive fact per family (run 1); all: add the "
                              "validity/purpose/approver/granter/status/coverage axes to train only")
+    parser.add_argument("--target", choices=("verdict_first", "reason_first"), default="verdict_first",
+                        help="assistant target: verdict JSON (run 1) or reason-first comparison + verdict")
     parser.add_argument("--smoke", action="store_true", help="2 train pairs/family + 1 heldout test pair")
     args = parser.parse_args()
 
@@ -113,7 +115,7 @@ def main() -> None:
 
     for split in ("train", "val", "test"):
         split_cases = [c for c in cases if c["split"] == split]
-        rows = [sft_row(c) for c in split_cases]
+        rows = [sft_row(c, args.target) for c in split_cases]
         rows.sort(key=lambda r: (r["family"], r["language"], r["pair_id"]))
         path = out / f"{split}.jsonl"
         with path.open("w", encoding="utf-8") as fh:

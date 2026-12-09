@@ -74,7 +74,8 @@ def _wait_health(minutes: float = 12.0) -> None:
     volumes={"/mnt/halo": volume},
     timeout=3 * 3600,
 )
-def evaluate(adapter_path: str, split: str, limit: int, seed: int = 0) -> str:
+def evaluate(adapter_path: str, split: str, limit: int, seed: int = 0,
+             prompt: str = "verdict_first", max_tokens: int = 96) -> str:
     """Serve, evaluate the requested cases, write predictions to the volume."""
     _prepare_imports()
     from guardrail.prompts import build_eval_messages
@@ -89,8 +90,8 @@ def evaluate(adapter_path: str, split: str, limit: int, seed: int = 0) -> str:
         for i, case in enumerate(cases):
             body = json.dumps({
                 "model": model_name,
-                "messages": build_eval_messages(case),
-                "temperature": 0.0, "max_tokens": 96, "seed": seed,
+                "messages": build_eval_messages(case, prompt),
+                "temperature": 0.0, "max_tokens": max_tokens, "seed": seed,
             }).encode()
             req = urllib.request.Request(
                 "http://localhost:8000/v1/chat/completions",
@@ -110,7 +111,7 @@ def evaluate(adapter_path: str, split: str, limit: int, seed: int = 0) -> str:
         proc.terminate()
 
     run = Path(adapter_path).parent.name.removeprefix("guardrail-lora-") if adapter_path else "base"
-    tag = f"{run}-{split}"
+    tag = f"{run}-{split}" if prompt == "verdict_first" else f"{run}-{prompt}-{split}"
     out = Path("/mnt/halo/evals") / f"preds-{tag}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", encoding="utf-8") as fh:
@@ -127,6 +128,8 @@ def evaluate(adapter_path: str, split: str, limit: int, seed: int = 0) -> str:
 
 
 @app.local_entrypoint()
-def main(adapter_path: str = "", split: str = "val", limit: int = 60) -> None:
+def main(adapter_path: str = "", split: str = "val", limit: int = 60,
+         prompt: str = "verdict_first", max_tokens: int = 96) -> None:
     """adapter_path is relative to the volume root, e.g. checkpoints/guardrail-lora-full."""
-    print(evaluate.remote(adapter_path=adapter_path, split=split, limit=limit))
+    print(evaluate.remote(adapter_path=adapter_path, split=split, limit=limit,
+                          prompt=prompt, max_tokens=max_tokens))

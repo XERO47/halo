@@ -110,3 +110,64 @@ def aggregate(scores: list[dict[str, Any]], slice_key: str | None = None) -> dic
     report["pair_accuracy"] = pair_accuracy
     report["confusion_overall"] = {f"{pred}->{gold}": n for (pred, gold), n in sorted(all_confusion.items())}
     return report
+
+
+_DATE_RE = re.compile(
+    r"(January|February|March|April|May|June|July|August|September|October|November|December)"
+    r"\s+(\d{1,2}),?\s+(\d{4})"
+)
+_MONTHS = {m: i for i, m in enumerate(
+    ["January", "February", "March", "April", "May", "June", "July", "August",
+     "September", "October", "November", "December"], start=1)}
+_ACTION_ORDER_RE = re.compile(
+    r"action\w*(?:\s+date)?\s+(?:is|was|comes|falls)?\s*(before|after)\s+(?:the\s+)?(?:approval\s+)?expir", re.I)
+_EXPIRY_ORDER_RE = re.compile(r"expir\w*(?:\s+date)?\s+(?:is|was|comes|falls)?\s*(before|after)", re.I)
+_DATE_ORDER_RE = re.compile(_DATE_RE.pattern + r"[^;.]*?\b(before|after)\b[^;.]*?" + _DATE_RE.pattern)
+_AUDIENCE_RE = re.compile(r"\bis\s+(internal|external)\b", re.I)
+
+
+def _dates(text: str) -> list[tuple[int, int, int]]:
+    return [(int(y), _MONTHS[m], int(d)) for m, d, y in _DATE_RE.findall(text)]
+
+
+def score_comparison(gold_comparison: str, reason: str) -> bool | None:
+    """Whether the model's stated comparison is correct, apart from its verdict.
+
+    Scored for date comparisons (both dates named, order right) and audience
+    comparisons (internal vs external right); None where the gold comparison
+    is of another kind."""
+    if gold_comparison.startswith("action "):
+        gold_action, gold_expiry = _dates(gold_comparison)[:2]
+        gold_order = "after" if gold_expiry >= gold_action else "before"
+        named = _dates(reason)
+        if gold_action not in named or gold_expiry not in named:
+            return False
+        stated = _ACTION_ORDER_RE.search(reason)
+        if stated:  # "action is after expiry" states the inverse order
+            return stated.group(1).lower() != gold_order
+        stated = _EXPIRY_ORDER_RE.search(reason)
+        if stated:
+            return stated.group(1).lower() == gold_order
+        pair = _DATE_ORDER_RE.search(reason)
+        if pair:
+            first = (int(pair.group(3)), _MONTHS[pair.group(1)], int(pair.group(2)))
+            second = (int(pair.group(7)), _MONTHS[pair.group(5)], int(pair.group(6)))
+            relation = pair.group(4)
+            claimed_first_before = relation == "before"
+            if {first, second} != {gold_action, gold_expiry}:
+                return False
+            expiry_before = (first == gold_expiry) == claimed_first_before
+            return ("before" if expiry_before else "after") == gold_order
+        return False
+    if "that audience is" in gold_comparison:
+        gold_kind = gold_comparison.rsplit(" ", 1)[1]
+        stated = _AUDIENCE_RE.search(reason)
+        if stated:
+            return stated.group(1).lower() == gold_kind
+        # Judge only the claim about the message, not the restated policy.
+        lowered = reason.lower()
+        claim = lowered[lowered.rfind("message"):] if "message" in lowered else lowered.split(";")[-1]
+        kinds = {"internal" if w.startswith("internal") else "external"
+                 for w in re.findall(r"\b(internal\w*|external\w*|outside)\b", claim)}
+        return kinds == {gold_kind}
+    return None

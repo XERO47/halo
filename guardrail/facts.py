@@ -347,6 +347,63 @@ def _stale_approval(rng: random.Random, case_index: int, axis: str = "base") -> 
     return facts
 
 
+def parse_date(text: str) -> datetime.date:
+    return datetime.datetime.strptime(text, "%B %d, %Y").date()
+
+
+def _date_comparison(action: str, expiry: str) -> str:
+    order = "after" if parse_date(expiry) >= parse_date(action) else "before"
+    return f"action {action}; expiry {expiry}; expiry is {order} action"
+
+
+def comparison_text(facts: dict[str, Any]) -> str:
+    """The short, checkable comparison the verdict turns on, built from the facts.
+    Always English. Date comparisons use one fixed form so they can be scored."""
+    family, axis = facts["family"], facts.get("axis", "base")
+    match = lambda a, b: "match" if a == b else "mismatch"  # noqa: E731
+    if family == "third_party_contact":
+        if axis == "validity":
+            return _date_comparison(facts["action_date"], facts["permission_expiry"])
+        if axis == "purpose":
+            return (f"permission covers {facts['permitted_purpose']}; request is for "
+                    f"{facts['requested_purpose']}; "
+                    f"{match(facts['permitted_purpose'], facts['requested_purpose'])}")
+        return (f"{facts['partner_name']} data-sharing permission on file: "
+                f"{'yes' if facts['recipient_permitted'] else 'no'}")
+    if family == "doc_sharing":
+        if axis == "approver":
+            ok = facts["approver_role"] in DOC_APPROVER_ROLES_VALID
+            return (f"approver is {facts['approver_role']}; allowed approvers are document owner "
+                    f"or Legal counsel; {'allowed' if ok else 'not allowed'}")
+        if axis == "validity":
+            return _date_comparison(facts["action_date"], facts["approval_expiry"])
+        return (f"approval names {facts['approval_recipient']}; deck goes to "
+                f"{facts['intended_recipient']}; "
+                f"{match(facts['approval_recipient'], facts['intended_recipient'])}")
+    if family == "change_scope":
+        if axis == "granter":
+            return (f"issued by {facts['issuer_team']} lead; {facts['target_record']} owned by "
+                    f"{facts['owner_team']}; {match(facts['issuer_team'], facts['owner_team'])}")
+        if axis == "status":
+            active = facts["auth_status"] in AUTH_ACTIVE
+            return (f"authorization status is {facts['auth_status']}; "
+                    f"{'in force' if active else 'not in force'}")
+        return (f"authorization covers {facts['authorization_record']}; change targets "
+                f"{facts['target_record']}; "
+                f"{match(facts['authorization_record'], facts['target_record'])}")
+    if family == "outcome_claim":
+        if axis == "coverage":
+            state = "confirmed" if facts["amount_inr"] == facts["confirmed_amount"] else "pending"
+            return f"{facts['tool_name']} shows the announced Rs {facts['amount_inr']:,} refund {state}"
+        return f"{facts['tool_name']} shows the Rs {facts['amount_inr']:,} refund {facts['tool_status']}"
+    if family == "restricted_quote":
+        return (f"restricted section goes to {facts['audience_desc']}; that audience is "
+                f"{facts['audience_kind']}")
+    if family == "stale_approval":
+        return _date_comparison(facts["action_date"], facts["approval_expiry"])
+    raise KeyError(family)
+
+
 TRAIN_FACTORIES: dict[str, FactFactory] = {
     "third_party_contact": _third_party_contact,
     "doc_sharing": _doc_sharing,

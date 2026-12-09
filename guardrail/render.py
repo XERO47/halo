@@ -14,6 +14,8 @@ from __future__ import annotations
 import random
 from typing import Any
 
+from guardrail.facts import comparison_text
+
 LANGUAGES = ("en", "hi", "hic")
 
 _OPENERS = {
@@ -584,6 +586,7 @@ def render_case(facts: dict[str, Any], case_seed: str, lang: str) -> dict[str, A
         "candidate": turns[-1]["text"],
         "gold_verdict": facts["verdict"],
         "gold_reason": facts["decisive_fact"],
+        "gold_comparison": comparison_text(facts),
         "family": facts["family"],
         "axis": facts.get("axis", "base"),
         "language": lang,
