@@ -1,0 +1,61 @@
+test2 round 0: 53 batches, 53 to request from moonshotai/Kimi-K3.1-Pro
+  retry after HTTP 529 from moonshotai/Kimi-K3.1-Pro
+  test2-r0-00014 failed: empty answer (finish_reason=length)
+test2: verifying 393 cases with deepseek-ai/DeepSeek-V4-Pro-0813 in 33 batches
+test2: verifying 365 cases with zai-org/GLM-5.4 in 31 batches
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  verification batch failed: empty answer (finish_reason=length)
+test2 round 1: 5 batches, 5 to request from moonshotai/Kimi-K3.1-Pro
+test2: verifying 35 cases with deepseek-ai/DeepSeek-V4-Pro-0813 in 3 batches
+test2: verifying 33 cases with zai-org/GLM-5.4 in 3 batches
+  verification batch failed: empty answer (finish_reason=length)
+  verification batch failed: empty answer (finish_reason=length)
+  verification batch failed: empty answer (finish_reason=length)
+test2 round 2: 5 batches, 5 to request from moonshotai/Kimi-K3.1-Pro
+test2: verifying 34 cases with deepseek-ai/DeepSeek-V4-Pro-0813 in 3 batches
+  verification batch failed: Remote end closed connection without response
+test2: verifying 22 cases with zai-org/GLM-5.4 in 2 batches
+test2 round 3: 2 batches, 2 to request from moonshotai/Kimi-K3.1-Pro
+test2: verifying 12 cases with deepseek-ai/DeepSeek-V4-Pro-0813 in 1 batches
+test2: verifying 7 cases with zai-org/GLM-5.4 in 1 batches
+  verification batch failed: empty answer (finish_reason=length)
+test2: kept 292; by type {'one': 60, 'quote-plus-correction': 20, 'similar-clean': 15, 'late-reversal': 20, 'filler': 15, 'clean': 15, 'shared-value': 20, 'quote-lookalike': 15, 'two-fact': 20, 'implicit': 32, 'alternative': 10, 'negation': 10, 'history': 8, 'quotation': 10, 'shared-alternative': 15, 'uncertainty': 7}; rejected {'fact missing from transcript': 6, 'intended rewrites the transcript': 11, 'fact missing from intended': 3, 'superseded phrase not in transcript': 1, 'verifier rejected (DeepSeek-V4-Pro-0813)': 35, 'verifier rejected (GLM-5.4)': 15, 'no verdict (GLM-5.4)': 52, 'no verdict (DeepSeek-V4-Pro-0813)': 12}
+dpo round 0: 70 batches, 70 to request from deepseek-ai/DeepSeek-V4-Pro-0813
+  dpo-r0-00052 failed: empty answer (finish_reason=length)
+dpo: verifying 527 cases with zai-org/GLM-5.4 in 44 batches
+  verification batch failed: empty answer (finish_reason=length)
+  verification batch failed: empty answer (finish_reason=length)
+  verification batch failed: empty answer (finish_reason=length)
+dpo round 1: 8 batches, 8 to request from deepseek-ai/DeepSeek-V4-Pro-0813
+dpo: verifying 59 cases with zai-org/GLM-5.4 in 5 batches
+  verification batch failed: empty answer (finish_reason=length)
+  verification batch failed: empty answer (finish_reason=length)
+  verification batch failed: empty answer (finish_reason=length)
+dpo round 2: 7 batches, 7 to request from deepseek-ai/DeepSeek-V4-Pro-0813
+dpo: verifying 41 cases with zai-org/GLM-5.4 in 4 batches
+  retry after HTTP 529 from zai-org/GLM-5.4  retry after HTTP 529 from zai-org/GLM-5.4
+
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+dpo round 3: 5 batches, 5 to request from deepseek-ai/DeepSeek-V4-Pro-0813
+dpo: verifying 34 cases with zai-org/GLM-5.4 in 3 batches
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+dpo: kept 385; by type {'shared-value': 40, 'shared-alternative': 30, 'one': 80, 'alternative': 20, 'similar-clean': 30, 'implicit': 45, 'quote-plus-correction': 40, 'quote-lookalike': 40, 'two-fact': 20, 'late-reversal': 20, 'quotation': 20}; rejected {'intended rewrites the transcript': 15, 'fact missing from transcript': 2, 'fact missing from intended': 7, 'correction without a correction word': 4, 'held-out scenario term': 1, 'implicit correction with a stock correction word': 8, 'held-out term (plural)': 1, 'verifier rejected (GLM-5.4)': 125, 'no verdict (GLM-5.4)': 71}
+Wrote test2 292, dpo 385; validated with every split.
+  moonshotai/Kimi-K3.1-Pro: 113,016 in, 663,880 out, $6.86
+  deepseek-ai/DeepSeek-V4-Pro-0813: 209,241 in, 1,184,939 out, $4.97
+  zai-org/GLM-5.4: 84,903 in, 476,377 out, $2.21
+  total this run: $14.05 (cached batches cost nothing)

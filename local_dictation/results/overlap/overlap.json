@@ -1,0 +1,308 @@
+{
+  "train_rows": 8209,
+  "train_files": [
+    "data/seed.jsonl",
+    "data/llm/sft_train.jsonl",
+    "data/llm/grpo_prompts_train.jsonl",
+    "data/llm/rl_prompts_train.jsonl",
+    "data/llm/dpo_prompts_train.jsonl"
+  ],
+  "test": {
+    "set": "test",
+    "cases": 412,
+    "exact_transcript_in_train": [],
+    "exact_target_in_train": [],
+    "families_shared_with_train": [],
+    "nearest_jaccard": {
+      "median": 0.244,
+      "p90": 0.345,
+      "max": 0.6,
+      "at_least_0.8": 0,
+      "at_least_0.6": 1
+    },
+    "held_out_phrases_in_train_transcripts": {
+      "hang on": 0,
+      "I misspoke": 0,
+      "let me rephrase": 0,
+      "strike that": 0,
+      "my bad": 0,
+      "rather than that": 0,
+      "on second thought": 0,
+      "correction to that": 0,
+      "pardon me": 0,
+      "come to think of it": 0
+    },
+    "closest_20": [
+      {
+        "id": "llm-test-00157",
+        "nearest_train": "llm-sft-03823",
+        "jaccard": 0.6,
+        "raw": "probably platform eight maybe eighteen i'll check with rhiannon"
+      },
+      {
+        "id": "llm-test-00113",
+        "nearest_train": "llm-sft-04607",
+        "jaccard": 0.588,
+        "raw": "no i can't make it on friday but catalina and i can come on saturday"
+      },
+      {
+        "id": "llm-test-00165",
+        "nearest_train": "llm-sft-01035",
+        "jaccard": 0.5,
+        "raw": "The library study groups probably have eight attendees, maybe eighteen, I'll check tomorrow."
+      },
+      {
+        "id": "llm-test-00258",
+        "nearest_train": "llm-sft-04325",
+        "jaccard": 0.476,
+        "raw": "Zara said, quote, actually, no, make it Friday, end quote. I'll move the organizer briefing, and Siddharth can keep Saturday."
+      },
+      {
+        "id": "llm-test-00156",
+        "nearest_train": "llm-sft-01827",
+        "jaccard": 0.471,
+        "raw": "Paulo said, quote, no, make it the four kilo box, end quote."
+      },
+      {
+        "id": "llm-test-00361",
+        "nearest_train": "llm-grpo-00533",
+        "jaccard": 0.471,
+        "raw": "evening call: probably eight maybe eighteen i'll check morning call with kalani stays at seven"
+      },
+      {
+        "id": "llm-test-00228",
+        "nearest_train": "llm-sft-04425",
+        "jaccard": 0.467,
+        "raw": "Beatriz said probably eight runners are coming, maybe eighteen, but I'll check the group chat."
+      },
+      {
+        "id": "llm-test-00326",
+        "nearest_train": "llm-sft-00721",
+        "jaccard": 0.458,
+        "raw": "Mei called the dentist. Her reply was quote no, make it Friday end quote and she hung up. I confirmed Friday at ten."
+      },
+      {
+        "id": "llm-test-00303",
+        "nearest_train": "llm-sft-00343",
+        "jaccard": 0.455,
+        "raw": "Um, can you, can you send Oksana the room list by noon? I was going to, could you also ask Freya to check the badges? Uh, thanks, I'll call the caterer after lunch."
+      },
+      {
+        "id": "llm-test-00059",
+        "nearest_train": "llm-sft-04410",
+        "jaccard": 0.45,
+        "raw": "please note that kalani said quote no actually i mean rehearsal room b is free end quote"
+      },
+      {
+        "id": "llm-test-00215",
+        "nearest_train": "llm-sft-00538",
+        "jaccard": 0.438,
+        "raw": "I think we need probably eight apples, maybe eighteen apples, and I will check the list. Yusuf can buy the rice and milk. Please wait before you get the apples."
+      },
+      {
+        "id": "llm-test-00218",
+        "nearest_train": "llm-sft-05523",
+        "jaccard": 0.438,
+        "raw": "Keziah, our library study group probably has eight people, maybe eighteen, I'll check."
+      },
+      {
+        "id": "llm-test-00038",
+        "nearest_train": "llm-sft-04693",
+        "jaccard": 0.429,
+        "raw": "Team, tell Dalia the parcel is probably eight kilos, maybe eighteen, and I'll check the scale before pickup."
+      },
+      {
+        "id": "llm-test-00237",
+        "nearest_train": "llm-sft-00714",
+        "jaccard": 0.429,
+        "raw": "Valentina can't make the library study group on Friday, but Lior and I can. Not the red room though, the blue one by the window works."
+      },
+      {
+        "id": "llm-test-00158",
+        "nearest_train": "llm-grpo-00443",
+        "jaccard": 0.412,
+        "raw": "Please note that the running group was originally scheduled for Monday at Riverside Track with Catalina, but it is now scheduled for Thursday at six thirty, so kindly update the team calendar."
+      },
+      {
+        "id": "llm-test-00202",
+        "nearest_train": "llm-sft-00318",
+        "jaccard": 0.406,
+        "raw": "Oksana, um, I was going to, could you tell the running group, you know, that I'll meet everyone by the east gate at six because my bus is late?"
+      },
+      {
+        "id": "llm-test-00013",
+        "nearest_train": "llm-sft-03751",
+        "jaccard": 0.4,
+        "raw": "The wedding RSVP count is probably eight, maybe eighteen, I'll check with Adebayo. Gideon's plus-one isn't confirmed, so hold the table plan."
+      },
+      {
+        "id": "llm-test-00093",
+        "nearest_train": "llm-sft-01137",
+        "jaccard": 0.4,
+        "raw": "Uh, I was going to, could you, um, ask Pedro to set up rehearsal room two with six chairs and, er, tell Wiremu that the team will start at four and, you know, keep the piano against the back wall?"
+      },
+      {
+        "id": "llm-test-00107",
+        "nearest_train": "llm-sft-02883",
+        "jaccard": 0.4,
+        "raw": "Pedro, our library study group was on Monday, but now it is on Thursday in the small room."
+      },
+      {
+        "id": "llm-test-00139",
+        "nearest_train": "llm-sft-02266",
+        "jaccard": 0.4,
+        "raw": "Zeynep, um, can you, can you lead the warm-up? Keep, uh, the groups to six. Eitan, I was going to, could you check the lap times?"
+      }
+    ]
+  },
+  "test2": {
+    "set": "test2",
+    "cases": 292,
+    "exact_transcript_in_train": [],
+    "exact_target_in_train": [],
+    "families_shared_with_train": [],
+    "nearest_jaccard": {
+      "median": 0.2355,
+      "p90": 0.312,
+      "max": 0.5,
+      "at_least_0.8": 0,
+      "at_least_0.6": 0
+    },
+    "held_out_phrases_in_train_transcripts": {
+      "I take that back": 0,
+      "let me correct myself": 0,
+      "ignore that last bit": 0,
+      "that came out wrong": 0,
+      "I got that wrong": 0,
+      "change of plan": 0,
+      "erase that": 0,
+      "let me fix that": 0,
+      "wrong word": 0,
+      "delete that": 0,
+      "not quite": 0,
+      "let me try that again": 0
+    },
+    "closest_20": [
+      {
+        "id": "llm-test2-00026",
+        "nearest_train": "llm-dpo-00107",
+        "jaccard": 0.5,
+        "raw": "The roof repair is a hundred and ten dollars, not sixty dollars."
+      },
+      {
+        "id": "llm-test2-00090",
+        "nearest_train": "llm-sft-02276",
+        "jaccard": 0.412,
+        "raw": "um isla can you can you meet me at the storage unit at nine with four boxes uh"
+      },
+      {
+        "id": "llm-test2-00022",
+        "nearest_train": "llm-dpo-00369",
+        "jaccard": 0.389,
+        "raw": "i said noon for the parade float earlier eight thirty is the time for the parade float now"
+      },
+      {
+        "id": "llm-test2-00242",
+        "nearest_train": "llm-dpo-00264",
+        "jaccard": 0.385,
+        "raw": "Rhiannon's tutoring is Friday; Saturday is the right day."
+      },
+      {
+        "id": "llm-test2-00161",
+        "nearest_train": "llm-dpo-00107",
+        "jaccard": 0.381,
+        "raw": "charge a hundred and ten dollars for the tutoring sessions mei said quote not a hundred and ten dollars eighty dollars unquote"
+      },
+      {
+        "id": "llm-test2-00184",
+        "nearest_train": "llm-sft-04533",
+        "jaccard": 0.375,
+        "raw": "Tamsin um can you can you bring nine crossword books at six thirty?"
+      },
+      {
+        "id": "llm-test2-00278",
+        "nearest_train": "llm-dpo-00369",
+        "jaccard": 0.368,
+        "raw": "i said twenty-four for the storage unit seven is the unit number and seven is the number you need"
+      },
+      {
+        "id": "llm-test2-00007",
+        "nearest_train": "llm-sft-04701",
+        "jaccard": 0.366,
+        "raw": "um can you can you check if olu can buy two ferry tickets for the 14th uh because yusuf will come with us i was going to could you also er see if we can change the return trip to the 23rd"
+      },
+      {
+        "id": "llm-test2-00235",
+        "nearest_train": "llm-dpo-00377",
+        "jaccard": 0.36,
+        "raw": "Hyun, I said the parade float decorating was the 6th earlier, the 11th is the right date for the parade float decorating, so bring your paint then."
+      },
+      {
+        "id": "llm-test2-00116",
+        "nearest_train": "llm-dpo-00374",
+        "jaccard": 0.353,
+        "raw": "Crossword club meets at the back patio. The north gate is the right place."
+      },
+      {
+        "id": "llm-test2-00163",
+        "nearest_train": "llm-dpo-00222",
+        "jaccard": 0.35,
+        "raw": "Stage the parade float at Lot B, though Haruto said, quote, not Lot B, the back patio, unquote."
+      },
+      {
+        "id": "llm-test2-00146",
+        "nearest_train": "llm-dpo-00269",
+        "jaccard": 0.348,
+        "raw": "the parade float shall be presented on the 6th let me fix that the 23rd and wiremu will direct the volunteers let me fix that catalina will direct the volunteers"
+      },
+      {
+        "id": "llm-test2-00069",
+        "nearest_train": "llm-grpo-00455",
+        "jaccard": 0.343,
+        "raw": "Um, team, can you, can you tell Yasmin that Saturday's practice is at the usual lanes, uh, and, you know, remind everyone that Sunday's league match starts at four, er, and ask Zara to bring the score sheets?"
+      },
+      {
+        "id": "llm-test2-00012",
+        "nearest_train": "llm-rl-00222",
+        "jaccard": 0.341,
+        "raw": "I'm walking over now so tell Zara the storage unit is a hundred and ten dollars let me fix that sixty dollars and I'll sign when I arrive."
+      },
+      {
+        "id": "llm-test2-00018",
+        "nearest_train": "llm-sft-03665",
+        "jaccard": 0.333,
+        "raw": "Yusuf, storage unit pickup's at eight thirty, seven fifteen is the slot I meant."
+      },
+      {
+        "id": "llm-test2-00064",
+        "nearest_train": "llm-grpo-01083",
+        "jaccard": 0.333,
+        "raw": "Hoang um can you can you get the book fair stall ready at Bay 7 while I walk over? Uh I was going to could you leave the spare signs in Room C?"
+      },
+      {
+        "id": "llm-test2-00095",
+        "nearest_train": "llm-rl-00145",
+        "jaccard": 0.333,
+        "raw": "Ingrid said, quote, actually, the book fair stall fee is eighty dollars, not twenty dollars, end quote, so please confirm that Gwen has approved the updated amount."
+      },
+      {
+        "id": "llm-test2-00121",
+        "nearest_train": "llm-sft-03724",
+        "jaccard": 0.333,
+        "raw": "Our crossword club is on Tuesday because the small room is free, but Dev said, quote, not Tuesday, Monday, end quote."
+      },
+      {
+        "id": "llm-test2-00271",
+        "nearest_train": "llm-sft-02469",
+        "jaccard": 0.333,
+        "raw": "thursday works for paulo's violin recital but friday doesn't"
+      },
+      {
+        "id": "llm-test2-00083",
+        "nearest_train": "llm-sft-03088",
+        "jaccard": 0.321,
+        "raw": "Everyone, please ask Dev to book the violin recital for Saturday, or Tuesday if the hall is busy, and tell Pedro which day the players choose."
+      }
+    ]
+  }
+}

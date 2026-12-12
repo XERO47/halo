@@ -1,0 +1,13 @@
+rl round 0: 53 batches, 53 to request
+rl: verifying 411 cases with zai-org/GLM-5.4 in 35 batches
+rl: 300 cases in {'shared': 55, 'quote': 50, 'two': 45} pairs; rejected {'held-out scenario term': 5, 'fact missing from transcript': 1, 'intended rewrites the transcript': 1, 'preserved text changed': 1, 'held-out term (plural)': 1, 'verifier rejected (GLM-5.4)': 1}
+hdev round 0: 27 batches, 27 to request
+  hdev-r0-00021 failed: empty answer (finish_reason=length)
+hdev: verifying 192 cases with zai-org/GLM-5.4 in 16 batches
+hdev: verifying 190 cases with moonshotai/Kimi-K3.1-Pro in 16 batches
+hdev: 150 cases in {'quote': 25, 'two': 25, 'shared': 25} pairs; rejected {'intended rewrites the transcript': 2, 'fact missing from transcript': 6, 'quotation without quotation marks': 2, 'held-out term (plural)': 0, 'verifier rejected (GLM-5.4)': 2}
+Wrote 300 RL prompts and 150 hard dev cases; validated with every other split.
+  deepseek-ai/DeepSeek-V4-Pro-0813: 143,509 in, 725,798 out, $3.06
+  zai-org/GLM-5.4: 56,577 in, 146,190 out, $0.72
+  moonshotai/Kimi-K3.1-Pro: 19,590 in, 41,560 out, $0.45
+  total this run: $4.24 (cached batches cost nothing)

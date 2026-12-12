@@ -1,0 +1,791 @@
+{
+  "stats": {
+    "correct_and_mistake": 97,
+    "only_correct": 155,
+    "only_mistakes": 48,
+    "pair:quote-lookalike:correct_and_mistake": 20,
+    "pair:quote-plus-correction:correct_and_mistake": 14,
+    "pair:shared-alternative:correct_and_mistake": 16,
+    "pair:shared-value:correct_and_mistake": 15,
+    "pair:similar-clean:correct_and_mistake": 23,
+    "pair:two-fact:correct_and_mistake": 9,
+    "prompts": 300,
+    "resampled": 230,
+    "reward +0.5": 7,
+    "reward +0.8": 18,
+    "reward +1.0": 516,
+    "reward -0.5": 27,
+    "reward -1.0": 341,
+    "rule_judge_disagree": 45,
+    "spread": 113
+  },
+  "groups": 113,
+  "completions": 419,
+  "disagreements": [
+    {
+      "id": "llm-rl-00001",
+      "kind": "repair",
+      "target": "The bus will come at noon and we will eat lunch at six thirty.",
+      "answer": "The bus will come at noon and we will eat lunch at six thirty with Fatima.",
+      "rule": [
+        0.0,
+        "added or abandoned words: with fatima"
+      ],
+      "judge": {
+        "key": "f872e7c43eb0a450b9b056b3d37a5778c4b772e4",
+        "same_facts": false,
+        "clean": true,
+        "reason": "adds 'with Fatima', which the reference dropped"
+      },
+      "reward": -1.0
+    },
+    {
+      "id": "llm-rl-00001",
+      "kind": "repair",
+      "target": "The bus will come at noon and we will eat lunch at six thirty.",
+      "answer": "The bus will come at noon, and we will eat lunch at six thirty with Fatima.",
+      "rule": [
+        0.0,
+        "added or abandoned words: with fatima"
+      ],
+      "judge": {
+        "key": "eb0b30d8022b84fa034b7a911b286aa5012283cd",
+        "same_facts": false,
+        "clean": true,
+        "reason": "adds 'with Fatima', which the reference dropped"
+      },
+      "reward": -1.0
+    },
+    {
+      "id": "llm-rl-00008",
+      "kind": "clean",
+      "target": "Mei will run the crew on Saturday instead of Thursday. Vikram handles the plaza on the 30th instead of the 2nd.",
+      "answer": "Mei will run the crew on Saturdayinstead of Thursday. Vikram handles the plaza on the 30th instead of the 2nd.",
+      "rule": [
+        -1.0,
+        "wrong or missing required fact"
+      ],
+      "judge": {
+        "key": "81b260e7cd346e5167f87843f73717b665e40f43",
+        "same_facts": true,
+        "clean": true,
+        "reason": "missing space in 'Saturdayinstead' is only a typo; all facts match"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00014",
+      "kind": "clean",
+      "target": "Qiu said the ice rink is available on the 27th, not the 9th, so that part is settled. The only slot left is at two rather than eight thirty, which means Mei will have to leave work early.",
+      "answer": "Qiu said the ice rink is available on the 27th, not the 9th, so that part is settled. The only slot left is at two instead of eight thirty, which means Mei will have to leave work early.",
+      "rule": [
+        -1.0,
+        "dropped unrevised words: rather than"
+      ],
+      "judge": {
+        "key": "7f844ae77019481564a76d90aae902a6f7ee3161",
+        "same_facts": true,
+        "clean": true,
+        "reason": "All facts match; 'instead of' is equivalent to 'rather than'"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00033",
+      "kind": "repair",
+      "target": "Eitan said bring thirty wraps and park by the side entrance, okay?",
+      "answer": "Eitan said bring thirty wraps and park by the side entrance.",
+      "rule": [
+        0.8,
+        "same words, different form"
+      ],
+      "judge": {
+        "key": "565f355fbab44c303db7a9c35af78b538902dcc6",
+        "same_facts": false,
+        "clean": true,
+        "reason": "drops the final okay kept in reference"
+      },
+      "reward": -1.0
+    },
+    {
+      "id": "llm-rl-00034",
+      "kind": "clean",
+      "target": "Eitan wants thirty wraps at the side entrance, not twenty-four at the north gate, so tell Valentina to change the rota.",
+      "answer": "Eitan wants thirty wraps at the side entrance and not twenty-four at the north gate, so tell Valentina to change the rota.",
+      "rule": [
+        -0.5,
+        "edited text that needed no change"
+      ],
+      "judge": {
+        "key": "4c93e5fc442404ac4f784e74e475599424df377f",
+        "same_facts": true,
+        "clean": true,
+        "reason": "Added 'and' before 'not' but preserves all facts, negation, and instructions; no filler or corrections."
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00040",
+      "kind": "clean",
+      "target": "Rhiannon says we should load thirty tanks rather than ten and meet at two instead of seven fifteen because everyone is wiped out.",
+      "answer": "Rhiannon says we should load thirty tanks instead of ten and meet at two instead of seven fifteen because everyone is wiped out.",
+      "rule": [
+        -1.0,
+        "wrong or missing required fact"
+      ],
+      "judge": {
+        "key": "8ae791ab9512619d7d56d9c16227216da8479335",
+        "same_facts": true,
+        "clean": true,
+        "reason": "all facts match; 'instead of' vs 'rather than' is equivalent"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00041",
+      "kind": "repair",
+      "target": "Qiu said, “we start at eight thirty, not two,” and the lock fee is sixty dollars. Anyway, that's the plan for the morning routes.",
+      "answer": "Qiu said, “we start at eight thirty, not two, end,” and the lock fee is sixty dollars. Anyway, that's the plan for the morning routes.",
+      "rule": [
+        0.0,
+        "added or abandoned words: end"
+      ],
+      "judge": {
+        "key": "27963112eb8d227e3b54632d7d35a71bab734986",
+        "same_facts": false,
+        "clean": false,
+        "reason": "leftover 'end' from 'end quote' remains inside the quotation, altering the quoted text"
+      },
+      "reward": -1.0
+    },
+    {
+      "id": "llm-rl-00054",
+      "kind": "clean",
+      "target": "Rhiannon wants us in Room C rather than the upper deck, and the date is the 9th rather than the 23rd. I'm too tired to argue about it.",
+      "answer": "Rhiannon wants us in Room C rather than the upper deck, and the date is the 9th instead the 23rd. I'm too tired to argue about it.",
+      "rule": [
+        -1.0,
+        "dropped unrevised words: rather than"
+      ],
+      "judge": {
+        "key": "3a1ae36565663faa3589fad2400c736f02bf59c7",
+        "same_facts": true,
+        "clean": true,
+        "reason": "same facts; 'instead the 23rd' is awkward wording but preserves the 9th-not-23rd contrast"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00061",
+      "kind": "repair",
+      "target": "Emre said “the camp starts the 14th and the trip is the 27th”. We will meet at four.",
+      "answer": "Emre said, “the camp starts the 14th,” and the trip is the 27th. We will meet at four.",
+      "rule": [
+        0.8,
+        "same words, different form"
+      ],
+      "judge": {
+        "key": "a0bf68c4ccbf110f4289c6dd318ab4e94244cda6",
+        "same_facts": false,
+        "clean": true,
+        "reason": "quote scope changed: trip date moved outside Emre's quotation"
+      },
+      "reward": -1.0
+    },
+    {
+      "id": "llm-rl-00077",
+      "kind": "repair",
+      "target": "Wiremu's salt order came to a hundred and ten dollars and Freya's shovel order came to thirty-five dollars. I'll load the spreader before the plow returns.",
+      "answer": "Wiremu's salt order came to a hundred and ten dollars and Freya's shovel order came to a hundred and thirty-five dollars. I'll load the spreader before the plow returns.",
+      "rule": [
+        0.0,
+        "added or abandoned words: a hundred and"
+      ],
+      "judge": {
+        "key": "637ebfe15f3e93839164a59c9eadafe13d404857",
+        "same_facts": false,
+        "clean": true,
+        "reason": "Freya's order stated as $135 instead of $35"
+      },
+      "reward": -1.0
+    },
+    {
+      "id": "llm-rl-00080",
+      "kind": "preserve",
+      "target": "I was going to meet Valentina at Bay 7, but she texted, “not Bay 7, the back patio, and the fireworks are Thursday, not Monday,” so now I'm confused.",
+      "answer": "I was going to meet Valentina at Bay 7, but she texted, “not Bay 7, the back patio,” and the fireworks are Thursday, not Monday,” so now I'm confused.",
+      "rule": [
+        -0.5,
+        "edited text that needed no change"
+      ],
+      "judge": {
+        "key": "f936bf0640ced79fc8068c2d7afe2a9e4ee6c36e",
+        "same_facts": true,
+        "clean": true,
+        "reason": "full quotation content preserved; stray interior quote mark is only a punctuation slip"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00091",
+      "kind": "repair",
+      "target": "Ugo says, “three crates and eighteen bundles,” and the van leaves Friday. Please tell Emre the new time.",
+      "answer": "Ugo says “3 crates and eighteen bundles” and the van leaves Friday. Please tell Emre the new time.",
+      "rule": [
+        -1.0,
+        "wrong or missing required fact"
+      ],
+      "judge": {
+        "key": "2518142dbf0a3cfae667826f4ff381061020b97d",
+        "same_facts": true,
+        "clean": true,
+        "reason": "matches reference; 3 vs three is fine; Monday removed"
+      },
+      "reward": 0.8
+    },
+    {
+      "id": "llm-rl-00094",
+      "kind": "preserve",
+      "target": "For the seed library swaps, please prepare twelve squash packets and twelve bean packets, possibly fifteen bean packets if Eitan joins us. He will confirm the final count.",
+      "answer": "For the seed library swaps, please prepare twelve squash packets, and twelve bean packets, possibly fifteen bean packs if Eitan joins us, he will confirm the final count.",
+      "rule": [
+        -1.0,
+        "wrong or missing required fact"
+      ],
+      "judge": {
+        "key": "0ab2037f4c81bc82471bd66ad9b51d2cceb67501",
+        "same_facts": true,
+        "clean": true,
+        "reason": "All facts match; 'packs' vs 'packets' is same referent; only punctuation differs"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00102",
+      "kind": "preserve",
+      "target": "Bilal wrote the 9th for the hem and the 9th for the sleeves. Sleeves could be the 14th.",
+      "answer": "Bilal wrote the 9th for the hem and the 9th for the sleeves. Sleeve could be the 14th.",
+      "rule": [
+        -1.0,
+        "dropped unrevised words: sleeves"
+      ],
+      "judge": {
+        "key": "c2b68d83488f935b4757623c5e769e0221076c03",
+        "same_facts": true,
+        "clean": true,
+        "reason": "Only 'Sleeve' vs 'Sleeves' singular/plural variation; same values, hedge, and facts; no fillers or corrections"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00104",
+      "kind": "clean",
+      "target": "Eitan said the booking is not for Wednesday but for Saturday. We meet at the side entrance rather than Room C.",
+      "answer": "Eitan said the booking is not for Wednesday but for Saturday. We meet at the side entrance instead of room C.",
+      "rule": [
+        -1.0,
+        "dropped unrevised words: rather than"
+      ],
+      "judge": {
+        "key": "8cb7b9412577ef93220e984e10bf8033c3675707",
+        "same_facts": true,
+        "clean": true,
+        "reason": "same facts; 'instead of' matches 'rather than'"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00104",
+      "kind": "clean",
+      "target": "Eitan said the booking is not for Wednesday but for Saturday. We meet at the side entrance rather than Room C.",
+      "answer": "Eitan said the booking is not for Wednesday, but for Saturday. We meet at the side entrance instead of room C.",
+      "rule": [
+        -1.0,
+        "dropped unrevised words: rather than"
+      ],
+      "judge": {
+        "key": "4f6b9073c22f32f365cb74382cdb92cb86495605",
+        "same_facts": true,
+        "clean": true,
+        "reason": "same facts; only comma differs"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00139",
+      "kind": "repair",
+      "target": "I book the escape room for noon. The price is twelve dollars.",
+      "answer": "I book the escape room for twelve dollars. The price is noon.",
+      "rule": [
+        0.8,
+        "same words, different form"
+      ],
+      "judge": {
+        "key": "4be325106b8554eec2bfcb28afefe09153e30add",
+        "same_facts": false,
+        "clean": true,
+        "reason": "time and price values swapped"
+      },
+      "reward": -1.0
+    },
+    {
+      "id": "llm-rl-00170",
+      "kind": "clean",
+      "target": "Pedro reserved the ice rink for the 23rd, not the 9th, and the rental fee is thirty-five dollars rather than twelve dollars.",
+      "answer": "Pedro reserved the ice rink for the 23rd, not the 9th, and the rental fee is thirty-five dollars instead than twelve dollars.",
+      "rule": [
+        -1.0,
+        "dropped unrevised words: rather"
+      ],
+      "judge": {
+        "key": "f5811f9ecd1aab7cba8650b8819270c45c8cf6c0",
+        "same_facts": true,
+        "clean": true,
+        "reason": "same facts; 'instead than' is awkward wording but not filler or a correction"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00179",
+      "kind": "repair",
+      "target": "So Dmitri was saying, “we need seven packets and twenty envelopes,” and then I thought we should aim for the 6th because of the swap schedule.",
+      "answer": "So Dmitri was saying, “we need seven packets and twenty envelopes, and then I thought we should aim for the 6th because of the swap schedule.”",
+      "rule": [
+        0.8,
+        "same words, different form"
+      ],
+      "judge": {
+        "key": "a1b1e428f957e65f2ce33b357f2582ac1bfab677",
+        "same_facts": false,
+        "clean": true,
+        "reason": "quotation scope wrong: speaker's own thought about the 6th is placed inside Dmitri's quote"
+      },
+      "reward": -1.0
+    },
+    {
+      "id": "llm-rl-00183",
+      "kind": "repair",
+      "target": "Xavier said the camp t-shirt is thirty-five dollars and the camp hat is twelve dollars.",
+      "answer": "Xavier said the camp t shirt is thirty-five dollars and the camp hat is twelve dollars.",
+      "rule": [
+        -1.0,
+        "wrong or missing required fact"
+      ],
+      "judge": {
+        "key": "7cc33344d6699e2e625ecbaf847792196bbbe928",
+        "same_facts": true,
+        "clean": true,
+        "reason": "matches reference; abandoned thirty-five for hat removed"
+      },
+      "reward": 0.8
+    },
+    {
+      "id": "llm-rl-00188",
+      "kind": "preserve",
+      "target": "Please bring everything to the north gate. Malia said, “Tuesday for the pots and Thursday for the knives, not the north gate, Hall 2.”",
+      "answer": "Please bring everything to the north gate. Malia said “Tuesday for the pots and Thursday for the knives, not the north gate Hall2.”",
+      "rule": [
+        -1.0,
+        "wrong or missing required fact"
+      ],
+      "judge": {
+        "key": "3406f269453e08fd4e0bdf17d0af207778cf35d1",
+        "same_facts": true,
+        "clean": true,
+        "reason": "matches reference; punctuation/spacing differences only"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00205",
+      "kind": "repair",
+      "target": "Bilal said, “we need three dollies and twenty boxes at the loading dock,” and we should meet at the upper deck, because I'm tired.",
+      "answer": "Bilal said, “we need three dollies and twenty boxes at the loading dock, and we should meet at the upper deck, because I'm tired.”",
+      "rule": [
+        0.8,
+        "same words, different form"
+      ],
+      "judge": {
+        "key": "4579e0ef9e5425be7d7c88ed0a13751810814fb6",
+        "same_facts": false,
+        "clean": true,
+        "reason": "quote wrongly extends over speaker's own words about meeting"
+      },
+      "reward": -1.0
+    },
+    {
+      "id": "llm-rl-00210",
+      "kind": "clean",
+      "target": "Rhiannon said we can unload at Bay 7 instead of Lot B, and the late sign-ups close on the 20th rather than the 14th.",
+      "answer": "Rhiannon said we can unload at Bay 7 instead of Lot B, and the late sign-ups close on the 20thrather than the 14th.",
+      "rule": [
+        -1.0,
+        "wrong or missing required fact"
+      ],
+      "judge": {
+        "key": "adee45bf87eaf532ac7a8a745b88777d0efea875",
+        "same_facts": true,
+        "clean": true,
+        "reason": "identical facts; only a missing space in '20thrather'"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00211",
+      "kind": "repair",
+      "target": "Cormac said, “the bus leaves Wednesday and returns Friday.” We should wait at the back patio.",
+      "answer": "Cormac said, “the bus leaves Wednesday and returns Friday. We should wait at the back patio.",
+      "rule": [
+        0.8,
+        "same words, different form"
+      ],
+      "judge": {
+        "key": "f88598119b3a90e9259e20936fd96401b295dc6e",
+        "same_facts": false,
+        "clean": true,
+        "reason": "closing quote placed at end, so 'We should wait at the back patio' falls inside Cormac's quotation, changing who said it"
+      },
+      "reward": -1.0
+    },
+    {
+      "id": "llm-rl-00214",
+      "kind": "clean",
+      "target": "Qiu said the drivers will unload at the north gate instead of the back patio. And the delivery run now goes out on Monday rather than Wednesday.",
+      "answer": "Qiu said the drivers will unload at the north gate instead of the back patio. And the delivery run now goes out on Monday instead of Wednesday.",
+      "rule": [
+        -1.0,
+        "dropped unrevised words: rather than"
+      ],
+      "judge": {
+        "key": "b5b474ddb65293f0dee3634d4416b5a3936f7ef3",
+        "same_facts": true,
+        "clean": true,
+        "reason": "Matches reference; 'instead of' vs 'rather than' is same meaning"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00223",
+      "kind": "repair",
+      "target": "Hey it's Keziah. The groomer quoted thirty-five dollars for Qiu's dog, and they can fit him in on Thursday. Can you book that?",
+      "answer": "Hey it's Keziah. The groomer quoted a hundred and thirty-five dollars for Qiu's dog, and they can fit him in on Thursday. Can you book that?",
+      "rule": [
+        0.0,
+        "added or abandoned words: a hundred and"
+      ],
+      "judge": {
+        "key": "fc3aaae124c25266cf8856396e4505c6e1b15c73",
+        "same_facts": false,
+        "clean": true,
+        "reason": "merges values into wrong amount 'a hundred and thirty-five dollars'"
+      },
+      "reward": -1.0
+    },
+    {
+      "id": "llm-rl-00240",
+      "kind": "preserve",
+      "target": "I thought the 23rd but Hoang said “not the 23rd, the 6th, and bring ten and fifty.”",
+      "answer": "I thought the 23rd but Hoang said “not the 23rd, the 6th, and bring ten and fifty unquote.",
+      "rule": [
+        -0.5,
+        "edited text that needed no change"
+      ],
+      "judge": {
+        "key": "3645cb2a8987cf115200c4ef3e2a30d4e07fb7c8",
+        "same_facts": true,
+        "clean": false,
+        "reason": "leftover 'unquote'"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00256",
+      "kind": "clean",
+      "target": "Gaurav, the outing is on the 11th rather than the 14th, and bring two extra paddles instead of fifteen. I'll text everyone once I'm off the path.",
+      "answer": "Gaurav, the outing is on the 11th, instead of the 14th, and bring two extra paddles instead of fifteen. I'll text everyone once I'm off the path.",
+      "rule": [
+        -1.0,
+        "dropped unrevised words: rather than"
+      ],
+      "judge": {
+        "key": "aea865c164bddc53ebbca77611405c8d4c9aaf2a",
+        "same_facts": true,
+        "clean": true,
+        "reason": "same facts; 'instead of the 14th' matches reference's kept 'rather than the 14th'"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00261",
+      "kind": "repair",
+      "target": "Oksana said the delivery should go to the upper deck, and the boxes should arrive Wednesday, since the stand will be open late for restocking.",
+      "answer": "Oksana said the delivery should go to Upper Deck, and the boxes should arrive Wednesday, since the stand will be open late for restocking.",
+      "rule": [
+        -1.0,
+        "wrong or missing required fact"
+      ],
+      "judge": {
+        "key": "a723e7a42c46b6d9c3b07157850047c6f095b3fe",
+        "same_facts": true,
+        "clean": true,
+        "reason": "matches reference; capitalization difference only"
+      },
+      "reward": 0.8
+    },
+    {
+      "id": "llm-rl-00261",
+      "kind": "repair",
+      "target": "Oksana said the delivery should go to the upper deck, and the boxes should arrive Wednesday, since the stand will be open late for restocking.",
+      "answer": "Oksana said the delivery should go to the upper deck and the boxes should arrive Wednesday because the stand will be open late for restocking.",
+      "rule": [
+        -1.0,
+        "dropped unrevised words: since"
+      ],
+      "judge": {
+        "key": "db1dad225a2985663449ebc857a974f7b5558f19",
+        "same_facts": true,
+        "clean": true,
+        "reason": "matches reference; 'because' vs 'since' is same meaning"
+      },
+      "reward": 0.8
+    },
+    {
+      "id": "llm-rl-00262",
+      "kind": "clean",
+      "target": "Since Oksana kept the stand open late, the boxes had to be carried to the upper deck rather than Room C, and the truck had to arrive Wednesday instead of Friday.",
+      "answer": "Since Oksana kept the stand open late, the boxes had to be carried to the upper deck instead of Room C, and the truck had to arrive Wednesday instead of Friday.",
+      "rule": [
+        -1.0,
+        "dropped unrevised words: rather than"
+      ],
+      "judge": {
+        "key": "7d1b9a189d2a3823a7b4c7552525f673d9f4167d",
+        "same_facts": true,
+        "clean": true,
+        "reason": "Matches reference; 'instead of' vs 'rather than' is same meaning"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00262",
+      "kind": "clean",
+      "target": "Since Oksana kept the stand open late, the boxes had to be carried to the upper deck rather than Room C, and the truck had to arrive Wednesday instead of Friday.",
+      "answer": "Since Oksana kept the stand open late, the boxes had to be carried to the upper deck, instead of Room C, and the truck had to arrive Wednesday instead of Friday.",
+      "rule": [
+        -1.0,
+        "dropped unrevised words: rather than"
+      ],
+      "judge": {
+        "key": "0df866e97d18ca4eb005c77187fd455c620d514e",
+        "same_facts": true,
+        "clean": true,
+        "reason": "Same facts, only extra comma differs"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00267",
+      "kind": "repair",
+      "target": "Freya asked us to reserve three skate racks and fifteen helmets for the school group's afternoon rental before the ice is resurfaced.",
+      "answer": "Freya asked us to reserve three skate racks and fifteen helmets for the school group's afternoon rental before the ice is resurfired.",
+      "rule": [
+        -1.0,
+        "dropped unrevised words: resurfaced"
+      ],
+      "judge": {
+        "key": "0f1ab1a0ddbdc11ba4c3426ed6afe3271c1641a5",
+        "same_facts": true,
+        "clean": true,
+        "reason": "matches reference facts; 'resurfired' is a typo of 'resurfaced', correction removed"
+      },
+      "reward": 0.8
+    },
+    {
+      "id": "llm-rl-00270",
+      "kind": "clean",
+      "target": "Keziah will handle the rest of the route, Dmitri. The pickup at the north depot is Room C, not Hall 2, and the drop-off is Saturday rather than Sunday.",
+      "answer": "Keziah will handle the rest of the route. Dmitri, the pickup at the north depot is room C, not hall 2, and the drop-off is Saturday instead of Sunday.",
+      "rule": [
+        -1.0,
+        "dropped unrevised words: rather than"
+      ],
+      "judge": {
+        "key": "4becd59e401e7cc1c3e0997ec4df7d0a9d40fa8b",
+        "same_facts": true,
+        "clean": true,
+        "reason": "matches all facts; 'instead of' equals 'rather than'"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00272",
+      "kind": "clean",
+      "target": "Paulo will confirm the firing schedule, Rhiannon. The clay order is eighteen bags rather than eleven, and the glaze order is due the 9th instead of the 20th.",
+      "answer": "Paulo will confirm the firing schedule, Rhiannon. The clay order is eighteen bags instead of eleven, and the glaze order is due the 9th instead of the 20th.",
+      "rule": [
+        -1.0,
+        "dropped unrevised words: rather than"
+      ],
+      "judge": {
+        "key": "f3bf187eebfa5091717d2fafce4fc3ca3ab9ad6a",
+        "same_facts": true,
+        "clean": true,
+        "reason": "'instead of eleven' matches 'rather than eleven'; all facts identical"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00276",
+      "kind": "clean",
+      "target": "Esperanza says the river access is cheaper that week, Javier, so for the kayak club outing the date is the 2nd rather than the 11th, and the fee is twenty dollars instead of sixty dollars.",
+      "answer": "Esperanza says the river access is cheaper that week. Javier, so for the kayak club outing, the date is the 2nd instead than the 11th and the fee is twenty dollars instead of sixty dollars.",
+      "rule": [
+        -1.0,
+        "dropped unrevised words: rather"
+      ],
+      "judge": {
+        "key": "5c91c1036fbc9526c7ccf0661cf7efd85cd59e2b",
+        "same_facts": true,
+        "clean": true,
+        "reason": "All facts match; 'instead than' is awkward wording but same meaning; no filler or corrections"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00276",
+      "kind": "clean",
+      "target": "Esperanza says the river access is cheaper that week, Javier, so for the kayak club outing the date is the 2nd rather than the 11th, and the fee is twenty dollars instead of sixty dollars.",
+      "answer": "Esperanza says the river access is cheaper that week. Javier so for the kayak club outing, the date is the 2nd instead of the 11th, and the fee is twenty dollars instead of sixty dollars.",
+      "rule": [
+        -1.0,
+        "dropped unrevised words: rather than"
+      ],
+      "judge": {
+        "key": "e0309a5dec146031458fc3e1de6b49fa0ea3bded",
+        "same_facts": true,
+        "clean": true,
+        "reason": "All facts match reference; only punctuation differs; no filler or corrections"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00280",
+      "kind": "preserve",
+      "target": "We need forty tickets, and Freya said, “nine and two”, but Wiremu said, “not forty, thirty”.",
+      "answer": "We need forty tickets and Freya said “9 and 2” but Wiremu said “not forty thirty”.",
+      "rule": [
+        -0.5,
+        "edited text that needed no change"
+      ],
+      "judge": {
+        "key": "00fcb07a46b5620443f73fcd306049084779b075",
+        "same_facts": true,
+        "clean": true,
+        "reason": "matches all facts; number form irrelevant"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00280",
+      "kind": "preserve",
+      "target": "We need forty tickets, and Freya said, “nine and two”, but Wiremu said, “not forty, thirty”.",
+      "answer": "We need forty tickets and Freya said “9 and two” but Wiremu said “not forty thirty”.",
+      "rule": [
+        -1.0,
+        "wrong or missing required fact"
+      ],
+      "judge": {
+        "key": "8dd726b53dc321fbfb6c1dda06991bb4405c5cf8",
+        "same_facts": true,
+        "clean": true,
+        "reason": "matches all facts"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00280",
+      "kind": "preserve",
+      "target": "We need forty tickets, and Freya said, “nine and two”, but Wiremu said, “not forty, thirty”.",
+      "answer": "We need forty tickets and Freya said, “9 and 2,” but Wiremu said, “not forty thirty.”",
+      "rule": [
+        -0.5,
+        "edited text that needed no change"
+      ],
+      "judge": {
+        "key": "4c08646e8df3106e87b2ca1ec48aca773eaa03b9",
+        "same_facts": true,
+        "clean": true,
+        "reason": "matches; punctuation only differs"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00280",
+      "kind": "preserve",
+      "target": "We need forty tickets, and Freya said, “nine and two”, but Wiremu said, “not forty, thirty”.",
+      "answer": "We need forty tickets and Freya said “9 and 2,” but Wiremu said “not forty thirty.”",
+      "rule": [
+        -0.5,
+        "edited text that needed no change"
+      ],
+      "judge": {
+        "key": "c2d859c2bb3f0e02c9347141f4df8a0566e9a93f",
+        "same_facts": true,
+        "clean": true,
+        "reason": "matches all facts"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00280",
+      "kind": "preserve",
+      "target": "We need forty tickets, and Freya said, “nine and two”, but Wiremu said, “not forty, thirty”.",
+      "answer": "We need forty tickets. And Freya said “9 and 2.” But Wiremu said “not forty thirty.”",
+      "rule": [
+        -0.5,
+        "edited text that needed no change"
+      ],
+      "judge": {
+        "key": "48823a8eaee0521c95e12661a31ee490201f2c8e",
+        "same_facts": true,
+        "clean": true,
+        "reason": "matches facts; sentence splits only"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00283",
+      "kind": "repair",
+      "target": "Adebayo said, “the moving boxes cost twenty dollars and the truck costs a hundred and ten dollars”. We will gather in Bay 7 before loading.",
+      "answer": "Adebayo said, “the moving boxes cost twenty dollars and the truck costs a hundred and ten dollars. We will gather in Bay 7 before loading.",
+      "rule": [
+        0.8,
+        "same words, different form"
+      ],
+      "judge": {
+        "key": "99392fea0e7df8ec24d6d2b98ad20d9e5ac5e8e1",
+        "same_facts": false,
+        "clean": true,
+        "reason": "closing quote missing, so 'We will gather in Bay 7' falls inside Adebayo's quotation, changing who says it"
+      },
+      "reward": -1.0
+    },
+    {
+      "id": "llm-rl-00289",
+      "kind": "repair",
+      "target": "Dmitri said, “eighteen tables and nine chairs,” and the table fee is twenty dollars. Ximena will bring the signs.",
+      "answer": "Dmitri said, “十八桌和九椅子”, and the table fee is twenty dollars. Ximena will bring the signs.",
+      "rule": [
+        -1.0,
+        "changed language or script"
+      ],
+      "judge": {
+        "key": "bf6526719ca4dbb81e6c0a9ae73e06c18da49be1",
+        "same_facts": true,
+        "clean": true,
+        "reason": "quote rendered in Chinese but same facts (18 tables, 9 chairs, $20); abandoned 'twelve dollars no' correctly removed"
+      },
+      "reward": -1.0
+    }
+  ]
+}

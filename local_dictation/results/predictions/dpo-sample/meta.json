@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "model": "sft",
+      "prompts": 385,
+      "samples": 8,
+      "temperature": 0.8,
+      "seed": 1,
+      "op": "sample",
+      "seconds": 25.3
+    },
+    {
+      "model": "sft",
+      "prompts": 385,
+      "samples": 8,
+      "temperature": 1.0,
+      "seed": 2,
+      "op": "sample",
+      "seconds": 8.5
+    },
+    {
+      "model": "sft",
+      "sets": {
+        "dpo": 385
+      },
+      "op": "predict",
+      "seconds": 8.0
+    }
+  ],
+  "models": {
+    "base": "Qwen/Qwen2.5-0.5B-Instruct",
+    "sft": "/mnt/halo/checkpoints/sft/checkpoint-754"
+  }
+}

@@ -1,0 +1,14 @@
+$ python -m dictation.run_eval --set test --model base --seed 1 --out /tmp/out/base-test-s1.jsonl
+exit 0
+{"out": "/tmp/out/base-test-s1.jsonl", "set": "test", "model": "base", "model_id": "Qwen/Qwen2.5-0.5B-Instruct", "revision": "7ae557604adf67be50417f59c2c2f167def9a775", "seed": 1, "cases": 412, "accepted": 46, "critical": 278, "corrections": {"total": 224, "fixed": 8, "kept_superseded_or_lost_fact": 213, "left_unedited": 46}, "accidental_edits": {"total": 127, "edited": 93, "critical": 46}, "fillers": {"total": 61, "cleaned": 4, "critical": 19}}
+
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4126.84it/s]
+[64/412]
+[128/412]
+[192/412]
+[256/412]
+[320/412]
+[384/412]
+[412/412]

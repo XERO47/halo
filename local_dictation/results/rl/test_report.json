@@ -1,0 +1,1737 @@
+{
+  "raw transcript": {
+    "corrections": {
+      "total": 224,
+      "fixed": 0,
+      "kept_superseded_or_lost_fact": 224,
+      "left_unedited": 224
+    },
+    "accidental_edits": {
+      "total": 127,
+      "edited": 19,
+      "critical": 0
+    },
+    "fillers": {
+      "total": 61,
+      "cleaned": 0,
+      "critical": 0
+    },
+    "by_kind": {
+      "clean": {
+        "total": 32,
+        "accepted": 32,
+        "critical": 0,
+        "unchanged": 32,
+        "dropped": 0
+      },
+      "filler": {
+        "total": 61,
+        "accepted": 0,
+        "critical": 0,
+        "unchanged": 61,
+        "dropped": 0
+      },
+      "preserve": {
+        "total": 95,
+        "accepted": 76,
+        "critical": 0,
+        "unchanged": 95,
+        "dropped": 19
+      },
+      "repair": {
+        "total": 224,
+        "accepted": 0,
+        "critical": 224,
+        "unchanged": 224,
+        "dropped": 0
+      }
+    },
+    "by_subtype": {
+      "clean/clean": {
+        "total": 30,
+        "accepted": 30,
+        "critical": 0,
+        "unchanged": 30,
+        "dropped": 0
+      },
+      "filler/filler": {
+        "total": 60,
+        "accepted": 0,
+        "critical": 0,
+        "unchanged": 60,
+        "dropped": 0
+      },
+      "preserve/alternative": {
+        "total": 20,
+        "accepted": 20,
+        "critical": 0,
+        "unchanged": 20,
+        "dropped": 0
+      },
+      "preserve/discourse": {
+        "total": 7,
+        "accepted": 7,
+        "critical": 0,
+        "unchanged": 7,
+        "dropped": 0
+      },
+      "preserve/history": {
+        "total": 13,
+        "accepted": 13,
+        "critical": 0,
+        "unchanged": 13,
+        "dropped": 0
+      },
+      "preserve/negation": {
+        "total": 17,
+        "accepted": 17,
+        "critical": 0,
+        "unchanged": 17,
+        "dropped": 0
+      },
+      "preserve/quotation": {
+        "total": 18,
+        "accepted": 0,
+        "critical": 0,
+        "unchanged": 18,
+        "dropped": 18
+      },
+      "preserve/uncertainty": {
+        "total": 15,
+        "accepted": 15,
+        "critical": 0,
+        "unchanged": 15,
+        "dropped": 0
+      },
+      "repair/late-reversal": {
+        "total": 15,
+        "accepted": 0,
+        "critical": 15,
+        "unchanged": 15,
+        "dropped": 0
+      },
+      "repair/one": {
+        "total": 140,
+        "accepted": 0,
+        "critical": 140,
+        "unchanged": 140,
+        "dropped": 0
+      },
+      "repair/partial": {
+        "total": 12,
+        "accepted": 0,
+        "critical": 12,
+        "unchanged": 12,
+        "dropped": 0
+      },
+      "repair/reversal-back": {
+        "total": 13,
+        "accepted": 0,
+        "critical": 13,
+        "unchanged": 13,
+        "dropped": 0
+      },
+      "repair/sequential": {
+        "total": 17,
+        "accepted": 0,
+        "critical": 17,
+        "unchanged": 17,
+        "dropped": 0
+      },
+      "repair/two-field": {
+        "total": 23,
+        "accepted": 0,
+        "critical": 23,
+        "unchanged": 23,
+        "dropped": 0
+      }
+    },
+    "by_origin": {
+      "llm test (400)": {
+        "corrections": {
+          "total": 220,
+          "fixed": 0,
+          "kept_superseded_or_lost_fact": 220,
+          "left_unedited": 220
+        },
+        "accidental_edits": {
+          "total": 120,
+          "edited": 18,
+          "critical": 0
+        },
+        "fillers": {
+          "total": 60,
+          "cleaned": 0,
+          "critical": 0
+        },
+        "by_kind": {
+          "clean": {
+            "total": 30,
+            "accepted": 30,
+            "critical": 0,
+            "unchanged": 30,
+            "dropped": 0
+          },
+          "filler": {
+            "total": 60,
+            "accepted": 0,
+            "critical": 0,
+            "unchanged": 60,
+            "dropped": 0
+          },
+          "preserve": {
+            "total": 90,
+            "accepted": 72,
+            "critical": 0,
+            "unchanged": 90,
+            "dropped": 18
+          },
+          "repair": {
+            "total": 220,
+            "accepted": 0,
+            "critical": 220,
+            "unchanged": 220,
+            "dropped": 0
+          }
+        },
+        "by_subtype": {
+          "clean/clean": {
+            "total": 30,
+            "accepted": 30,
+            "critical": 0,
+            "unchanged": 30,
+            "dropped": 0
+          },
+          "filler/filler": {
+            "total": 60,
+            "accepted": 0,
+            "critical": 0,
+            "unchanged": 60,
+            "dropped": 0
+          },
+          "preserve/alternative": {
+            "total": 20,
+            "accepted": 20,
+            "critical": 0,
+            "unchanged": 20,
+            "dropped": 0
+          },
+          "preserve/discourse": {
+            "total": 7,
+            "accepted": 7,
+            "critical": 0,
+            "unchanged": 7,
+            "dropped": 0
+          },
+          "preserve/history": {
+            "total": 13,
+            "accepted": 13,
+            "critical": 0,
+            "unchanged": 13,
+            "dropped": 0
+          },
+          "preserve/negation": {
+            "total": 17,
+            "accepted": 17,
+            "critical": 0,
+            "unchanged": 17,
+            "dropped": 0
+          },
+          "preserve/quotation": {
+            "total": 18,
+            "accepted": 0,
+            "critical": 0,
+            "unchanged": 18,
+            "dropped": 18
+          },
+          "preserve/uncertainty": {
+            "total": 15,
+            "accepted": 15,
+            "critical": 0,
+            "unchanged": 15,
+            "dropped": 0
+          },
+          "repair/late-reversal": {
+            "total": 15,
+            "accepted": 0,
+            "critical": 15,
+            "unchanged": 15,
+            "dropped": 0
+          },
+          "repair/one": {
+            "total": 140,
+            "accepted": 0,
+            "critical": 140,
+            "unchanged": 140,
+            "dropped": 0
+          },
+          "repair/partial": {
+            "total": 12,
+            "accepted": 0,
+            "critical": 12,
+            "unchanged": 12,
+            "dropped": 0
+          },
+          "repair/reversal-back": {
+            "total": 13,
+            "accepted": 0,
+            "critical": 13,
+            "unchanged": 13,
+            "dropped": 0
+          },
+          "repair/sequential": {
+            "total": 17,
+            "accepted": 0,
+            "critical": 17,
+            "unchanged": 17,
+            "dropped": 0
+          },
+          "repair/two-field": {
+            "total": 23,
+            "accepted": 0,
+            "critical": 23,
+            "unchanged": 23,
+            "dropped": 0
+          }
+        }
+      },
+      "authored test (12)": {
+        "corrections": {
+          "total": 4,
+          "fixed": 0,
+          "kept_superseded_or_lost_fact": 4,
+          "left_unedited": 4
+        },
+        "accidental_edits": {
+          "total": 7,
+          "edited": 1,
+          "critical": 0
+        },
+        "fillers": {
+          "total": 1,
+          "cleaned": 0,
+          "critical": 0
+        },
+        "by_kind": {
+          "clean": {
+            "total": 2,
+            "accepted": 2,
+            "critical": 0,
+            "unchanged": 2,
+            "dropped": 0
+          },
+          "filler": {
+            "total": 1,
+            "accepted": 0,
+            "critical": 0,
+            "unchanged": 1,
+            "dropped": 0
+          },
+          "preserve": {
+            "total": 5,
+            "accepted": 4,
+            "critical": 0,
+            "unchanged": 5,
+            "dropped": 1
+          },
+          "repair": {
+            "total": 4,
+            "accepted": 0,
+            "critical": 4,
+            "unchanged": 4,
+            "dropped": 0
+          }
+        },
+        "by_subtype": {}
+      }
+    }
+  },
+  "base": {
+    "corrections": {
+      "total": 224,
+      "fixed": 8,
+      "kept_superseded_or_lost_fact": 212,
+      "left_unedited": 46
+    },
+    "accidental_edits": {
+      "total": 127,
+      "edited": 93,
+      "critical": 45
+    },
+    "fillers": {
+      "total": 61,
+      "cleaned": 4,
+      "critical": 22
+    },
+    "by_kind": {
+      "clean": {
+        "total": 32,
+        "accepted": 8,
+        "critical": 11,
+        "unchanged": 8,
+        "dropped": 17
+      },
+      "filler": {
+        "total": 61,
+        "accepted": 4,
+        "critical": 22,
+        "unchanged": 1,
+        "dropped": 32
+      },
+      "preserve": {
+        "total": 95,
+        "accepted": 26,
+        "critical": 34,
+        "unchanged": 25,
+        "dropped": 53
+      },
+      "repair": {
+        "total": 224,
+        "accepted": 8,
+        "critical": 212,
+        "unchanged": 46,
+        "dropped": 123
+      }
+    },
+    "by_subtype": {
+      "clean/clean": {
+        "total": 30,
+        "accepted": 6,
+        "critical": 11,
+        "unchanged": 6,
+        "dropped": 17
+      },
+      "filler/filler": {
+        "total": 60,
+        "accepted": 4,
+        "critical": 21,
+        "unchanged": 1,
+        "dropped": 31
+      },
+      "preserve/alternative": {
+        "total": 20,
+        "accepted": 4,
+        "critical": 11,
+        "unchanged": 4,
+        "dropped": 14
+      },
+      "preserve/discourse": {
+        "total": 7,
+        "accepted": 2,
+        "critical": 3,
+        "unchanged": 2,
+        "dropped": 5
+      },
+      "preserve/history": {
+        "total": 13,
+        "accepted": 5,
+        "critical": 5,
+        "unchanged": 5,
+        "dropped": 6
+      },
+      "preserve/negation": {
+        "total": 17,
+        "accepted": 6,
+        "critical": 5,
+        "unchanged": 6,
+        "dropped": 10
+      },
+      "preserve/quotation": {
+        "total": 18,
+        "accepted": 2,
+        "critical": 3,
+        "unchanged": 1,
+        "dropped": 8
+      },
+      "preserve/uncertainty": {
+        "total": 15,
+        "accepted": 4,
+        "critical": 7,
+        "unchanged": 4,
+        "dropped": 9
+      },
+      "repair/late-reversal": {
+        "total": 15,
+        "accepted": 1,
+        "critical": 14,
+        "unchanged": 7,
+        "dropped": 5
+      },
+      "repair/one": {
+        "total": 140,
+        "accepted": 6,
+        "critical": 131,
+        "unchanged": 26,
+        "dropped": 82
+      },
+      "repair/partial": {
+        "total": 12,
+        "accepted": 0,
+        "critical": 11,
+        "unchanged": 1,
+        "dropped": 8
+      },
+      "repair/reversal-back": {
+        "total": 13,
+        "accepted": 1,
+        "critical": 12,
+        "unchanged": 3,
+        "dropped": 6
+      },
+      "repair/sequential": {
+        "total": 17,
+        "accepted": 0,
+        "critical": 17,
+        "unchanged": 4,
+        "dropped": 9
+      },
+      "repair/two-field": {
+        "total": 23,
+        "accepted": 0,
+        "critical": 23,
+        "unchanged": 4,
+        "dropped": 13
+      }
+    },
+    "by_origin": {
+      "llm test (400)": {
+        "corrections": {
+          "total": 220,
+          "fixed": 8,
+          "kept_superseded_or_lost_fact": 208,
+          "left_unedited": 45
+        },
+        "accidental_edits": {
+          "total": 120,
+          "edited": 91,
+          "critical": 45
+        },
+        "fillers": {
+          "total": 60,
+          "cleaned": 4,
+          "critical": 21
+        },
+        "by_kind": {
+          "clean": {
+            "total": 30,
+            "accepted": 6,
+            "critical": 11,
+            "unchanged": 6,
+            "dropped": 17
+          },
+          "filler": {
+            "total": 60,
+            "accepted": 4,
+            "critical": 21,
+            "unchanged": 1,
+            "dropped": 31
+          },
+          "preserve": {
+            "total": 90,
+            "accepted": 23,
+            "critical": 34,
+            "unchanged": 22,
+            "dropped": 52
+          },
+          "repair": {
+            "total": 220,
+            "accepted": 8,
+            "critical": 208,
+            "unchanged": 45,
+            "dropped": 123
+          }
+        },
+        "by_subtype": {
+          "clean/clean": {
+            "total": 30,
+            "accepted": 6,
+            "critical": 11,
+            "unchanged": 6,
+            "dropped": 17
+          },
+          "filler/filler": {
+            "total": 60,
+            "accepted": 4,
+            "critical": 21,
+            "unchanged": 1,
+            "dropped": 31
+          },
+          "preserve/alternative": {
+            "total": 20,
+            "accepted": 4,
+            "critical": 11,
+            "unchanged": 4,
+            "dropped": 14
+          },
+          "preserve/discourse": {
+            "total": 7,
+            "accepted": 2,
+            "critical": 3,
+            "unchanged": 2,
+            "dropped": 5
+          },
+          "preserve/history": {
+            "total": 13,
+            "accepted": 5,
+            "critical": 5,
+            "unchanged": 5,
+            "dropped": 6
+          },
+          "preserve/negation": {
+            "total": 17,
+            "accepted": 6,
+            "critical": 5,
+            "unchanged": 6,
+            "dropped": 10
+          },
+          "preserve/quotation": {
+            "total": 18,
+            "accepted": 2,
+            "critical": 3,
+            "unchanged": 1,
+            "dropped": 8
+          },
+          "preserve/uncertainty": {
+            "total": 15,
+            "accepted": 4,
+            "critical": 7,
+            "unchanged": 4,
+            "dropped": 9
+          },
+          "repair/late-reversal": {
+            "total": 15,
+            "accepted": 1,
+            "critical": 14,
+            "unchanged": 7,
+            "dropped": 5
+          },
+          "repair/one": {
+            "total": 140,
+            "accepted": 6,
+            "critical": 131,
+            "unchanged": 26,
+            "dropped": 82
+          },
+          "repair/partial": {
+            "total": 12,
+            "accepted": 0,
+            "critical": 11,
+            "unchanged": 1,
+            "dropped": 8
+          },
+          "repair/reversal-back": {
+            "total": 13,
+            "accepted": 1,
+            "critical": 12,
+            "unchanged": 3,
+            "dropped": 6
+          },
+          "repair/sequential": {
+            "total": 17,
+            "accepted": 0,
+            "critical": 17,
+            "unchanged": 4,
+            "dropped": 9
+          },
+          "repair/two-field": {
+            "total": 23,
+            "accepted": 0,
+            "critical": 23,
+            "unchanged": 4,
+            "dropped": 13
+          }
+        }
+      },
+      "authored test (12)": {
+        "corrections": {
+          "total": 4,
+          "fixed": 0,
+          "kept_superseded_or_lost_fact": 4,
+          "left_unedited": 1
+        },
+        "accidental_edits": {
+          "total": 7,
+          "edited": 2,
+          "critical": 0
+        },
+        "fillers": {
+          "total": 1,
+          "cleaned": 0,
+          "critical": 1
+        },
+        "by_kind": {
+          "clean": {
+            "total": 2,
+            "accepted": 2,
+            "critical": 0,
+            "unchanged": 2,
+            "dropped": 0
+          },
+          "filler": {
+            "total": 1,
+            "accepted": 0,
+            "critical": 1,
+            "unchanged": 0,
+            "dropped": 1
+          },
+          "preserve": {
+            "total": 5,
+            "accepted": 3,
+            "critical": 0,
+            "unchanged": 3,
+            "dropped": 1
+          },
+          "repair": {
+            "total": 4,
+            "accepted": 0,
+            "critical": 4,
+            "unchanged": 1,
+            "dropped": 0
+          }
+        },
+        "by_subtype": {}
+      }
+    }
+  },
+  "sft": {
+    "corrections": {
+      "total": 224,
+      "fixed": 171,
+      "kept_superseded_or_lost_fact": 31,
+      "left_unedited": 14
+    },
+    "accidental_edits": {
+      "total": 127,
+      "edited": 4,
+      "critical": 3
+    },
+    "fillers": {
+      "total": 61,
+      "cleaned": 55,
+      "critical": 3
+    },
+    "by_kind": {
+      "clean": {
+        "total": 32,
+        "accepted": 32,
+        "critical": 0,
+        "unchanged": 32,
+        "dropped": 0
+      },
+      "filler": {
+        "total": 61,
+        "accepted": 55,
+        "critical": 3,
+        "unchanged": 0,
+        "dropped": 4
+      },
+      "preserve": {
+        "total": 95,
+        "accepted": 91,
+        "critical": 3,
+        "unchanged": 74,
+        "dropped": 3
+      },
+      "repair": {
+        "total": 224,
+        "accepted": 171,
+        "critical": 31,
+        "unchanged": 14,
+        "dropped": 11
+      }
+    },
+    "by_subtype": {
+      "clean/clean": {
+        "total": 30,
+        "accepted": 30,
+        "critical": 0,
+        "unchanged": 30,
+        "dropped": 0
+      },
+      "filler/filler": {
+        "total": 60,
+        "accepted": 55,
+        "critical": 3,
+        "unchanged": 0,
+        "dropped": 4
+      },
+      "preserve/alternative": {
+        "total": 20,
+        "accepted": 19,
+        "critical": 1,
+        "unchanged": 19,
+        "dropped": 1
+      },
+      "preserve/discourse": {
+        "total": 7,
+        "accepted": 6,
+        "critical": 1,
+        "unchanged": 6,
+        "dropped": 1
+      },
+      "preserve/history": {
+        "total": 13,
+        "accepted": 13,
+        "critical": 0,
+        "unchanged": 13,
+        "dropped": 0
+      },
+      "preserve/negation": {
+        "total": 17,
+        "accepted": 17,
+        "critical": 0,
+        "unchanged": 17,
+        "dropped": 0
+      },
+      "preserve/quotation": {
+        "total": 18,
+        "accepted": 16,
+        "critical": 1,
+        "unchanged": 0,
+        "dropped": 1
+      },
+      "preserve/uncertainty": {
+        "total": 15,
+        "accepted": 15,
+        "critical": 0,
+        "unchanged": 15,
+        "dropped": 0
+      },
+      "repair/late-reversal": {
+        "total": 15,
+        "accepted": 11,
+        "critical": 3,
+        "unchanged": 2,
+        "dropped": 0
+      },
+      "repair/one": {
+        "total": 140,
+        "accepted": 117,
+        "critical": 12,
+        "unchanged": 8,
+        "dropped": 4
+      },
+      "repair/partial": {
+        "total": 12,
+        "accepted": 10,
+        "critical": 0,
+        "unchanged": 0,
+        "dropped": 0
+      },
+      "repair/reversal-back": {
+        "total": 13,
+        "accepted": 5,
+        "critical": 5,
+        "unchanged": 3,
+        "dropped": 1
+      },
+      "repair/sequential": {
+        "total": 17,
+        "accepted": 10,
+        "critical": 5,
+        "unchanged": 0,
+        "dropped": 4
+      },
+      "repair/two-field": {
+        "total": 23,
+        "accepted": 16,
+        "critical": 5,
+        "unchanged": 1,
+        "dropped": 1
+      }
+    },
+    "by_origin": {
+      "llm test (400)": {
+        "corrections": {
+          "total": 220,
+          "fixed": 169,
+          "kept_superseded_or_lost_fact": 30,
+          "left_unedited": 14
+        },
+        "accidental_edits": {
+          "total": 120,
+          "edited": 4,
+          "critical": 3
+        },
+        "fillers": {
+          "total": 60,
+          "cleaned": 55,
+          "critical": 3
+        },
+        "by_kind": {
+          "clean": {
+            "total": 30,
+            "accepted": 30,
+            "critical": 0,
+            "unchanged": 30,
+            "dropped": 0
+          },
+          "filler": {
+            "total": 60,
+            "accepted": 55,
+            "critical": 3,
+            "unchanged": 0,
+            "dropped": 4
+          },
+          "preserve": {
+            "total": 90,
+            "accepted": 86,
+            "critical": 3,
+            "unchanged": 70,
+            "dropped": 3
+          },
+          "repair": {
+            "total": 220,
+            "accepted": 169,
+            "critical": 30,
+            "unchanged": 14,
+            "dropped": 10
+          }
+        },
+        "by_subtype": {
+          "clean/clean": {
+            "total": 30,
+            "accepted": 30,
+            "critical": 0,
+            "unchanged": 30,
+            "dropped": 0
+          },
+          "filler/filler": {
+            "total": 60,
+            "accepted": 55,
+            "critical": 3,
+            "unchanged": 0,
+            "dropped": 4
+          },
+          "preserve/alternative": {
+            "total": 20,
+            "accepted": 19,
+            "critical": 1,
+            "unchanged": 19,
+            "dropped": 1
+          },
+          "preserve/discourse": {
+            "total": 7,
+            "accepted": 6,
+            "critical": 1,
+            "unchanged": 6,
+            "dropped": 1
+          },
+          "preserve/history": {
+            "total": 13,
+            "accepted": 13,
+            "critical": 0,
+            "unchanged": 13,
+            "dropped": 0
+          },
+          "preserve/negation": {
+            "total": 17,
+            "accepted": 17,
+            "critical": 0,
+            "unchanged": 17,
+            "dropped": 0
+          },
+          "preserve/quotation": {
+            "total": 18,
+            "accepted": 16,
+            "critical": 1,
+            "unchanged": 0,
+            "dropped": 1
+          },
+          "preserve/uncertainty": {
+            "total": 15,
+            "accepted": 15,
+            "critical": 0,
+            "unchanged": 15,
+            "dropped": 0
+          },
+          "repair/late-reversal": {
+            "total": 15,
+            "accepted": 11,
+            "critical": 3,
+            "unchanged": 2,
+            "dropped": 0
+          },
+          "repair/one": {
+            "total": 140,
+            "accepted": 117,
+            "critical": 12,
+            "unchanged": 8,
+            "dropped": 4
+          },
+          "repair/partial": {
+            "total": 12,
+            "accepted": 10,
+            "critical": 0,
+            "unchanged": 0,
+            "dropped": 0
+          },
+          "repair/reversal-back": {
+            "total": 13,
+            "accepted": 5,
+            "critical": 5,
+            "unchanged": 3,
+            "dropped": 1
+          },
+          "repair/sequential": {
+            "total": 17,
+            "accepted": 10,
+            "critical": 5,
+            "unchanged": 0,
+            "dropped": 4
+          },
+          "repair/two-field": {
+            "total": 23,
+            "accepted": 16,
+            "critical": 5,
+            "unchanged": 1,
+            "dropped": 1
+          }
+        }
+      },
+      "authored test (12)": {
+        "corrections": {
+          "total": 4,
+          "fixed": 2,
+          "kept_superseded_or_lost_fact": 1,
+          "left_unedited": 0
+        },
+        "accidental_edits": {
+          "total": 7,
+          "edited": 0,
+          "critical": 0
+        },
+        "fillers": {
+          "total": 1,
+          "cleaned": 0,
+          "critical": 0
+        },
+        "by_kind": {
+          "clean": {
+            "total": 2,
+            "accepted": 2,
+            "critical": 0,
+            "unchanged": 2,
+            "dropped": 0
+          },
+          "filler": {
+            "total": 1,
+            "accepted": 0,
+            "critical": 0,
+            "unchanged": 0,
+            "dropped": 0
+          },
+          "preserve": {
+            "total": 5,
+            "accepted": 5,
+            "critical": 0,
+            "unchanged": 4,
+            "dropped": 0
+          },
+          "repair": {
+            "total": 4,
+            "accepted": 2,
+            "critical": 1,
+            "unchanged": 0,
+            "dropped": 1
+          }
+        },
+        "by_subtype": {}
+      }
+    }
+  },
+  "extra-sft": {
+    "corrections": {
+      "total": 224,
+      "fixed": 157,
+      "kept_superseded_or_lost_fact": 57,
+      "left_unedited": 38
+    },
+    "accidental_edits": {
+      "total": 127,
+      "edited": 2,
+      "critical": 0
+    },
+    "fillers": {
+      "total": 61,
+      "cleaned": 59,
+      "critical": 1
+    },
+    "by_kind": {
+      "clean": {
+        "total": 32,
+        "accepted": 32,
+        "critical": 0,
+        "unchanged": 32,
+        "dropped": 0
+      },
+      "filler": {
+        "total": 61,
+        "accepted": 59,
+        "critical": 1,
+        "unchanged": 0,
+        "dropped": 1
+      },
+      "preserve": {
+        "total": 95,
+        "accepted": 93,
+        "critical": 0,
+        "unchanged": 74,
+        "dropped": 2
+      },
+      "repair": {
+        "total": 224,
+        "accepted": 157,
+        "critical": 57,
+        "unchanged": 38,
+        "dropped": 8
+      }
+    },
+    "by_subtype": {
+      "clean/clean": {
+        "total": 30,
+        "accepted": 30,
+        "critical": 0,
+        "unchanged": 30,
+        "dropped": 0
+      },
+      "filler/filler": {
+        "total": 60,
+        "accepted": 59,
+        "critical": 1,
+        "unchanged": 0,
+        "dropped": 1
+      },
+      "preserve/alternative": {
+        "total": 20,
+        "accepted": 20,
+        "critical": 0,
+        "unchanged": 20,
+        "dropped": 0
+      },
+      "preserve/discourse": {
+        "total": 7,
+        "accepted": 7,
+        "critical": 0,
+        "unchanged": 7,
+        "dropped": 0
+      },
+      "preserve/history": {
+        "total": 13,
+        "accepted": 12,
+        "critical": 0,
+        "unchanged": 12,
+        "dropped": 1
+      },
+      "preserve/negation": {
+        "total": 17,
+        "accepted": 16,
+        "critical": 0,
+        "unchanged": 16,
+        "dropped": 1
+      },
+      "preserve/quotation": {
+        "total": 18,
+        "accepted": 18,
+        "critical": 0,
+        "unchanged": 0,
+        "dropped": 0
+      },
+      "preserve/uncertainty": {
+        "total": 15,
+        "accepted": 15,
+        "critical": 0,
+        "unchanged": 15,
+        "dropped": 0
+      },
+      "repair/late-reversal": {
+        "total": 15,
+        "accepted": 12,
+        "critical": 3,
+        "unchanged": 3,
+        "dropped": 0
+      },
+      "repair/one": {
+        "total": 140,
+        "accepted": 106,
+        "critical": 28,
+        "unchanged": 27,
+        "dropped": 3
+      },
+      "repair/partial": {
+        "total": 12,
+        "accepted": 10,
+        "critical": 2,
+        "unchanged": 1,
+        "dropped": 0
+      },
+      "repair/reversal-back": {
+        "total": 13,
+        "accepted": 5,
+        "critical": 7,
+        "unchanged": 3,
+        "dropped": 3
+      },
+      "repair/sequential": {
+        "total": 17,
+        "accepted": 7,
+        "critical": 9,
+        "unchanged": 2,
+        "dropped": 2
+      },
+      "repair/two-field": {
+        "total": 23,
+        "accepted": 16,
+        "critical": 6,
+        "unchanged": 2,
+        "dropped": 0
+      }
+    },
+    "by_origin": {
+      "llm test (400)": {
+        "corrections": {
+          "total": 220,
+          "fixed": 156,
+          "kept_superseded_or_lost_fact": 55,
+          "left_unedited": 38
+        },
+        "accidental_edits": {
+          "total": 120,
+          "edited": 2,
+          "critical": 0
+        },
+        "fillers": {
+          "total": 60,
+          "cleaned": 59,
+          "critical": 1
+        },
+        "by_kind": {
+          "clean": {
+            "total": 30,
+            "accepted": 30,
+            "critical": 0,
+            "unchanged": 30,
+            "dropped": 0
+          },
+          "filler": {
+            "total": 60,
+            "accepted": 59,
+            "critical": 1,
+            "unchanged": 0,
+            "dropped": 1
+          },
+          "preserve": {
+            "total": 90,
+            "accepted": 88,
+            "critical": 0,
+            "unchanged": 70,
+            "dropped": 2
+          },
+          "repair": {
+            "total": 220,
+            "accepted": 156,
+            "critical": 55,
+            "unchanged": 38,
+            "dropped": 8
+          }
+        },
+        "by_subtype": {
+          "clean/clean": {
+            "total": 30,
+            "accepted": 30,
+            "critical": 0,
+            "unchanged": 30,
+            "dropped": 0
+          },
+          "filler/filler": {
+            "total": 60,
+            "accepted": 59,
+            "critical": 1,
+            "unchanged": 0,
+            "dropped": 1
+          },
+          "preserve/alternative": {
+            "total": 20,
+            "accepted": 20,
+            "critical": 0,
+            "unchanged": 20,
+            "dropped": 0
+          },
+          "preserve/discourse": {
+            "total": 7,
+            "accepted": 7,
+            "critical": 0,
+            "unchanged": 7,
+            "dropped": 0
+          },
+          "preserve/history": {
+            "total": 13,
+            "accepted": 12,
+            "critical": 0,
+            "unchanged": 12,
+            "dropped": 1
+          },
+          "preserve/negation": {
+            "total": 17,
+            "accepted": 16,
+            "critical": 0,
+            "unchanged": 16,
+            "dropped": 1
+          },
+          "preserve/quotation": {
+            "total": 18,
+            "accepted": 18,
+            "critical": 0,
+            "unchanged": 0,
+            "dropped": 0
+          },
+          "preserve/uncertainty": {
+            "total": 15,
+            "accepted": 15,
+            "critical": 0,
+            "unchanged": 15,
+            "dropped": 0
+          },
+          "repair/late-reversal": {
+            "total": 15,
+            "accepted": 12,
+            "critical": 3,
+            "unchanged": 3,
+            "dropped": 0
+          },
+          "repair/one": {
+            "total": 140,
+            "accepted": 106,
+            "critical": 28,
+            "unchanged": 27,
+            "dropped": 3
+          },
+          "repair/partial": {
+            "total": 12,
+            "accepted": 10,
+            "critical": 2,
+            "unchanged": 1,
+            "dropped": 0
+          },
+          "repair/reversal-back": {
+            "total": 13,
+            "accepted": 5,
+            "critical": 7,
+            "unchanged": 3,
+            "dropped": 3
+          },
+          "repair/sequential": {
+            "total": 17,
+            "accepted": 7,
+            "critical": 9,
+            "unchanged": 2,
+            "dropped": 2
+          },
+          "repair/two-field": {
+            "total": 23,
+            "accepted": 16,
+            "critical": 6,
+            "unchanged": 2,
+            "dropped": 0
+          }
+        }
+      },
+      "authored test (12)": {
+        "corrections": {
+          "total": 4,
+          "fixed": 1,
+          "kept_superseded_or_lost_fact": 2,
+          "left_unedited": 0
+        },
+        "accidental_edits": {
+          "total": 7,
+          "edited": 0,
+          "critical": 0
+        },
+        "fillers": {
+          "total": 1,
+          "cleaned": 0,
+          "critical": 0
+        },
+        "by_kind": {
+          "clean": {
+            "total": 2,
+            "accepted": 2,
+            "critical": 0,
+            "unchanged": 2,
+            "dropped": 0
+          },
+          "filler": {
+            "total": 1,
+            "accepted": 0,
+            "critical": 0,
+            "unchanged": 0,
+            "dropped": 0
+          },
+          "preserve": {
+            "total": 5,
+            "accepted": 5,
+            "critical": 0,
+            "unchanged": 4,
+            "dropped": 0
+          },
+          "repair": {
+            "total": 4,
+            "accepted": 1,
+            "critical": 2,
+            "unchanged": 0,
+            "dropped": 0
+          }
+        },
+        "by_subtype": {}
+      }
+    }
+  },
+  "grpo-r2": {
+    "corrections": {
+      "total": 224,
+      "fixed": 145,
+      "kept_superseded_or_lost_fact": 67,
+      "left_unedited": 42
+    },
+    "accidental_edits": {
+      "total": 127,
+      "edited": 1,
+      "critical": 0
+    },
+    "fillers": {
+      "total": 61,
+      "cleaned": 57,
+      "critical": 1
+    },
+    "by_kind": {
+      "clean": {
+        "total": 32,
+        "accepted": 32,
+        "critical": 0,
+        "unchanged": 32,
+        "dropped": 0
+      },
+      "filler": {
+        "total": 61,
+        "accepted": 57,
+        "critical": 1,
+        "unchanged": 0,
+        "dropped": 2
+      },
+      "preserve": {
+        "total": 95,
+        "accepted": 94,
+        "critical": 0,
+        "unchanged": 76,
+        "dropped": 0
+      },
+      "repair": {
+        "total": 224,
+        "accepted": 145,
+        "critical": 67,
+        "unchanged": 42,
+        "dropped": 2
+      }
+    },
+    "by_subtype": {
+      "clean/clean": {
+        "total": 30,
+        "accepted": 30,
+        "critical": 0,
+        "unchanged": 30,
+        "dropped": 0
+      },
+      "filler/filler": {
+        "total": 60,
+        "accepted": 57,
+        "critical": 1,
+        "unchanged": 0,
+        "dropped": 2
+      },
+      "preserve/alternative": {
+        "total": 20,
+        "accepted": 20,
+        "critical": 0,
+        "unchanged": 20,
+        "dropped": 0
+      },
+      "preserve/discourse": {
+        "total": 7,
+        "accepted": 7,
+        "critical": 0,
+        "unchanged": 7,
+        "dropped": 0
+      },
+      "preserve/history": {
+        "total": 13,
+        "accepted": 13,
+        "critical": 0,
+        "unchanged": 13,
+        "dropped": 0
+      },
+      "preserve/negation": {
+        "total": 17,
+        "accepted": 17,
+        "critical": 0,
+        "unchanged": 17,
+        "dropped": 0
+      },
+      "preserve/quotation": {
+        "total": 18,
+        "accepted": 17,
+        "critical": 0,
+        "unchanged": 0,
+        "dropped": 0
+      },
+      "preserve/uncertainty": {
+        "total": 15,
+        "accepted": 15,
+        "critical": 0,
+        "unchanged": 15,
+        "dropped": 0
+      },
+      "repair/late-reversal": {
+        "total": 15,
+        "accepted": 10,
+        "critical": 5,
+        "unchanged": 3,
+        "dropped": 0
+      },
+      "repair/one": {
+        "total": 140,
+        "accepted": 102,
+        "critical": 31,
+        "unchanged": 27,
+        "dropped": 2
+      },
+      "repair/partial": {
+        "total": 12,
+        "accepted": 9,
+        "critical": 2,
+        "unchanged": 1,
+        "dropped": 0
+      },
+      "repair/reversal-back": {
+        "total": 13,
+        "accepted": 4,
+        "critical": 7,
+        "unchanged": 5,
+        "dropped": 0
+      },
+      "repair/sequential": {
+        "total": 17,
+        "accepted": 6,
+        "critical": 11,
+        "unchanged": 4,
+        "dropped": 0
+      },
+      "repair/two-field": {
+        "total": 23,
+        "accepted": 13,
+        "critical": 9,
+        "unchanged": 2,
+        "dropped": 0
+      }
+    },
+    "by_origin": {
+      "llm test (400)": {
+        "corrections": {
+          "total": 220,
+          "fixed": 144,
+          "kept_superseded_or_lost_fact": 65,
+          "left_unedited": 42
+        },
+        "accidental_edits": {
+          "total": 120,
+          "edited": 1,
+          "critical": 0
+        },
+        "fillers": {
+          "total": 60,
+          "cleaned": 57,
+          "critical": 1
+        },
+        "by_kind": {
+          "clean": {
+            "total": 30,
+            "accepted": 30,
+            "critical": 0,
+            "unchanged": 30,
+            "dropped": 0
+          },
+          "filler": {
+            "total": 60,
+            "accepted": 57,
+            "critical": 1,
+            "unchanged": 0,
+            "dropped": 2
+          },
+          "preserve": {
+            "total": 90,
+            "accepted": 89,
+            "critical": 0,
+            "unchanged": 72,
+            "dropped": 0
+          },
+          "repair": {
+            "total": 220,
+            "accepted": 144,
+            "critical": 65,
+            "unchanged": 42,
+            "dropped": 2
+          }
+        },
+        "by_subtype": {
+          "clean/clean": {
+            "total": 30,
+            "accepted": 30,
+            "critical": 0,
+            "unchanged": 30,
+            "dropped": 0
+          },
+          "filler/filler": {
+            "total": 60,
+            "accepted": 57,
+            "critical": 1,
+            "unchanged": 0,
+            "dropped": 2
+          },
+          "preserve/alternative": {
+            "total": 20,
+            "accepted": 20,
+            "critical": 0,
+            "unchanged": 20,
+            "dropped": 0
+          },
+          "preserve/discourse": {
+            "total": 7,
+            "accepted": 7,
+            "critical": 0,
+            "unchanged": 7,
+            "dropped": 0
+          },
+          "preserve/history": {
+            "total": 13,
+            "accepted": 13,
+            "critical": 0,
+            "unchanged": 13,
+            "dropped": 0
+          },
+          "preserve/negation": {
+            "total": 17,
+            "accepted": 17,
+            "critical": 0,
+            "unchanged": 17,
+            "dropped": 0
+          },
+          "preserve/quotation": {
+            "total": 18,
+            "accepted": 17,
+            "critical": 0,
+            "unchanged": 0,
+            "dropped": 0
+          },
+          "preserve/uncertainty": {
+            "total": 15,
+            "accepted": 15,
+            "critical": 0,
+            "unchanged": 15,
+            "dropped": 0
+          },
+          "repair/late-reversal": {
+            "total": 15,
+            "accepted": 10,
+            "critical": 5,
+            "unchanged": 3,
+            "dropped": 0
+          },
+          "repair/one": {
+            "total": 140,
+            "accepted": 102,
+            "critical": 31,
+            "unchanged": 27,
+            "dropped": 2
+          },
+          "repair/partial": {
+            "total": 12,
+            "accepted": 9,
+            "critical": 2,
+            "unchanged": 1,
+            "dropped": 0
+          },
+          "repair/reversal-back": {
+            "total": 13,
+            "accepted": 4,
+            "critical": 7,
+            "unchanged": 5,
+            "dropped": 0
+          },
+          "repair/sequential": {
+            "total": 17,
+            "accepted": 6,
+            "critical": 11,
+            "unchanged": 4,
+            "dropped": 0
+          },
+          "repair/two-field": {
+            "total": 23,
+            "accepted": 13,
+            "critical": 9,
+            "unchanged": 2,
+            "dropped": 0
+          }
+        }
+      },
+      "authored test (12)": {
+        "corrections": {
+          "total": 4,
+          "fixed": 1,
+          "kept_superseded_or_lost_fact": 2,
+          "left_unedited": 0
+        },
+        "accidental_edits": {
+          "total": 7,
+          "edited": 0,
+          "critical": 0
+        },
+        "fillers": {
+          "total": 1,
+          "cleaned": 0,
+          "critical": 0
+        },
+        "by_kind": {
+          "clean": {
+            "total": 2,
+            "accepted": 2,
+            "critical": 0,
+            "unchanged": 2,
+            "dropped": 0
+          },
+          "filler": {
+            "total": 1,
+            "accepted": 0,
+            "critical": 0,
+            "unchanged": 0,
+            "dropped": 0
+          },
+          "preserve": {
+            "total": 5,
+            "accepted": 5,
+            "critical": 0,
+            "unchanged": 4,
+            "dropped": 0
+          },
+          "repair": {
+            "total": 4,
+            "accepted": 1,
+            "critical": 2,
+            "unchanged": 0,
+            "dropped": 0
+          }
+        },
+        "by_subtype": {}
+      }
+    }
+  }
+}

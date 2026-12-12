@@ -1,0 +1,48 @@
+{
+  "steps": [
+    {
+      "model_dir": "/mnt/halo/checkpoints/grpo-r1/checkpoint-53",
+      "seconds": 97.2,
+      "groups": 113,
+      "lr": 5e-06,
+      "global_batch_completions": 8,
+      "completions": 419,
+      "optimizer_steps": 53,
+      "op": "grpo"
+    },
+    {
+      "model": "grpo-r1",
+      "prompts": 300,
+      "samples": 8,
+      "temperature": 0.8,
+      "seed": 1,
+      "op": "sample",
+      "seconds": 30.5
+    },
+    {
+      "model": "grpo-r1",
+      "prompts": 300,
+      "samples": 8,
+      "temperature": 1.0,
+      "seed": 2,
+      "op": "sample",
+      "seconds": 12.2
+    },
+    {
+      "model": "grpo-r1",
+      "sets": {
+        "dev": 300,
+        "hard_dev": 150,
+        "template_dev": 120,
+        "seed_dev": 8
+      },
+      "op": "predict",
+      "seconds": 25.8
+    }
+  ],
+  "models": {
+    "base": "Qwen/Qwen2.5-0.5B-Instruct",
+    "sft": "/mnt/halo/checkpoints/sft/checkpoint-754",
+    "grpo-r1": "/mnt/halo/checkpoints/grpo-r1/checkpoint-53"
+  }
+}

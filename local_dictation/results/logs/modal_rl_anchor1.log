@@ -1,0 +1,49 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-ZZS5UX4OEsGnhccjanGzpJ
+✓ Created objects.
+├── ✓ Uploaded d:\halo\local-dictation\modal_app.py
+├── ✓ Created Function run_stage1.
+├── ✓ Created Function run_stage2.
+├── ✓ Created Function run_final_test.
+└── ✓ Created Function run_steps.
+
+[1ALoading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+[1ALoading weights:  14%|█▍        | 41/290 [00:00<00:00, 267.39it/s]
+[1ALoading weights:  40%|████      | 117/290 [00:00<00:00, 487.52it/s]
+[1ALoading weights:  66%|██████▌   | 191/290 [00:00<00:00, 588.14it/s]
+[1ALoading weights: 100%|██████████| 290/290 [00:00<00:00, 752.76it/s]
+{"model": "grpo-r1", "prompts": 300, "samples": 8, "temperature": 0.8, "seed": 1, "op": "sample", "seconds": 37.4}
+
+[1ALoading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 290/290 [00:00<00:00, 4199.34it/s]
+{"model": "grpo-r1", "prompts": 300, "samples": 8, "temperature": 1.0, "seed": 2, "op": "sample", "seconds": 13.4}
+{
+  "steps": [
+    {
+      "model": "grpo-r1",
+      "prompts": 300,
+      "samples": 8,
+      "temperature": 0.8,
+      "seed": 1,
+      "op": "sample",
+      "seconds": 37.4
+    },
+    {
+      "model": "grpo-r1",
+      "prompts": 300,
+      "samples": 8,
+      "temperature": 1.0,
+      "seed": 2,
+      "op": "sample",
+      "seconds": 13.4
+    }
+  ],
+  "models": {
+    "base": "Qwen/Qwen2.5-0.5B-Instruct",
+    "grpo-r1": "/mnt/halo/checkpoints/grpo-r1/checkpoint-53"
+  }
+}
+wrote 2 prediction files to runs\modal\rl-anchor1
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-ZZS5UX4OEsGnhccjanGzpJ

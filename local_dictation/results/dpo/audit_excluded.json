@@ -1,0 +1,20 @@
+{
+  "reason": "implicit-correction pairs whose writer target dropped content the speaker kept, or read as reported history; removed by hand before training",
+  "ids": [
+    "llm-dpo-00073",
+    "llm-dpo-00207",
+    "llm-dpo-00264",
+    "llm-dpo-00364",
+    "llm-dpo-00366",
+    "llm-dpo-00368",
+    "llm-dpo-00370",
+    "llm-dpo-00373",
+    "llm-dpo-00374",
+    "llm-dpo-00375",
+    "llm-dpo-00376",
+    "llm-dpo-00378",
+    "llm-dpo-00379",
+    "llm-dpo-00380",
+    "llm-dpo-00384"
+  ]
+}

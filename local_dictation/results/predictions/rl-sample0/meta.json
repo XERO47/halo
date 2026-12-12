@@ -1,0 +1,48 @@
+{
+  "steps": [
+    {
+      "model": "sft",
+      "prompts": 300,
+      "samples": 8,
+      "temperature": 0.8,
+      "seed": 1,
+      "op": "sample",
+      "seconds": 40.4
+    },
+    {
+      "model": "sft",
+      "prompts": 300,
+      "samples": 8,
+      "temperature": 1.0,
+      "seed": 2,
+      "op": "sample",
+      "seconds": 24.3
+    },
+    {
+      "model": "sft",
+      "sets": {
+        "dev": 300,
+        "hard_dev": 150,
+        "template_dev": 120,
+        "seed_dev": 8
+      },
+      "op": "predict",
+      "seconds": 30.1
+    },
+    {
+      "model": "base",
+      "sets": {
+        "dev": 300,
+        "hard_dev": 150,
+        "template_dev": 120,
+        "seed_dev": 8
+      },
+      "op": "predict",
+      "seconds": 25.4
+    }
+  ],
+  "models": {
+    "base": "Qwen/Qwen2.5-0.5B-Instruct",
+    "sft": "/mnt/halo/checkpoints/sft/checkpoint-754"
+  }
+}

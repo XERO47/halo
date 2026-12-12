@@ -1,0 +1,33 @@
+{
+  "available": {
+    "control: greedy mistake": 34,
+    "control: sampled mistake": 32,
+    "control: written mistake": 74,
+    "repair: greedy mistake": 67,
+    "repair: sampled mistake": 32,
+    "repair: written mistake": 131
+  },
+  "picked": {
+    "repair": 200,
+    "control": 100
+  },
+  "picked_by_source": {
+    "greedy mistake": 101,
+    "sampled mistake": 64,
+    "written mistake": 135
+  },
+  "picked_by_subtype": {
+    "quote-plus-correction": 38,
+    "shared-value": 39,
+    "quote-lookalike": 39,
+    "two-fact": 17,
+    "late-reversal": 19,
+    "one": 63,
+    "quotation": 15,
+    "similar-clean": 19,
+    "implicit": 24,
+    "shared-alternative": 14,
+    "alternative": 13
+  },
+  "greedy_accuracy_on_dpo_prompts": 0.6891891891891891
+}

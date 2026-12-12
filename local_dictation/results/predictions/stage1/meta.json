@@ -1,0 +1,23 @@
+{
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "smoke": false,
+  "sft": {
+    "model_dir": "/mnt/halo/checkpoints/sft/checkpoint-754",
+    "seconds": 165.1,
+    "rows": 6024,
+    "epochs": 2.0,
+    "max_steps": 0,
+    "lr": 2e-05,
+    "global_batch": 16
+  },
+  "grpo_sampling": {
+    "samples": 8,
+    "temperature": 0.8,
+    "top_p": 1.0,
+    "top_k": 0,
+    "seed": 42,
+    "prompts": 1500,
+    "seconds": 42.9
+  }
+}

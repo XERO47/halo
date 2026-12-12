@@ -1,0 +1,163 @@
+sft round 0: 863 batches, 0 to request with deepseek-ai/DeepSeek-V4-Pro-0813
+sft: verifying 3308 cases with zai-org/GLM-5.4 in 276 batches
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  verification batch failed: empty answer (finish_reason=length)
+  verification batch failed: empty answer (finish_reason=length)
+  retry after HTTP 529 from zai-org/GLM-5.4
+  verification batch failed: empty answer (finish_reason=length)
+  verification batch failed: empty answer (finish_reason=length)
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  verification batch failed: empty answer (finish_reason=length)
+sft round 1: 17 batches, 0 to request with deepseek-ai/DeepSeek-V4-Pro-0813
+sft: verifying 99 cases with zai-org/GLM-5.4 in 9 batches
+sft round 2: 8 batches, 8 to request with deepseek-ai/DeepSeek-V4-Pro-0813
+sft: verifying 50 cases with zai-org/GLM-5.4 in 5 batches
+sft round 3: 1 batches, 1 to request with deepseek-ai/DeepSeek-V4-Pro-0813
+sft: verifying 2 cases with zai-org/GLM-5.4 in 1 batches
+sft round 4: 1 batches, 1 to request with deepseek-ai/DeepSeek-V4-Pro-0813
+sft: verifying 4 cases with zai-org/GLM-5.4 in 1 batches
+sft: kept 6000 of 6000 requested; rejected {'correction without a correction word': 214, 'intended rewrites the transcript': 163, 'held-out scenario term': 8, 'fact missing from intended': 124, 'fact missing from transcript': 41, 'preserved text changed': 8, 'superseded phrase kept': 3, 'duplicate transcript': 1, 'verifier rejected (GLM-5.4)': 107, 'no verdict (GLM-5.4)': 60}; kinds {'preserve': 1350, 'repair': 3300, 'clean': 450, 'filler': 900}
+grpo round 0: 217 batches, 217 to request with deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  25/217 batches, tokens so far {'completion_tokens': 135223, 'prompt_tokens': 32474, 'total_tokens': 167697, 'reasoning_tokens': 114648, 'prompt_cache_hit_tokens': 0, 'prompt_cache_miss_tokens': 32474}
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  50/217 batches, tokens so far {'completion_tokens': 310930, 'prompt_tokens': 65415, 'total_tokens': 376345, 'reasoning_tokens': 270158, 'prompt_cache_hit_tokens': 0, 'prompt_cache_miss_tokens': 65415}
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  75/217 batches, tokens so far {'completion_tokens': 493938, 'prompt_tokens': 98195, 'total_tokens': 592133, 'reasoning_tokens': 432572, 'prompt_cache_hit_tokens': 0, 'prompt_cache_miss_tokens': 98195}
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  100/217 batches, tokens so far {'completion_tokens': 659511, 'prompt_tokens': 131059, 'total_tokens': 790570, 'reasoning_tokens': 577113, 'prompt_cache_hit_tokens': 0, 'prompt_cache_miss_tokens': 131059}
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  retry after HTTP 529 from deepseek-ai/DeepSeek-V4-Pro-0813
+  125/217 batches, tokens so far {'completion_tokens': 838599, 'prompt_tokens': 163401, 'total_tokens': 1002000, 'reasoning_tokens': 735235, 'prompt_cache_hit_tokens': 0, 'prompt_cache_miss_tokens': 163401}
+  150/217 batches, tokens so far {'completion_tokens': 997663, 'prompt_tokens': 195861, 'total_tokens': 1193524, 'reasoning_tokens': 875255, 'prompt_cache_hit_tokens': 0, 'prompt_cache_miss_tokens': 195861}
+  175/217 batches, tokens so far {'completion_tokens': 1193307, 'prompt_tokens': 228504, 'total_tokens': 1421811, 'reasoning_tokens': 1049725, 'prompt_cache_hit_tokens': 0, 'prompt_cache_miss_tokens': 228504}
+  200/217 batches, tokens so far {'completion_tokens': 1350499, 'prompt_tokens': 260793, 'total_tokens': 1611292, 'reasoning_tokens': 1187250, 'prompt_cache_hit_tokens': 0, 'prompt_cache_miss_tokens': 260793}
+grpo: verifying 1615 cases with zai-org/GLM-5.4 in 135 batches
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  retry after HTTP 529 from zai-org/GLM-5.4
+  verification batch failed: empty answer (finish_reason=length)
+grpo round 1: 2 batches, 2 to request with deepseek-ai/DeepSeek-V4-Pro-0813
+grpo: verifying 14 cases with zai-org/GLM-5.4 in 2 batches
+grpo: kept 1500 of 1500 requested; rejected {'fact missing from intended': 26, 'correction without a correction word': 40, 'intended rewrites the transcript': 39, 'preserved text changed': 1, 'duplicate transcript': 1, 'fact missing from transcript': 11, 'verifier rejected (GLM-5.4)': 29, 'no verdict (GLM-5.4)': 12}; kinds {'repair': 825, 'filler': 225, 'preserve': 338, 'clean': 112}
+dev round 0: 44 batches, 44 to request with deepseek-ai/DeepSeek-V4-Pro-0813
+  25/44 batches, tokens so far {'completion_tokens': 139256, 'prompt_tokens': 32549, 'total_tokens': 171805, 'reasoning_tokens': 119508, 'prompt_cache_hit_tokens': 0, 'prompt_cache_miss_tokens': 32549}
+dev: verifying 331 cases with zai-org/GLM-5.4 in 28 batches
+dev: kept 300 of 300 requested; rejected {'intended rewrites the transcript': 8, 'correction without a correction word': 9, 'fact missing from intended': 2, 'fact missing from transcript': 1, 'verifier rejected (GLM-5.4)': 2}; kinds {'repair': 165, 'preserve': 68, 'clean': 22, 'filler': 45}
+test round 0: 59 batches, 59 to request with moonshotai/Kimi-K3.1-Pro
+  25/59 batches, tokens so far {'completion_tokens': 160008, 'prompt_tokens': 30860, 'total_tokens': 190868}
+  50/59 batches, tokens so far {'completion_tokens': 372301, 'prompt_tokens': 61684, 'total_tokens': 433985}
+test: verifying 432 cases with deepseek-ai/DeepSeek-V4-Pro-0813 in 36 batches
+test: verifying 430 cases with zai-org/GLM-5.4 in 36 batches
+  verification batch failed: empty answer (finish_reason=length)
+test round 1: 2 batches, 2 to request with moonshotai/Kimi-K3.1-Pro
+  retry after HTTP 529 from moonshotai/Kimi-K3.1-Pro
+  retry after HTTP 529 from moonshotai/Kimi-K3.1-Pro
+test: verifying 12 cases with deepseek-ai/DeepSeek-V4-Pro-0813 in 1 batches
+test: verifying 12 cases with zai-org/GLM-5.4 in 1 batches
+test: kept 400 of 400 requested; rejected {'intended rewrites the transcript': 29, 'fact missing from transcript': 5, 'verifier rejected (DeepSeek-V4-Pro-0813)': 2, 'verifier rejected (GLM-5.4)': 2, 'no verdict (GLM-5.4)': 12}; kinds {'repair': 220, 'filler': 60, 'preserve': 90, 'clean': 30}
+Wrote data\llm; validated together with the authored cases.
+  zai-org/GLM-5.4: 481,838 in, 1,757,024 out, $8.41
+  deepseek-ai/DeepSeek-V4-Pro-0813: 406,062 in, 1,995,894 out, $8.44
+  moonshotai/Kimi-K3.1-Pro: 76,345 in, 482,886 out, $4.98
+  total this run: $21.83 (cached batches cost nothing)

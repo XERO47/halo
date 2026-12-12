@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "model_dir": "/mnt/halo/checkpoints/dpo/checkpoint-76",
+      "seconds": 87.5,
+      "pairs": 300,
+      "lr": 1e-06,
+      "beta": 0.1,
+      "epochs": 2.0,
+      "batch": 8,
+      "op": "dpo"
+    },
+    {
+      "model": "dpo",
+      "sets": {
+        "dev": 300,
+        "hard_dev": 150,
+        "template_dev": 120
+      },
+      "op": "predict",
+      "seconds": 26.5
+    }
+  ],
+  "models": {
+    "base": "Qwen/Qwen2.5-0.5B-Instruct",
+    "sft": "/mnt/halo/checkpoints/sft/checkpoint-754",
+    "dpo": "/mnt/halo/checkpoints/dpo/checkpoint-76"
+  }
+}

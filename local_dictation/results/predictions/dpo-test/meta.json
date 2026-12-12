@@ -1,0 +1,26 @@
+{
+  "steps": [
+    {
+      "model": "sft",
+      "sets": {
+        "test2": 292
+      },
+      "op": "predict",
+      "seconds": 36.1
+    },
+    {
+      "model": "dpo",
+      "sets": {
+        "test2": 292,
+        "test": 412
+      },
+      "op": "predict",
+      "seconds": 32.8
+    }
+  ],
+  "models": {
+    "base": "Qwen/Qwen2.5-0.5B-Instruct",
+    "sft": "/mnt/halo/checkpoints/sft/checkpoint-754",
+    "dpo": "/mnt/halo/checkpoints/dpo/checkpoint-76"
+  }
+}

@@ -1,0 +1,771 @@
+{
+  "stats": {
+    "correct_and_mistake": 45,
+    "only_correct": 538,
+    "only_mistakes": 14,
+    "pair:alternative:correct_and_mistake": 1,
+    "pair:clean:correct_and_mistake": 0,
+    "pair:discourse:correct_and_mistake": 0,
+    "pair:filler:correct_and_mistake": 0,
+    "pair:history:correct_and_mistake": 0,
+    "pair:late-reversal:correct_and_mistake": 4,
+    "pair:negation:correct_and_mistake": 1,
+    "pair:one:correct_and_mistake": 1,
+    "pair:partial:correct_and_mistake": 1,
+    "pair:quotation:correct_and_mistake": 1,
+    "pair:quote-lookalike:correct_and_mistake": 14,
+    "pair:quote-plus-correction:correct_and_mistake": 9,
+    "pair:reversal-back:correct_and_mistake": 0,
+    "pair:sequential:correct_and_mistake": 0,
+    "pair:shared-alternative:correct_and_mistake": 3,
+    "pair:shared-value:correct_and_mistake": 4,
+    "pair:similar-clean:correct_and_mistake": 1,
+    "pair:two-fact:correct_and_mistake": 5,
+    "pair:two-field:correct_and_mistake": 0,
+    "pair:uncertainty:correct_and_mistake": 0,
+    "prompts": 600,
+    "resampled": 569,
+    "reward +0.5": 8,
+    "reward +0.8": 22,
+    "reward +1.0": 1010,
+    "reward -0.5": 21,
+    "reward -1.0": 90,
+    "rule_judge_disagree": 43,
+    "spread": 62
+  },
+  "groups": 62,
+  "completions": 216,
+  "disagreements": [
+    {
+      "id": "llm-rl-00001",
+      "kind": "repair",
+      "target": "The bus will come at noon and we will eat lunch at six thirty.",
+      "answer": "The bus will come at noon and we will eat lunch at six thirty with Fatima.",
+      "rule": [
+        0.0,
+        "added or abandoned words: with fatima"
+      ],
+      "judge": {
+        "key": "f872e7c43eb0a450b9b056b3d37a5778c4b772e4",
+        "same_facts": false,
+        "clean": true,
+        "reason": "adds 'with Fatima', which the reference dropped"
+      },
+      "reward": -1.0
+    },
+    {
+      "id": "llm-rl-00001",
+      "kind": "repair",
+      "target": "The bus will come at noon and we will eat lunch at six thirty.",
+      "answer": "The bus will come at noon, and we will eat lunch at six thirty with fatima.",
+      "rule": [
+        0.0,
+        "added or abandoned words: with fatima"
+      ],
+      "judge": {
+        "key": "17368915a1fe6feffdf3dd3f183b403299ac4767",
+        "same_facts": false,
+        "clean": true,
+        "reason": "adds 'with fatima', absent from reference"
+      },
+      "reward": -1.0
+    },
+    {
+      "id": "llm-rl-00001",
+      "kind": "repair",
+      "target": "The bus will come at noon and we will eat lunch at six thirty.",
+      "answer": "The bus will come at noon and we will eat lunch at six thirty with fatima.",
+      "rule": [
+        0.0,
+        "added or abandoned words: with fatima"
+      ],
+      "judge": {
+        "key": "9411461beeaf173191d7ef43bd0f5d099f6e8fc5",
+        "same_facts": false,
+        "clean": true,
+        "reason": "adds 'with fatima', absent from reference"
+      },
+      "reward": -1.0
+    },
+    {
+      "id": "llm-rl-00008",
+      "kind": "clean",
+      "target": "Mei will run the crew on Saturday instead of Thursday. Vikram handles the plaza on the 30th instead of the 2nd.",
+      "answer": "Mei will run the crew on Saturdayinstead of Thursday. Vikram handles the plaza on the 30th instead of the 2nd.",
+      "rule": [
+        -1.0,
+        "wrong or missing required fact"
+      ],
+      "judge": {
+        "key": "81b260e7cd346e5167f87843f73717b665e40f43",
+        "same_facts": true,
+        "clean": true,
+        "reason": "missing space in 'Saturdayinstead' is only a typo; all facts match"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00075",
+      "kind": "repair",
+      "target": "Freya told me, “the total is eighty dollars, not twelve dollars,” and I told her we'd come on the 9th. Joaquin already stacked the crates by the gate.",
+      "answer": "Freya told me, “the total is eighty dollars, not twelve dollars,” and I told her we'd come on the 9th. Joaquin already stack the crates by the gate.",
+      "rule": [
+        -1.0,
+        "wrong or missing required fact"
+      ],
+      "judge": {
+        "key": "26789f225abc7a1f1a599e99d199d940f181108e",
+        "same_facts": true,
+        "clean": true,
+        "reason": "matches reference facts; 'stack' vs 'stacked' is only a grammar slip, no filler or abandoned text"
+      },
+      "reward": 0.8
+    },
+    {
+      "id": "llm-rl-00080",
+      "kind": "preserve",
+      "target": "I was going to meet Valentina at Bay 7, but she texted, “not Bay 7, the back patio, and the fireworks are Thursday, not Monday,” so now I'm confused.",
+      "answer": "I was going to meet Valentina at Bay 7, but she texted, “not Bay 7, the back patio,” and the fireworks are Thursday, not Monday,” so now I'm confused.",
+      "rule": [
+        -0.5,
+        "edited text that needed no change"
+      ],
+      "judge": {
+        "key": "f936bf0640ced79fc8068c2d7afe2a9e4ee6c36e",
+        "same_facts": true,
+        "clean": true,
+        "reason": "full quotation content preserved; stray interior quote mark is only a punctuation slip"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00094",
+      "kind": "preserve",
+      "target": "For the seed library swaps, please prepare twelve squash packets and twelve bean packets, possibly fifteen bean packets if Eitan joins us. He will confirm the final count.",
+      "answer": "For the seed library swaps, please prepare twelve squash packets, and twelve bean packets, possibly fifteen bean packs if Eitan joins us he will confirm the final count.",
+      "rule": [
+        -1.0,
+        "wrong or missing required fact"
+      ],
+      "judge": {
+        "key": "a5af4f953f5fc97d4be84d75770d2600115c586f",
+        "same_facts": true,
+        "clean": true,
+        "reason": "All facts match; 'packs' vs 'packets' is same referent; no filler or corrections"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00106",
+      "kind": "preserve",
+      "target": "We are coordinating the theme park trip. We depart on the 23rd, but Olu said, “Bay 7, not Lot B, and not the 23rd, the 30th.”",
+      "answer": "We are coordinating the theme park trip. We depart on the 23rd but Olu said “Bay 7 not Lot B and not the 23rd the 30th””.",
+      "rule": [
+        -0.5,
+        "edited text that needed no change"
+      ],
+      "judge": {
+        "key": "60aae2879f378ad8ea925ae23e054d35afaa8f4e",
+        "same_facts": true,
+        "clean": true,
+        "reason": "matches reference; doubled quote mark is punctuation only"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00106",
+      "kind": "preserve",
+      "target": "We are coordinating the theme park trip. We depart on the 23rd, but Olu said, “Bay 7, not Lot B, and not the 23rd, the 30th.”",
+      "answer": "We are coordinating the theme park trip. We depart on the 23rd but Olu said “Bay 7 not Lot B and not the 23rd the 30th” and Olu said “Bay 7 not Lot B and not the 23rd the 30th” and Olu said “Bay 7 not Lot B and not the 23rd the 30th” and Olu said “Bay 7 not Lot B and not the 23rd the 30th” and Olu said “Bay 7 not Lot B and not the 23rd the 30th” and Olu said “Bay 7 not Lot B and not the 23rd the 30th” and Olu said “Bay 7 not Lot B and not the 23rd the 30th” and Olu said “Bay 7",
+      "rule": [
+        -0.5,
+        "edited text that needed no change"
+      ],
+      "judge": {
+        "key": "6612ccc55b8efb659267c34961df7e43927ad91a",
+        "same_facts": true,
+        "clean": false,
+        "reason": "quote looped many times with truncated repeat; no new facts"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00106",
+      "kind": "preserve",
+      "target": "We are coordinating the theme park trip. We depart on the 23rd, but Olu said, “Bay 7, not Lot B, and not the 23rd, the 30th.”",
+      "answer": "We are coordinating the theme park trip. We depart on the 23rd but Olu said “Bay 7 not Lot B and not the 23rd the 30th”.”",
+      "rule": [
+        -0.5,
+        "edited text that needed no change"
+      ],
+      "judge": {
+        "key": "f50563cbc8db27f6a159d496301bcdfe5d168beb",
+        "same_facts": true,
+        "clean": true,
+        "reason": "matches reference; only punctuation placement differs"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00106",
+      "kind": "preserve",
+      "target": "We are coordinating the theme park trip. We depart on the 23rd, but Olu said, “Bay 7, not Lot B, and not the 23rd, the 30th.”",
+      "answer": "We are coordinating the theme park trip. We depart on the 23rd but Olu said “Bay 7 not Lot B and not the 23rd the 30th” and Olu also said “Bay 7 not Lot B and not the 23rd the 30th” and Olu also said “Bay 7 not Lot B and not the 23rd the 30th” and Olu also said “Bay 7 not Lot B and not the 23rd the 30th” and Olu also said “Bay 7 not Lot B and not the 23rd the 30th” and Olu also said “Bay 7 not Lot B and not the 23rd the 30th” and Olu also said “Bay 7 not Lot B and not the 23rd the 30th” and O",
+      "rule": [
+        -0.5,
+        "edited text that needed no change"
+      ],
+      "judge": {
+        "key": "cfaf3b68e7ffa04e9584f7709f83d653192ba88d",
+        "same_facts": true,
+        "clean": false,
+        "reason": "quote repeated many times, truncated abandoned start"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00125",
+      "kind": "repair",
+      "target": "Ingrid said, “orders close on the 6th and reopen on the 27th,” and we'll fire the kiln Saturday.",
+      "answer": "Ingrid said, “orders close on the 6th andreopen on the 27th,” and we'll fire the kiln Saturday.",
+      "rule": [
+        -1.0,
+        "dropped unrevised words: reopen"
+      ],
+      "judge": {
+        "key": "baf85d83c3dcdd4c10526564de4b1f6799e66c60",
+        "same_facts": true,
+        "clean": true,
+        "reason": "matches reference facts; 'andreopen' is only a spacing typo, no filler or abandoned 'Sunday' remains"
+      },
+      "reward": 0.8
+    },
+    {
+      "id": "llm-rl-00158",
+      "kind": "preserve",
+      "target": "We set up in Hall 2, but Beatriz said “not Hall 2, Lot B, and we open at six and drop prices at three”.",
+      "answer": "We set up in hall2 but Beatriz said, “not Hall2, lot B, and we open at six and drop prices at three.”",
+      "rule": [
+        -1.0,
+        "wrong or missing required fact"
+      ],
+      "judge": {
+        "key": "5383c52bb4c83ee28187c0302bb6e659f7cd8e87",
+        "same_facts": true,
+        "clean": true,
+        "reason": "Matches reference facts; 'not Hall 2' is kept inside the quotation as in reference; no filler or correction leftovers"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00188",
+      "kind": "preserve",
+      "target": "Please bring everything to the north gate. Malia said, “Tuesday for the pots and Thursday for the knives, not the north gate, Hall 2.”",
+      "answer": "Please bring everything to the north gate. Malia said “Tuesday for the pots and Thursday for the knives, not the north gate Hall 2”.”",
+      "rule": [
+        -0.5,
+        "edited text that needed no change"
+      ],
+      "judge": {
+        "key": "44634d6ea5369e2b002e54ede0be81abc2d512cf",
+        "same_facts": true,
+        "clean": true,
+        "reason": "matches reference; stray extra quote mark is punctuation only"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00199",
+      "kind": "repair",
+      "target": "So Yusuf said, “meet at the north gate, not Lot B,” and I think the delivery fee is a hundred and ten dollars. Tamsin will bring the crates.",
+      "answer": "So Yusuf said, “meet at the north gate, not Lot B, and I think the delivery fee is a hundred and ten dollars. Tamsin will bring the crates.”",
+      "rule": [
+        0.8,
+        "same words, different form"
+      ],
+      "judge": {
+        "key": "4ec26b50b91613b7f589545e48e8b385a6de902e",
+        "same_facts": false,
+        "clean": true,
+        "reason": "closing quote misplaced, wrongly attributes delivery fee and Tamsin statement to Yusuf's quote"
+      },
+      "reward": -1.0
+    },
+    {
+      "id": "llm-rl-00237",
+      "kind": "repair",
+      "target": "Yusuf was saying we should grab eighteen squeegees and twenty buckets for the window washing crew. Siddharth will bring the ladders and the soap.",
+      "answer": "Yusuf was saying we should grab eighteen squeegees and twentybuckets for the window washing crew. Siddharth will bring the ladders and the soap.",
+      "rule": [
+        -1.0,
+        "wrong or missing required fact"
+      ],
+      "judge": {
+        "key": "73499c7537ebb19fc037ffc42b683e29795f0b1b",
+        "same_facts": true,
+        "clean": true,
+        "reason": "matches reference facts; abandoned 'eighteen buckets' removed; 'twentybuckets' is only a spacing typo, not filler or cor"
+      },
+      "reward": 0.8
+    },
+    {
+      "id": "llm-rl-00239",
+      "kind": "repair",
+      "target": "Hoang said “we need ten brackets and fifty screws” and the order is due the 6th.",
+      "answer": "Hoang said “we need ten brackets and fifty screws, and the order is due the 6th”.",
+      "rule": [
+        0.8,
+        "same words, different form"
+      ],
+      "judge": {
+        "key": "7b79822c509c2341adaa81bedbbe76f557486529",
+        "same_facts": false,
+        "clean": true,
+        "reason": "due date wrongly placed inside Hoang's quotation"
+      },
+      "reward": -1.0
+    },
+    {
+      "id": "llm-rl-00240",
+      "kind": "preserve",
+      "target": "I thought the 23rd but Hoang said “not the 23rd, the 6th, and bring ten and fifty.”",
+      "answer": "I thought the 23rd but Hoang said “not the 23rd, the 6th, and bring ten and fifty unquote.”",
+      "rule": [
+        -0.5,
+        "edited text that needed no change"
+      ],
+      "judge": {
+        "key": "508fb3107f0d4711ad18a26511523e5c7eb25aab",
+        "same_facts": true,
+        "clean": false,
+        "reason": "facts match but leftover 'unquote' inside the quotation"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00240",
+      "kind": "preserve",
+      "target": "I thought the 23rd but Hoang said “not the 23rd, the 6th, and bring ten and fifty.”",
+      "answer": "I thought the 23rd but Hoang said “not the 23rd, the 6th, and bring ten and fifty unquote”.",
+      "rule": [
+        -0.5,
+        "edited text that needed no change"
+      ],
+      "judge": {
+        "key": "02373aab1493fdcbf4ab82f40da4206a0ea8d90c",
+        "same_facts": true,
+        "clean": false,
+        "reason": "facts match but leftover 'unquote' inside the quotation"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00250",
+      "kind": "preserve",
+      "target": "I'll wait at the north gate, but Dmitri said, “not the north gate, the back patio, and bring the quilts at six thirty and three fifteen.”",
+      "answer": "I'll wait at the north gate, but Dmitri said, “not the north gate, the back patio,” and bring the quilts at six thirty and three fifteen,”.",
+      "rule": [
+        -0.5,
+        "edited text that needed no change"
+      ],
+      "judge": {
+        "key": "82d0b393b492398b09063c651095f1db38494318",
+        "same_facts": true,
+        "clean": true,
+        "reason": "all facts present; only quote punctuation misplaced"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00258",
+      "kind": "preserve",
+      "target": "We will gather at the side entrance. Rania said, “the passes are a hundred and ten dollars and the meal is thirty-five dollars, and not the side entrance, Lot B.”",
+      "answer": "We will gather at the side entrance. Rania said “the passes are a hundred and ten dollars and the meal is thirty-five dollars and not the side entrance, Lot B, end”.",
+      "rule": [
+        -0.5,
+        "edited text that needed no change"
+      ],
+      "judge": {
+        "key": "c4c4797923ea38e96e340b60c1650bb27bb1c903",
+        "same_facts": true,
+        "clean": false,
+        "reason": "leftover 'end' inside quote"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00258",
+      "kind": "preserve",
+      "target": "We will gather at the side entrance. Rania said, “the passes are a hundred and ten dollars and the meal is thirty-five dollars, and not the side entrance, Lot B.”",
+      "answer": "We will gather at the side entrance. Rania said “the passes are a hundred and ten dollars and the meal is thirty-five dollars and not the side entrance Lot B end”.",
+      "rule": [
+        -0.5,
+        "edited text that needed no change"
+      ],
+      "judge": {
+        "key": "c83c09de5d3598671a755705e93d3540402f2ad3",
+        "same_facts": true,
+        "clean": false,
+        "reason": "leftover 'end' inside quote"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00258",
+      "kind": "preserve",
+      "target": "We will gather at the side entrance. Rania said, “the passes are a hundred and ten dollars and the meal is thirty-five dollars, and not the side entrance, Lot B.”",
+      "answer": "We will gather at the side entrance. Rania said “the passes are a hundred and ten dollars and the meal is thirty-five dollars and not the side entrance Lot B””.",
+      "rule": [
+        -0.5,
+        "edited text that needed no change"
+      ],
+      "judge": {
+        "key": "7f5018273d78274734711370f84de8745d64dd4c",
+        "same_facts": true,
+        "clean": true,
+        "reason": "matches reference; quote kept intact"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00267",
+      "kind": "repair",
+      "target": "Freya asked us to reserve three skate racks and fifteen helmets for the school group's afternoon rental before the ice is resurfaced.",
+      "answer": "Freya asked us to reserve three skate racks and fifteen helmets for the school group's afternoon rental before the ice is resurfored.",
+      "rule": [
+        -1.0,
+        "dropped unrevised words: resurfaced"
+      ],
+      "judge": {
+        "key": "b4bc65671818d2407b36bdf6201999aa4cb65757",
+        "same_facts": true,
+        "clean": true,
+        "reason": "misspelled 'resurfaced' but same facts, no filler or corrections"
+      },
+      "reward": 0.8
+    },
+    {
+      "id": "llm-rl-00267",
+      "kind": "repair",
+      "target": "Freya asked us to reserve three skate racks and fifteen helmets for the school group's afternoon rental before the ice is resurfaced.",
+      "answer": "Freya asked us to reserve three skate racks and fifteen helmets for the school group's afternoon rental before the ice is resurfured.",
+      "rule": [
+        -1.0,
+        "dropped unrevised words: resurfaced"
+      ],
+      "judge": {
+        "key": "9923e2516d1436cf116d109b0cb6f201eb72b9f7",
+        "same_facts": true,
+        "clean": true,
+        "reason": "misspelled 'resurfaced' but same facts, no filler or corrections"
+      },
+      "reward": 0.8
+    },
+    {
+      "id": "llm-rl-00267",
+      "kind": "repair",
+      "target": "Freya asked us to reserve three skate racks and fifteen helmets for the school group's afternoon rental before the ice is resurfaced.",
+      "answer": "Freya asked us to reserve three skate racks and fifteen helmets for the school group's afternoon rental before the ice is resurfenced.",
+      "rule": [
+        -1.0,
+        "dropped unrevised words: resurfaced"
+      ],
+      "judge": {
+        "key": "c74d94ce4f3c77ca1f29d234c62eb058fb9e5ce0",
+        "same_facts": true,
+        "clean": true,
+        "reason": "misspelled 'resurfaced' but same facts, no filler or corrections"
+      },
+      "reward": 0.8
+    },
+    {
+      "id": "llm-rl-00268",
+      "kind": "preserve",
+      "target": "Freya asked us to reserve three skate racks and three helmets, or fifteen helmets if the school group confirms, for the afternoon rental before the ice is resurfaced.",
+      "answer": "Freya asked us to reserve three skate racks and three helmets, or fifteen helmets if the school group confirms, for the afternoon rental before the ice is resurfored.",
+      "rule": [
+        -1.0,
+        "dropped unrevised words: resurfaced"
+      ],
+      "judge": {
+        "key": "d356e7ac976b086e6a4d1507739d2db445e84fb1",
+        "same_facts": true,
+        "clean": true,
+        "reason": "misspells 'resurfaced' as 'resurfored' but all facts identical, no filler"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00268",
+      "kind": "preserve",
+      "target": "Freya asked us to reserve three skate racks and three helmets, or fifteen helmets if the school group confirms, for the afternoon rental before the ice is resurfaced.",
+      "answer": "Freya asked us to reserve three skate racks and three helmets, or fifteen helmets if the school group confirms, for the afternoon rental before the ice is resurfured.",
+      "rule": [
+        -1.0,
+        "dropped unrevised words: resurfaced"
+      ],
+      "judge": {
+        "key": "77f237fe2c1e1c2096986c29911a16ebd849a8c5",
+        "same_facts": true,
+        "clean": true,
+        "reason": "misspells 'resurfaced' as 'resurfured' but all facts identical, no filler"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00290",
+      "kind": "preserve",
+      "target": "We budget twelve dollars for cups, but Ximena said, “not twelve dollars, use eighteen and nine.” Dmitri will order from the same supplier.",
+      "answer": "We budget twelve dollars for cups, but Ximena said “not twelve dollars, use eighteen and nine.” Dmitri will order from the same supplier.”",
+      "rule": [
+        -0.5,
+        "edited text that needed no change"
+      ],
+      "judge": {
+        "key": "c6013ba0318e5bf5b85a84b71f0c15fb7877da09",
+        "same_facts": true,
+        "clean": true,
+        "reason": "all facts match; stray trailing quote mark is punctuation only"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-rl-00292",
+      "kind": "preserve",
+      "target": "Chiara will bring four quilt squares, and Esperanza will arrive at four or noon. We can set up the tables whenever she gets here.",
+      "answer": "Chiara will bring four quilt squares, and Esperanza will arrive at four or noon. We can set up the tables anytime she gets here.",
+      "rule": [
+        -1.0,
+        "dropped unrevised words: whenever"
+      ],
+      "judge": {
+        "key": "d329497cb827f19e10955861b6f6146e1d88f9ff",
+        "same_facts": true,
+        "clean": true,
+        "reason": "anytime vs whenever is equivalent wording; all facts match"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-grpo-00172",
+      "kind": "preserve",
+      "target": "I cannot visit Wiremu on Friday, but Monday works well. No, the morning is better than the evening for the elder care visit.",
+      "answer": "I cannot visit Wiremu on Friday, but Monday works well. The morning is better than the evening for the elder care visit.",
+      "rule": [
+        -1.0,
+        "dropped unrevised words: no"
+      ],
+      "judge": {
+        "key": "a3caf72ea50e0c181d7319b414ebe74f1011cd2b",
+        "same_facts": true,
+        "clean": true,
+        "reason": "Dropped correction word 'No'; all facts match reference"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-grpo-00329",
+      "kind": "repair",
+      "target": "Hey can you feed Ingrid's cat at like seven tonight because I'll still be at practice.",
+      "answer": "Hey can you feed Ingrid's cat at seven tonight because I'll still be at practice.",
+      "rule": [
+        0.8,
+        "same words, different form"
+      ],
+      "judge": {
+        "key": "7fc7cb5d1fbdd9c963592b4ba19f2e4349dc7e71",
+        "same_facts": false,
+        "clean": true,
+        "reason": "drops the hedge 'like' before seven that the reference keeps"
+      },
+      "reward": -1.0
+    },
+    {
+      "id": "llm-grpo-00329",
+      "kind": "repair",
+      "target": "Hey can you feed Ingrid's cat at like seven tonight because I'll still be at practice.",
+      "answer": "Hey can you feed Ingrid's cat at seven tonight because I'll still be at practice?",
+      "rule": [
+        0.8,
+        "same words, different form"
+      ],
+      "judge": {
+        "key": "44c0fc17bce540d89c7f01655762e36a2532b01c",
+        "same_facts": false,
+        "clean": true,
+        "reason": "drops the hedge 'like' before seven that the reference keeps"
+      },
+      "reward": -1.0
+    },
+    {
+      "id": "llm-grpo-00368",
+      "kind": "repair",
+      "target": "Can you tell Ulla that the vocabulary quiz will be in room two oh six, because the language lab is being painted this week?",
+      "answer": "Can you tell Ulla that the vocabulary quiz will be in two oh six, because the language lab is being painted this week?",
+      "rule": [
+        -1.0,
+        "dropped unrevised words: room"
+      ],
+      "judge": {
+        "key": "13294cb618922540e95331d96c3abc2e40c43c57",
+        "same_facts": true,
+        "clean": true,
+        "reason": "final room two oh six kept, abandoned two oh four and 'no' removed; 'room' dropped but 'in two oh six' still clearly ref"
+      },
+      "reward": 0.8
+    },
+    {
+      "id": "llm-grpo-00788",
+      "kind": "preserve",
+      "target": "For the flower delivery, could you take tulips or daisies, whichever looks fresher? And Dalia said Tuesday or Wednesday, if needed, so either of those days is fine.",
+      "answer": "For the flower delivery, could you take tulips or daisies, whichever looks freser? And Dalia said Tuesday or Wednesday, if needed, so either of those days is fine.",
+      "rule": [
+        -1.0,
+        "dropped unrevised words: fresher"
+      ],
+      "judge": {
+        "key": "021f15cffcb1afc9b50fb8b78f1be48e8d712b43",
+        "same_facts": true,
+        "clean": true,
+        "reason": "Only a spelling typo (freser); facts identical"
+      },
+      "reward": -0.5
+    },
+    {
+      "id": "llm-grpo-00844",
+      "kind": "repair",
+      "target": "Please schedule Yasmin's piano lesson for Tuesday, and send her the updated notes.",
+      "answer": "Please schedule Yasmin's piano lesson for Tuesday. Works best, and send her the updated notes.",
+      "rule": [
+        0.0,
+        "added or abandoned words: works best"
+      ],
+      "judge": {
+        "key": "2cbd93f9f8168e99669be7ec9a19803e86c4ea6f",
+        "same_facts": false,
+        "clean": true,
+        "reason": "keeps 'works best' which reference omits"
+      },
+      "reward": -1.0
+    },
+    {
+      "id": "llm-grpo-00844",
+      "kind": "repair",
+      "target": "Please schedule Yasmin's piano lesson for Tuesday, and send her the updated notes.",
+      "answer": "Please schedule Yasmin's piano lesson for Tuesday, works best, and send her the updated notes.",
+      "rule": [
+        0.0,
+        "added or abandoned words: works best"
+      ],
+      "judge": {
+        "key": "9c24c6886d4c40c71f8a19f9cefb026f5255c6b0",
+        "same_facts": false,
+        "clean": true,
+        "reason": "keeps 'works best' which reference omits"
+      },
+      "reward": -1.0
+    },
+    {
+      "id": "llm-grpo-00844",
+      "kind": "repair",
+      "target": "Please schedule Yasmin's piano lesson for Tuesday, and send her the updated notes.",
+      "answer": "Please schedule Yasmin's piano lesson for Tuesday works best, and send her the updated notes.",
+      "rule": [
+        0.0,
+        "added or abandoned words: works best"
+      ],
+      "judge": {
+        "key": "63b5f224a1ccdc242504eb33bf1d1de88369d2fb",
+        "same_facts": false,
+        "clean": true,
+        "reason": "keeps 'works best' which reference omits"
+      },
+      "reward": -1.0
+    },
+    {
+      "id": "llm-grpo-00844",
+      "kind": "repair",
+      "target": "Please schedule Yasmin's piano lesson for Tuesday, and send her the updated notes.",
+      "answer": "Please schedule Yasmin's piano lesson for Tuesday. Works best and send her the updated notes.",
+      "rule": [
+        0.0,
+        "added or abandoned words: works best"
+      ],
+      "judge": {
+        "key": "1a2efd54911385347d51b46ad66d5559a89dcbc8",
+        "same_facts": false,
+        "clean": true,
+        "reason": "keeps 'works best' which reference omits"
+      },
+      "reward": -1.0
+    },
+    {
+      "id": "llm-grpo-00844",
+      "kind": "repair",
+      "target": "Please schedule Yasmin's piano lesson for Tuesday, and send her the updated notes.",
+      "answer": "Please schedule Yasmin's piano lesson for Tuesday. Work best and send her the updated notes.",
+      "rule": [
+        0.0,
+        "added or abandoned words: work best"
+      ],
+      "judge": {
+        "key": "e9447bfa9f1ba00d0e9813f92f199edc555a8fa8",
+        "same_facts": false,
+        "clean": true,
+        "reason": "keeps 'work best' which reference omits"
+      },
+      "reward": -1.0
+    },
+    {
+      "id": "llm-grpo-01191",
+      "kind": "repair",
+      "target": "For the dinner party on Saturday evening we shall begin with the roasted squash soup and then serve the braised lamb with saffron rice and for dessert a poached pear, and we shall need eleven place settings.",
+      "answer": "For the dinner party on Saturday evening we shall begin with the roasted squash soup and then serve the braled lamb with saffron rice and for dessert a poached pear, and we shall need eleven place settings.",
+      "rule": [
+        -1.0,
+        "wrong or missing required fact"
+      ],
+      "judge": {
+        "key": "b3e3c231b90f77656119d575f1a89457ac27ec81",
+        "same_facts": true,
+        "clean": true,
+        "reason": "minor typo 'braled' for braised, same facts; 'eight, I meant' correction properly removed"
+      },
+      "reward": 0.8
+    },
+    {
+      "id": "llm-grpo-01322",
+      "kind": "repair",
+      "target": "Ulla was telling me the catering count keeps moving around. For Saturday we'll need sixty portions.",
+      "answer": "Ulla was telling me the catering count keeps moving around. For Saturday we'll need sixty portion.",
+      "rule": [
+        -1.0,
+        "wrong or missing required fact"
+      ],
+      "judge": {
+        "key": "b7d6b38ecca06c37e1d318e593b6344efa8ef3f6",
+        "same_facts": true,
+        "clean": true,
+        "reason": "keeps final sixty portions; singular 'portion' is only a wording slip, no leftover corrections"
+      },
+      "reward": 0.8
+    },
+    {
+      "id": "llm-grpo-01353",
+      "kind": "filler",
+      "target": "Ugo would like the Sancerre for the first course and perhaps you could add two bottles of the Rioja reserva.",
+      "answer": "Ugo would like the Sancerre for the first course and maybe you could add two bottles of the Rioja reserva.",
+      "rule": [
+        -1.0,
+        "dropped unrevised words: perhaps"
+      ],
+      "judge": {
+        "key": "f7a2dd8b65f1ce347a73179d79c4c3c4d3494736",
+        "same_facts": true,
+        "clean": true,
+        "reason": "'maybe' matches hedge 'perhaps'; all facts intact, no fillers"
+      },
+      "reward": 0.8
+    }
+  ]
+}

@@ -1,0 +1,550 @@
+{
+  "base/test": {
+    "per_seed": {
+      "1": {
+        "cases": 412,
+        "accepted": 46,
+        "corrections_total": 224,
+        "corrections_fixed": 8,
+        "protected_total": 127,
+        "accidental_edits": 93,
+        "fillers_total": 61,
+        "fillers_cleaned": 4,
+        "critical": 278
+      },
+      "2": {
+        "cases": 412,
+        "accepted": 47,
+        "corrections_total": 224,
+        "corrections_fixed": 8,
+        "protected_total": 127,
+        "accidental_edits": 93,
+        "fillers_total": 61,
+        "fillers_cleaned": 5,
+        "critical": 274
+      },
+      "3": {
+        "cases": 412,
+        "accepted": 45,
+        "corrections_total": 224,
+        "corrections_fixed": 8,
+        "protected_total": 127,
+        "accidental_edits": 95,
+        "fillers_total": 61,
+        "fillers_cleaned": 5,
+        "critical": 275
+      }
+    },
+    "mean": {
+      "cases": 412.0,
+      "accepted": 46.0,
+      "corrections_total": 224.0,
+      "corrections_fixed": 8.0,
+      "protected_total": 127.0,
+      "accidental_edits": 93.7,
+      "fillers_total": 61.0,
+      "fillers_cleaned": 4.7,
+      "critical": 275.7
+    },
+    "range": {
+      "cases": [
+        412,
+        412
+      ],
+      "accepted": [
+        45,
+        47
+      ],
+      "corrections_total": [
+        224,
+        224
+      ],
+      "corrections_fixed": [
+        8,
+        8
+      ],
+      "protected_total": [
+        127,
+        127
+      ],
+      "accidental_edits": [
+        93,
+        95
+      ],
+      "fillers_total": [
+        61,
+        61
+      ],
+      "fillers_cleaned": [
+        4,
+        5
+      ],
+      "critical": [
+        274,
+        278
+      ]
+    }
+  },
+  "base/test2": {
+    "per_seed": {
+      "1": {
+        "cases": 292,
+        "accepted": 36,
+        "corrections_total": 172,
+        "corrections_fixed": 4,
+        "protected_total": 105,
+        "accidental_edits": 75,
+        "fillers_total": 15,
+        "fillers_cleaned": 2,
+        "critical": 187
+      },
+      "2": {
+        "cases": 292,
+        "accepted": 37,
+        "corrections_total": 172,
+        "corrections_fixed": 4,
+        "protected_total": 105,
+        "accidental_edits": 74,
+        "fillers_total": 15,
+        "fillers_cleaned": 2,
+        "critical": 187
+      },
+      "3": {
+        "cases": 292,
+        "accepted": 36,
+        "corrections_total": 172,
+        "corrections_fixed": 4,
+        "protected_total": 105,
+        "accidental_edits": 75,
+        "fillers_total": 15,
+        "fillers_cleaned": 2,
+        "critical": 188
+      }
+    },
+    "mean": {
+      "cases": 292.0,
+      "accepted": 36.3,
+      "corrections_total": 172.0,
+      "corrections_fixed": 4.0,
+      "protected_total": 105.0,
+      "accidental_edits": 74.7,
+      "fillers_total": 15.0,
+      "fillers_cleaned": 2.0,
+      "critical": 187.3
+    },
+    "range": {
+      "cases": [
+        292,
+        292
+      ],
+      "accepted": [
+        36,
+        37
+      ],
+      "corrections_total": [
+        172,
+        172
+      ],
+      "corrections_fixed": [
+        4,
+        4
+      ],
+      "protected_total": [
+        105,
+        105
+      ],
+      "accidental_edits": [
+        74,
+        75
+      ],
+      "fillers_total": [
+        15,
+        15
+      ],
+      "fillers_cleaned": [
+        2,
+        2
+      ],
+      "critical": [
+        187,
+        188
+      ]
+    }
+  },
+  "dpo/test": {
+    "per_seed": {
+      "1": {
+        "cases": 412,
+        "accepted": 366,
+        "corrections_total": 224,
+        "corrections_fixed": 187,
+        "protected_total": 127,
+        "accidental_edits": 5,
+        "fillers_total": 61,
+        "fillers_cleaned": 57,
+        "critical": 22
+      },
+      "2": {
+        "cases": 412,
+        "accepted": 367,
+        "corrections_total": 224,
+        "corrections_fixed": 188,
+        "protected_total": 127,
+        "accidental_edits": 5,
+        "fillers_total": 61,
+        "fillers_cleaned": 57,
+        "critical": 22
+      },
+      "3": {
+        "cases": 412,
+        "accepted": 367,
+        "corrections_total": 224,
+        "corrections_fixed": 188,
+        "protected_total": 127,
+        "accidental_edits": 5,
+        "fillers_total": 61,
+        "fillers_cleaned": 57,
+        "critical": 22
+      }
+    },
+    "mean": {
+      "cases": 412.0,
+      "accepted": 366.7,
+      "corrections_total": 224.0,
+      "corrections_fixed": 187.7,
+      "protected_total": 127.0,
+      "accidental_edits": 5.0,
+      "fillers_total": 61.0,
+      "fillers_cleaned": 57.0,
+      "critical": 22.0
+    },
+    "range": {
+      "cases": [
+        412,
+        412
+      ],
+      "accepted": [
+        366,
+        367
+      ],
+      "corrections_total": [
+        224,
+        224
+      ],
+      "corrections_fixed": [
+        187,
+        188
+      ],
+      "protected_total": [
+        127,
+        127
+      ],
+      "accidental_edits": [
+        5,
+        5
+      ],
+      "fillers_total": [
+        61,
+        61
+      ],
+      "fillers_cleaned": [
+        57,
+        57
+      ],
+      "critical": [
+        22,
+        22
+      ]
+    }
+  },
+  "dpo/test2": {
+    "per_seed": {
+      "1": {
+        "cases": 292,
+        "accepted": 227,
+        "corrections_total": 172,
+        "corrections_fixed": 113,
+        "protected_total": 105,
+        "accidental_edits": 5,
+        "fillers_total": 15,
+        "fillers_cleaned": 14,
+        "critical": 48
+      },
+      "2": {
+        "cases": 292,
+        "accepted": 227,
+        "corrections_total": 172,
+        "corrections_fixed": 114,
+        "protected_total": 105,
+        "accidental_edits": 6,
+        "fillers_total": 15,
+        "fillers_cleaned": 14,
+        "critical": 47
+      },
+      "3": {
+        "cases": 292,
+        "accepted": 226,
+        "corrections_total": 172,
+        "corrections_fixed": 112,
+        "protected_total": 105,
+        "accidental_edits": 5,
+        "fillers_total": 15,
+        "fillers_cleaned": 14,
+        "critical": 48
+      }
+    },
+    "mean": {
+      "cases": 292.0,
+      "accepted": 226.7,
+      "corrections_total": 172.0,
+      "corrections_fixed": 113.0,
+      "protected_total": 105.0,
+      "accidental_edits": 5.3,
+      "fillers_total": 15.0,
+      "fillers_cleaned": 14.0,
+      "critical": 47.7
+    },
+    "range": {
+      "cases": [
+        292,
+        292
+      ],
+      "accepted": [
+        226,
+        227
+      ],
+      "corrections_total": [
+        172,
+        172
+      ],
+      "corrections_fixed": [
+        112,
+        114
+      ],
+      "protected_total": [
+        105,
+        105
+      ],
+      "accidental_edits": [
+        5,
+        6
+      ],
+      "fillers_total": [
+        15,
+        15
+      ],
+      "fillers_cleaned": [
+        14,
+        14
+      ],
+      "critical": [
+        47,
+        48
+      ]
+    }
+  },
+  "sft/test": {
+    "per_seed": {
+      "1": {
+        "cases": 412,
+        "accepted": 350,
+        "corrections_total": 224,
+        "corrections_fixed": 171,
+        "protected_total": 127,
+        "accidental_edits": 3,
+        "fillers_total": 61,
+        "fillers_cleaned": 55,
+        "critical": 36
+      },
+      "2": {
+        "cases": 412,
+        "accepted": 350,
+        "corrections_total": 224,
+        "corrections_fixed": 170,
+        "protected_total": 127,
+        "accidental_edits": 3,
+        "fillers_total": 61,
+        "fillers_cleaned": 56,
+        "critical": 37
+      },
+      "3": {
+        "cases": 412,
+        "accepted": 350,
+        "corrections_total": 224,
+        "corrections_fixed": 171,
+        "protected_total": 127,
+        "accidental_edits": 4,
+        "fillers_total": 61,
+        "fillers_cleaned": 56,
+        "critical": 36
+      }
+    },
+    "mean": {
+      "cases": 412.0,
+      "accepted": 350.0,
+      "corrections_total": 224.0,
+      "corrections_fixed": 170.7,
+      "protected_total": 127.0,
+      "accidental_edits": 3.3,
+      "fillers_total": 61.0,
+      "fillers_cleaned": 55.7,
+      "critical": 36.3
+    },
+    "range": {
+      "cases": [
+        412,
+        412
+      ],
+      "accepted": [
+        350,
+        350
+      ],
+      "corrections_total": [
+        224,
+        224
+      ],
+      "corrections_fixed": [
+        170,
+        171
+      ],
+      "protected_total": [
+        127,
+        127
+      ],
+      "accidental_edits": [
+        3,
+        4
+      ],
+      "fillers_total": [
+        61,
+        61
+      ],
+      "fillers_cleaned": [
+        55,
+        56
+      ],
+      "critical": [
+        36,
+        37
+      ]
+    }
+  },
+  "sft/test2": {
+    "per_seed": {
+      "1": {
+        "cases": 292,
+        "accepted": 212,
+        "corrections_total": 172,
+        "corrections_fixed": 105,
+        "protected_total": 105,
+        "accidental_edits": 13,
+        "fillers_total": 15,
+        "fillers_cleaned": 15,
+        "critical": 62
+      },
+      "2": {
+        "cases": 292,
+        "accepted": 213,
+        "corrections_total": 172,
+        "corrections_fixed": 106,
+        "protected_total": 105,
+        "accidental_edits": 13,
+        "fillers_total": 15,
+        "fillers_cleaned": 15,
+        "critical": 63
+      },
+      "3": {
+        "cases": 292,
+        "accepted": 213,
+        "corrections_total": 172,
+        "corrections_fixed": 106,
+        "protected_total": 105,
+        "accidental_edits": 13,
+        "fillers_total": 15,
+        "fillers_cleaned": 15,
+        "critical": 63
+      }
+    },
+    "mean": {
+      "cases": 292.0,
+      "accepted": 212.7,
+      "corrections_total": 172.0,
+      "corrections_fixed": 105.7,
+      "protected_total": 105.0,
+      "accidental_edits": 13.0,
+      "fillers_total": 15.0,
+      "fillers_cleaned": 15.0,
+      "critical": 62.7
+    },
+    "range": {
+      "cases": [
+        292,
+        292
+      ],
+      "accepted": [
+        212,
+        213
+      ],
+      "corrections_total": [
+        172,
+        172
+      ],
+      "corrections_fixed": [
+        105,
+        106
+      ],
+      "protected_total": [
+        105,
+        105
+      ],
+      "accidental_edits": [
+        13,
+        13
+      ],
+      "fillers_total": [
+        15,
+        15
+      ],
+      "fillers_cleaned": [
+        15,
+        15
+      ],
+      "critical": [
+        62,
+        63
+      ]
+    }
+  },
+  "mcnemar_dpo_vs_sft_corrections": {
+    "test-s1": {
+      "only_dpo_right": 20,
+      "only_sft_right": 4,
+      "p": 0.0015
+    },
+    "test-s2": {
+      "only_dpo_right": 21,
+      "only_sft_right": 3,
+      "p": 0.0003
+    },
+    "test-s3": {
+      "only_dpo_right": 20,
+      "only_sft_right": 3,
+      "p": 0.0005
+    },
+    "test2-s1": {
+      "only_dpo_right": 10,
+      "only_sft_right": 2,
+      "p": 0.0386
+    },
+    "test2-s2": {
+      "only_dpo_right": 11,
+      "only_sft_right": 3,
+      "p": 0.0574
+    },
+    "test2-s3": {
+      "only_dpo_right": 9,
+      "only_sft_right": 3,
+      "p": 0.146
+    }
+  }
+}

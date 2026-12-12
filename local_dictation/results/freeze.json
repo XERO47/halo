@@ -1,0 +1,57 @@
+{
+  "base_model": {
+    "id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+  },
+  "data_sha256": {
+    "data/seed.jsonl": "aa9f9ba4640007a847410957305c82faacc62c612ceccc70214ce8ace523e55b",
+    "data/llm/sft_train.jsonl": "c758fb829c059f92c04b67ad72b0a85925772f40850e578beff6aebed350817b",
+    "data/llm/grpo_prompts_train.jsonl": "68a79b0070cd3a3bdc54441458897f331c04475e7a1fd0b52ae5ee284f8701ec",
+    "data/llm/dev.jsonl": "7a3cf90c9ddd24d33e2e9737a771aa85469937163b095690822e8391fc1109ac",
+    "data/llm/test.jsonl": "7119685703c4fbdeef176bb803a6763af80d21e7671ba7083548b8aa706f466f",
+    "data/llm/rl_prompts_train.jsonl": "fd770c84d0fb5f9355cc04d0acd8eb3a2a4592fe868c4937e9fbd1984ab0136b",
+    "data/llm/dev_hard.jsonl": "628b993494ac9b4f160d78d9dc82c36ff52813d6705def96197797761256766e",
+    "data/llm/test2.jsonl": "a11e2f5d55b0a6501eeb1a44a44946beaef132cba8d4afc5bed1b2ef7f235ea7",
+    "data/llm/dpo_prompts_train.jsonl": "c343beb4ba386270979f1340fd32209d35b1f541fc75e458f9a0aa061722de84",
+    "data/synthetic/dev_synthetic.jsonl": "42ec5e9ed52cc6edb6167b1b9225ed1feef3d4d76be6b6af5abb5596038bafd1"
+  },
+  "training_files_sha256": {
+    "dpo_pairs": "b094a0e7ecaea160ebeff24c3bac85c7dd206357d402c59dd2d565b96d8ee999",
+    "grpo_groups_r1": "9a70d3faae97eb6d35adde382159b3fbaad340de04e7abe52df1e8a4b7d9ead6",
+    "grpo_groups_r2": "e84f4291e97fdb8181ab71b0ceaa26f43368555cb62d030ced55a4a1efb57f9a"
+  },
+  "checkpoints": {
+    "sft": "checkpoints/sft/checkpoint-754 (754 steps)",
+    "dpo": "checkpoints/dpo/checkpoint-76 (76 steps, from sft)",
+    "grpo_r2": "checkpoints/grpo-r2/checkpoint-27",
+    "extra_sft": "checkpoints/extra-sft/checkpoint-80"
+  },
+  "dpo_settings": {
+    "lr": 1e-06,
+    "beta": 0.1,
+    "epochs": 2.0,
+    "batch": 8
+  },
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 192,
+    "dtype": "bfloat16",
+    "padding": "left",
+    "batch_size": 64
+  },
+  "timeline_local_file_times_ist": {
+    "test_written": "2026-12-12 08:08",
+    "test_scored_once_rl_final": "2026-12-12 20:44",
+    "test2_and_dpo_prompts_written": "2026-12-12 22:10",
+    "dpo_pairs_final": "2026-12-12 22:27",
+    "dpo_trained_and_dev_checked": "2026-12-12 22:30",
+    "test2_scored_once": "2026-12-12 22:31"
+  },
+  "preregistered_dpo_criteria": [
+    "1. On test2 corrections, DPO fixes more than SFT, exact two-sided McNemar p < 0.05.",
+    "2. DPO accidental edits on test2 protected and clean cases at most SFT + 2.",
+    "3. On the first test set (412 cases): DPO not significantly worse than SFT on corrections (McNemar p >= 0.05 or DPO better) and accidental edits at most SFT + 2.",
+    "Dev gate: if dev accidental edits rise by more than 5 over SFT, report failure without opening test2."
+  ],
+  "preregistration_note": "The criteria, settings and test2 composition were written into the project notes before DPO training (local notes, not externally timestamped); test2 and the first test set were each scored once per model."
+}

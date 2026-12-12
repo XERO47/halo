@@ -1,0 +1,25 @@
+# Reconstructed: the keys modal_app.py::_dpo passed for the submitted run (dictation.dpo SETTINGS); every other
+# key is at its Halo 1.3.0 default. Starts from the SFT checkpoint, which is also the frozen reference.
+# Pairs: the 300 audited pairs of dictation.dpo build_pairs (runs/dpo/pairs.jsonl, on the dataset repo as
+# training/dpo_pairs.jsonl). 76 optimizer steps.
+model_name_or_path: /mnt/halo/checkpoints/sft/checkpoint-754
+output_dir: /mnt/halo/checkpoints/dpo
+dataset:
+- /mnt/halo/data/dpo.jsonl
+use_peft: false
+beta: 0.1
+loss_type:
+- sigmoid
+per_device_train_batch_size: 8
+gradient_accumulation_steps: 1
+num_train_epochs: 2.0
+learning_rate: 1.0e-6
+max_length: 512
+eval_strategy: "no"
+seed: 42
+save_strategy: steps
+save_steps: 1000000
+save_total_limit: 1
+save_only_model: true
+logging_steps: 5
+report_to: none

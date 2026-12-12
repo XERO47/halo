@@ -28,13 +28,13 @@ track: "ft-hf"
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: [white-circle, modal]
+partner_tracks: [modal, nebius]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Environmental GRPO on an invoice-reconciliation agent, with White Circle trajectory policies cutting false closures"
+title: "SFT, then DPO on the model's own mistakes: a 0.5B dictation-cleanup model trained with Halo"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Halo post-training of Qwen/Qwen2.5-0.5B-Instruct into a dictation-cleanup model: it turns a raw speech-to-text transcript into the text the speaker meant, applying spoken self-corrections (\"five, no, two\" becomes \"two\") and removing fillers, while keeping quotations, real alternatives, negation and reported history. Full-parameter Halo SFT on 6,024 reviewed synthetic cases, then Halo DPO from that checkpoint (also the frozen reference) on 300 hand-audited pairs, 200 corrections and 100 look-alike controls, whose rejected answers are mostly the SFT model's own greedy or sampled mistakes (165 of 300). Plan, settings and win criteria were fixed before any DPO data existed. On test 2 (292 cases written by a different model family, with scenario families and correction phrases that never appear in training, frozen before DPO), the mean of three credential-free reruns gives 226.7 cases fully right for SFT + DPO against 212.7 for SFT and 36.3 for the prompted base model; corrections fixed 113 vs 105.7 vs 4 of 172; accidental edits on text that must stay 5.3 vs 13 vs 74.7 of 105. On test 1 (412 cases, the regression suite): 366.7 vs 350 vs 46 fully right. Two offline GRPO rounds and a matched extra-SFT arm were also run; they fixed fewer test 1 corrections than plain SFT (145 and 157 vs 171) and are reported as a negative result. The test 2 correction gain over SFT is borderline: exact McNemar p = 0.039 on the frozen run (the pre-registered criterion) but 0.057 and 0.146 on two of three reruns."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,11 +54,11 @@ base_commit: "d18283633f241412d888c2d9a3c3858698be38bd"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  command: "cd local_dictation && for s in 1 2 3; do for set in test2 test; do for m in base sft dpo; do python -m dictation.run_eval --set $set --model $m --seed $s --out /tmp/dictation-evals/$m-$set-s$s.jsonl || exit 1; done; done; done && python -m dictation.repeats --runs /tmp/dictation-evals --out /tmp/dictation-evals/summary.json"       # ONE command that reproduces your result
+  config: "local_dictation/configs/dpo.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "H100"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 9     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +68,84 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "cases fully right on test 2: 292 held-out cases (new scenario families and correction phrases, a different writer model), frozen before DPO training"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "cases out of 292"
+  baseline: 36.3    # headline number WITHOUT your change (base commit, or the base model)
+  value: 226.7       # the same WITH it
+  repeats: 3     # how many times you measured each side. At least 3.
+  seed: 42
+  conditions: "Greedy decoding (do_sample false), max_new_tokens 192, bf16, left padding, batch size 64, the exact training system prompt (dictation/corpus.py SYSTEM), scored by dictation/corpus.py score. Runner: python -m dictation.run_eval in public.ecr.aws/whitecircle/halo:hopper-1.3.0 on 1x H100 (torch 2.11.0, Transformers 5.24.1), no token: models from the Hub at pinned revisions (base Qwen/Qwen2.5-0.5B-Instruct 7ae557604adf67be50417f59c2c2f167def9a775; SFT 6c5792a3; DPO 661d0999), test files from the dataset repo, refused unless their sha256 matches the freeze. Evaluation seeds 1, 2, 3: decoding is greedy, so a seed only shuffles the batch order (and through padding the low-order numerics). result.seed 42 is the training seed. Headline: test 2 cases fully right (output equals the reference or an accepted variant, or keeps every required phrase, no superseded value and no lost protected word), mean of three reruns. Points give every metric for base, SFT and DPO on both test sets per seed and as means with ranges, the per-seed McNemar tests, the original single runs that decided the pre-registered criteria, per-subtype counts, and the GRPO and extra-SFT comparison arms on test 1."    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+    - {label: "Rerun mean of 3: test 2: fully right, of 292, base vs DPO [base 36-37, DPO 226-227]", baseline: 36.3, value: 226.7}
+    - {label: "Rerun mean of 3: test 2: corrections fixed, of 172, base vs DPO [base 4-4, DPO 112-114]", baseline: 4, value: 113}
+    - {label: "Rerun mean of 3: test 2: accidental edits (lower is better), of 105, base vs DPO [base 74-75, DPO 5-6]", baseline: 74.7, value: 5.3}
+    - {label: "Rerun mean of 3: test 2: fillers cleaned, of 15, base vs DPO [base 2-2, DPO 14-14]", baseline: 2, value: 14}
+    - {label: "Rerun mean of 3: test 2: critical errors (lower is better), base vs DPO [base 187-188, DPO 47-48]", baseline: 187.3, value: 47.7}
+    - {label: "Rerun seed 1: test 2: fully right, base vs DPO", baseline: 36, value: 227}
+    - {label: "Rerun seed 2: test 2: fully right, base vs DPO", baseline: 37, value: 227}
+    - {label: "Rerun seed 3: test 2: fully right, base vs DPO", baseline: 36, value: 226}
+    - {label: "Rerun mean of 3: test 2: fully right, of 292, sft vs DPO [sft 212-213, DPO 226-227]", baseline: 212.7, value: 226.7}
+    - {label: "Rerun mean of 3: test 2: corrections fixed, of 172, sft vs DPO [sft 105-106, DPO 112-114]", baseline: 105.7, value: 113}
+    - {label: "Rerun mean of 3: test 2: accidental edits (lower is better), of 105, sft vs DPO [sft 13-13, DPO 5-6]", baseline: 13, value: 5.3}
+    - {label: "Rerun mean of 3: test 2: fillers cleaned, of 15, sft vs DPO [sft 15-15, DPO 14-14]", baseline: 15, value: 14}
+    - {label: "Rerun mean of 3: test 2: critical errors (lower is better), sft vs DPO [sft 62-63, DPO 47-48]", baseline: 62.7, value: 47.7}
+    - {label: "Rerun seed 1: test 2: fully right, sft vs DPO", baseline: 212, value: 227}
+    - {label: "Rerun seed 2: test 2: fully right, sft vs DPO", baseline: 213, value: 227}
+    - {label: "Rerun seed 3: test 2: fully right, sft vs DPO", baseline: 213, value: 226}
+    - {label: "Rerun mean of 3: test 1: fully right, of 412, base vs DPO [base 45-47, DPO 366-367]", baseline: 46, value: 366.7}
+    - {label: "Rerun mean of 3: test 1: corrections fixed, of 224, base vs DPO [base 8-8, DPO 187-188]", baseline: 8, value: 187.7}
+    - {label: "Rerun mean of 3: test 1: accidental edits (lower is better), of 127, base vs DPO [base 93-95, DPO 5-5]", baseline: 93.7, value: 5}
+    - {label: "Rerun mean of 3: test 1: fillers cleaned, of 61, base vs DPO [base 4-5, DPO 57-57]", baseline: 4.7, value: 57}
+    - {label: "Rerun mean of 3: test 1: critical errors (lower is better), base vs DPO [base 274-278, DPO 22-22]", baseline: 275.7, value: 22}
+    - {label: "Rerun seed 1: test 1: fully right, base vs DPO", baseline: 46, value: 366}
+    - {label: "Rerun seed 2: test 1: fully right, base vs DPO", baseline: 47, value: 367}
+    - {label: "Rerun seed 3: test 1: fully right, base vs DPO", baseline: 45, value: 367}
+    - {label: "Rerun mean of 3: test 1: fully right, of 412, sft vs DPO [sft 350-350, DPO 366-367]", baseline: 350, value: 366.7}
+    - {label: "Rerun mean of 3: test 1: corrections fixed, of 224, sft vs DPO [sft 170-171, DPO 187-188]", baseline: 170.7, value: 187.7}
+    - {label: "Rerun mean of 3: test 1: accidental edits (lower is better), of 127, sft vs DPO [sft 3-4, DPO 5-5]", baseline: 3.3, value: 5}
+    - {label: "Rerun mean of 3: test 1: fillers cleaned, of 61, sft vs DPO [sft 55-56, DPO 57-57]", baseline: 55.7, value: 57}
+    - {label: "Rerun mean of 3: test 1: critical errors (lower is better), sft vs DPO [sft 36-37, DPO 22-22]", baseline: 36.3, value: 22}
+    - {label: "Rerun seed 1: test 1: fully right, sft vs DPO", baseline: 350, value: 366}
+    - {label: "Rerun seed 2: test 1: fully right, sft vs DPO", baseline: 350, value: 367}
+    - {label: "Rerun seed 3: test 1: fully right, sft vs DPO", baseline: 350, value: 367}
+    - {label: "Rerun seed 1: test 1: corrections only one model fixed, SFT (baseline) vs DPO (value); exact McNemar p = 0.0015", baseline: 4, value: 20}
+    - {label: "Rerun seed 2: test 1: corrections only one model fixed, SFT (baseline) vs DPO (value); exact McNemar p = 0.0003", baseline: 3, value: 21}
+    - {label: "Rerun seed 3: test 1: corrections only one model fixed, SFT (baseline) vs DPO (value); exact McNemar p = 0.0005", baseline: 3, value: 20}
+    - {label: "Rerun seed 1: test 2: corrections only one model fixed, SFT (baseline) vs DPO (value); exact McNemar p = 0.0386", baseline: 2, value: 10}
+    - {label: "Rerun seed 2: test 2: corrections only one model fixed, SFT (baseline) vs DPO (value); exact McNemar p = 0.0574", baseline: 3, value: 11}
+    - {label: "Rerun seed 3: test 2: corrections only one model fixed, SFT (baseline) vs DPO (value); exact McNemar p = 0.146", baseline: 3, value: 9}
+    - {label: "Original run: test 2: fully right, of 292, SFT vs DPO", baseline: 212, value: 227}
+    - {label: "Original run: test 2: corrections fixed, of 172, SFT vs DPO", baseline: 105, value: 113}
+    - {label: "Original run: test 2: accidental edits, of 105 (lower is better), SFT vs DPO", baseline: 13, value: 5}
+    - {label: "Original run: test 2: critical errors (lower is better), SFT vs DPO", baseline: 63, value: 48}
+    - {label: "Original run: test 1: fully right, of 412, SFT vs DPO", baseline: 349, value: 367}
+    - {label: "Original run: test 1: corrections fixed, of 224, SFT vs DPO", baseline: 171, value: 188}
+    - {label: "Original run: test 1: accidental edits, of 127 (lower is better), SFT vs DPO", baseline: 4, value: 5}
+    - {label: "Original run: test 1: critical errors (lower is better), SFT vs DPO", baseline: 37, value: 23}
+    - {label: "Original run: test 2: corrections only one model fixed, SFT vs DPO; McNemar p = 0.0386 (pre-registered criterion 1)", baseline: 2, value: 10}
+    - {label: "Original run: test 1: corrections only one model fixed, SFT vs DPO; McNemar p = 0.0005", baseline: 3, value: 20}
+    - {label: "Original run: test 2 subtype repair/one, accepted of 60, SFT vs DPO", baseline: 52, value: 53}
+    - {label: "Original run: test 2 subtype repair/two-fact, accepted of 20, SFT vs DPO", baseline: 9, value: 12}
+    - {label: "Original run: test 2 subtype repair/shared-value, accepted of 20, SFT vs DPO", baseline: 14, value: 15}
+    - {label: "Original run: test 2 subtype repair/quote-plus-correction, accepted of 20, SFT vs DPO", baseline: 18, value: 19}
+    - {label: "Original run: test 2 subtype repair/late-reversal, accepted of 20, SFT vs DPO", baseline: 10, value: 10}
+    - {label: "Original run: test 2 subtype repair/implicit, accepted of 32, SFT vs DPO", baseline: 2, value: 4}
+    - {label: "Original run: test 2 subtype preserve/quote-lookalike, accepted of 15, SFT vs DPO", baseline: 7, value: 14}
+    - {label: "Original run: test 2 subtype preserve/quotation, accepted of 10, SFT vs DPO", baseline: 6, value: 7}
+    - {label: "Original run: test 2 subtype preserve/negation, accepted of 10, SFT vs DPO", baseline: 9, value: 9}
+    - {label: "Original run: test 2 subtype filler/filler, accepted of 15, SFT vs DPO", baseline: 15, value: 14}
+    - {label: "Original run: test 1 subtype preserve/quotation, accepted of 18, SFT vs DPO", baseline: 16, value: 14}
+    - {label: "Original run: test 1 subtype repair/one, accepted of 140, SFT vs DPO", baseline: 117, value: 126}
+    - {label: "Original run: test 1 subtype repair/two-field, accepted of 23, SFT vs DPO", baseline: 16, value: 20}
+    - {label: "Original run: test 1 subtype repair/reversal-back, accepted of 13, SFT vs DPO", baseline: 5, value: 8}
+    - {label: "Comparison arm, original run: test 1: corrections fixed, of 224, SFT vs extra-sft", baseline: 171, value: 157}
+    - {label: "Comparison arm, original run: test 1: accidental edits, of 127, SFT vs extra-sft", baseline: 4, value: 2}
+    - {label: "Comparison arm, original run: test 1: corrections fixed, of 224, SFT vs grpo-r2", baseline: 171, value: 145}
+    - {label: "Comparison arm, original run: test 1: accidental edits, of 127, SFT vs grpo-r2", baseline: 4, value: 1}        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -102,15 +168,15 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/hemlo231/halo-dictation-cleanup-qwen2.5-0.5b"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  recipe: "local_dictation/configs/dpo.yaml"            # path of the Halo config you trained with
+  command: "cd local_dictation && hf download hemlo231/halo-dictation-cleanup-data --repo-type dataset --local-dir . && python -m modal run modal_app.py::stage1 && python -m dictation.dpo job sample && python -m modal run modal_app.py::steps --job runs/dpo/sample/job.json && python -m dictation.dpo pairs && python -m dictation.dpo job train && python -m modal run modal_app.py::steps --job runs/dpo/train/job.json"           # the training command you ran. Its seed goes in result.seed.
+  dataset: "https://huggingface.co/datasets/hemlo231/halo-dictation-cleanup-data"           # where your FULL training dataset is, on HuggingFace
+  dataset_code: "local_dictation/dictation/llm_gen.py"      # path of the code that generated it
+  generated_with: ["Nebius Token Factory: deepseek-ai/DeepSeek-V4-Pro-0813", "Nebius Token Factory: moonshotai/Kimi-K3.1-Pro", "Nebius Token Factory: zai-org/GLM-5.4"]    # models that generated the data, each as "<service>: <model>"
+  eval_command: "cd local_dictation && python -m dictation.run_eval --set test2 --model dpo --seed 1 --out /tmp/dictation-evals/dpo-test2-s1.jsonl"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "https://huggingface.co/datasets/hemlo231/halo-dictation-cleanup-data"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -120,7 +186,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
+  used: "Modal: every training and evaluation job, each on 1x H100 in Halo's public image public.ecr.aws/whitecircle/halo:hopper-1.3.0 (Modal's client needed typing_extensions and aiohttp upgraded; training added whitehalo 1.3.0). Training app dictation-halo (modal_app.py): SFT 165 s, two offline GRPO rounds, matched extra SFT, DPO 87.5 s including save, and every prediction set: $1.85 of H100 time on 2026-12-12. Image checks and the three-seed reruns from the Hub (dictation/image_check.py; 8.6 minutes for 18 runs): $0.78. Total about 0.6 H100-hours, $2.66 from Modal's billing report, covered by credits. Why: no local GPU, and Modal runs Halo's published image directly. Nebius Token Factory: all training and test text, every review and every judge verdict, through the OpenAI-compatible API: DeepSeek-V4-Pro writes training and dev data, Kimi-K3.1-Pro writes both test sets, GLM-5.4 reviews and judges, so no model reviews its own family's text. About $80 of credit: about $60 for the first SFT, GRPO, dev and test files, $4.24 for the hard RL prompts, $14.05 for test 2 and the DPO prompts, about $2 for judge verdicts (dictation/llm_gen.py, hard_gen.py, dpo_gen.py, reward.py)."          # which partner platforms you used, and for what
   url: ""           # where to look at what you built, for example a demo
   video: ""
 
@@ -138,7 +204,7 @@ partner:
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
@@ -148,18 +214,31 @@ final_review: false
 #   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
-trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+trajectories:
+  - trajectories.tar.gz
+builds_on:
+  - https://github.com/whitecircle/halo
+  - https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct       # anyone else's published work you reused. You only get credit for what you add on top.
+writeup: "https://huggingface.co/spaces/hemlo231/halo-dictation-cleanup-writeup"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts:
+  - local_dictation/results/freeze.json
+  - local_dictation/results/rerun
+  - local_dictation/results/volume_check
+  - local_dictation/results/predictions
+  - local_dictation/results/dpo
+  - local_dictation/results/rl
+  - local_dictation/results/overlap
+  - local_dictation/results/logs       # paths with logs, traces or profiles
+agents:
+  - {name: "Claude Code", model: "claude-opus-5-5"}
+  - {name: "Claude Code (through claude-code-router)", model: "glm-5-3-flash-uncensored"}          # coding agents used: - {name: "Claude Code", model: "..."}
+notes: "Pre-registration: before any DPO data was generated, the plan fixed the DPO settings, one run, greedy evaluation, a dev gate (abort if dev accidental edits rise by more than 5 over SFT), and three criteria: (1) DPO fixes more test 2 corrections than SFT, exact McNemar p < 0.05; (2) test 2 accidental edits at most SFT + 2; (3) on test 1 corrections not significantly worse and accidental edits at most SFT + 2. They are in local_dictation/results/freeze.json and docs/TRAINING.md on the dataset repo; they were written into the project notes, not externally timestamped. All three passed on the original run (dev gate passed: dev edits 1 vs 1). The reruns qualify criterion 1: seeds 2 and 3 give p = 0.057 and 0.146, so the test 2 correction gain is borderline in significance; criteria 2 and 3 hold on every seed. Test sets: test 1 (data/llm/test.jsonl 400 + 12 authored test rows of data/seed.jsonl) was scored once per model before DPO was planned; its result (plain SFT beat GRPO and extra SFT) motivated the DPO run, which is why test 2 was built and frozen before DPO training, and test 1 is reported as the regression suite. Base model on test 2: not part of the original comparison (only SFT and DPO were), so its test 2 numbers come only from the reruns. DPO pairs: the first automatic build was audited by hand before training; 15 implicit-correction pairs whose target dropped content were removed (ids in local_dictation/results/dpo/audit_excluded.json) and refilled with the next 15 candidates. Rejected answers: 101 SFT greedy mistakes, 64 sampled mistakes (24 samples per prompt at temperatures 0.8 and 1.0), 135 written tempting mistakes graded by the same reward. Configs: local_dictation/configs/*.yaml are reconstructed from the keys modal_app.py passed to whitehalo (InlineConfig), which built the Halo config inside the container and did not keep it; step counts and logged learning rates match. Training ran through modal_app.py (whitehalo 1.3.0 sft, grpo OFFLINE and dpo in the Halo hopper-1.3.0 image). finetune.command needs a Modal account, and dictation.dpo pairs calls the GLM-5.4 judge through Nebius Token Factory (NEBIUS_API_KEY); its verdicts for the submitted run are on the dataset repo (training/judge_cache_dpo.jsonl), so with that file copied to runs/dpo/judge_cache.jsonl no new judge call is needed. eval_command scores the DPO model; --model base or sft scores the others, --set test or test2, --seed 1, 2 or 3. The pre-publication volume check (results/volume_check) ran the same runner on the training checkpoints before upload; the reruns loaded the published repos, whose model.safetensors sha256 equal the trained files (DPO d141a91a..., SFT a6acbc74...). Overlap audit (python -m dictation.overlap_audit): 0 exact transcript or target duplicates between any training file and either test set, 0 shared scenario families, 0 training transcripts with a held-out correction phrase; nearest-neighbour word Jaccard median 0.24 and max 0.60 (test 1), median 0.24 and max 0.50 (test 2). Trajectories: trajectories.tar.gz is the Claude Code session of this project from the participant's first local-dictation prompt onward, user, assistant and system messages only; the earlier guardrail and an unrelated project are left out. Redacted: the Nebius API key the participant pasted, e-mail addresses, the Modal workspace name, local paths, the participant's name and the git e-mail; scanned with trufflehog 3.100.1 (0 findings). This branch replaces the participant's earlier ft-hf entry (branch work), whose final_review is now false."           # free form: anything else the judges should know
+limitations: "All data is synthetic text written by LLMs (DeepSeek-V4-Pro, Kimi-K3.1-Pro, GLM-5.4); there is no audio and no real recognizer output, so robustness to misheard or dropped correction words is untested. Corrections with no correction word are mostly missed: 4 of 32 on test 2 (SFT 2). The test 2 correction gain over SFT is about 8 of 172 and only significant on one of three reruns. Small regressions within the pre-registered limits: test 1 accidental edits 4 to 5 of 127 (reruns 3.3 to 5), test 1 quotations 16 to 14 of 18, test 2 fillers 15 to 14 of 15. The result credits audited pairs plus DPO; isolating DPO from the chosen answers would need SFT on the same 300 answers, which was not run. Offline GRPO did not help: on test 1 it fixed fewer corrections than SFT (145 vs 171) despite near-perfect hard-dev scores. The scorer is strict and can reject valid unlisted wording; LLM writers and reviewers shaped what counts as right. English only, one short utterance at a time, 0.5B model: about 1 in 6 test 2 outputs still has a critical error."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {model: "Qwen/Qwen3-4B-Instruct-2507"}
+extra: {model: "Qwen/Qwen2.5-0.5B-Instruct", base_revision: "7ae557604adf67be50417f59c2c2f167def9a775", dpo_revision: "661d099922109d9715d18dba47425e192d8bac7c", sft_revision: "6c5792a3262336964f8c555de74b0ea5944ba22b", test2_sha256: "a11e2f5d55b0a6501eeb1a44a44946beaef132cba8d4afc5bed1b2ef7f235ea7"}

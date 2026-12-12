@@ -1,0 +1,26 @@
+# Reconstructed: the keys modal_app.py::_grpo passed for the two offline GRPO rounds (not the submitted model;
+# measured as a comparison arm). Round 1: 113 groups, 419 completions, 53 steps from the SFT checkpoint;
+# round 2: 62 groups, 216 completions, 27 steps from round 1. Launched with whitehalo GrpoMode.OFFLINE.
+model_name_or_path: /mnt/halo/checkpoints/sft/checkpoint-754
+output_dir: /mnt/halo/checkpoints/grpo-r1
+dataset:
+- /mnt/halo/data/grpo-r1.jsonl
+use_peft: false
+loss_type: dapo
+kl_beta: 0.0
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+num_train_epochs: 1.0
+learning_rate: 5.0e-6
+max_prompt_length: 384
+max_completion_length: 192
+eval_strategy: "no"
+seed: 42
+save_strategy: steps
+save_steps: 1000000
+save_total_limit: 1
+save_only_model: true
+logging_steps: 5
+report_to: none
+dataloader_drop_last: false
+remove_unused_columns: false

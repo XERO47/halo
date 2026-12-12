@@ -1,0 +1,26 @@
+{
+  "steps": [
+    {
+      "model": "grpo-r1",
+      "prompts": 300,
+      "samples": 8,
+      "temperature": 0.8,
+      "seed": 1,
+      "op": "sample",
+      "seconds": 37.4
+    },
+    {
+      "model": "grpo-r1",
+      "prompts": 300,
+      "samples": 8,
+      "temperature": 1.0,
+      "seed": 2,
+      "op": "sample",
+      "seconds": 13.4
+    }
+  ],
+  "models": {
+    "base": "Qwen/Qwen2.5-0.5B-Instruct",
+    "grpo-r1": "/mnt/halo/checkpoints/grpo-r1/checkpoint-53"
+  }
+}

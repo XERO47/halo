@@ -1,0 +1,1289 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-LQf1L5BjLtHaue8ZCksYxS
+✓ Created objects.
+├── ✓ Uploaded D:\halo\local-dictation\modal_app.py
+├── ✓ Created Function run_stage1.
+├── ✓ Created Function run_stage2.
+├── ✓ Created Function run_final_test.
+└── ✓ Created Function run_steps.
+[INFO|training_args.py:1845] 2026-12-12 14:34:49,274 >> PyTorch: setting up devices
+12/12/2026 14:34:49 - INFO - halo.distributed.parallelism_config - ============================================================
+PARALLELISM: DATA PARALLEL
+  World: 1 (1 nodes × 1 GPUs)
+  Data parallel: 1 distinct batches
+  Gradient sync: 1 ranks
+============================================================
+12/12/2026 14:34:49 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /mnt/halo/data/grpo-r2.jsonl] Main (rank 0)...
+12/12/2026 14:34:49 - INFO - halo.data.sources.loading - Loading dataset from local file: /mnt/halo/data/grpo-r2.jsonl
+
+[1AGenerating train split: 0 examples [00:00, ? examples/s]
+[1AGenerating train split: 62 examples [00:00, 13785.35 examples/s]
+12/12/2026 14:34:49 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /mnt/halo/data/grpo-r2.jsonl] Main (rank 0) completed
+12/12/2026 14:34:49 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty prompt (train))] Main (rank 0)...
+
+[1Afiltering empty prompt (train):   0%|          | 0/62 [00:00<?, ? examples/s]
+[1Afiltering empty prompt (train): 100%|██████████| 62/62 [00:00<00:00, 8734.02 examples/s]
+12/12/2026 14:34:50 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty prompt (train))] Main (rank 0) completed
+12/12/2026 14:34:50 - INFO - halo.data.sources.corpus - Normalizing dataset schemas before concatenation...
+12/12/2026 14:34:50 - INFO - halo.data.sources.corpus - Concatenating 1 training datasets
+12/12/2026 14:34:50 - WARNING - halo.data.sources.corpus - Dataset /mnt/halo/data/grpo-r2.jsonl has no test split, using first 100 samples as test
+12/12/2026 14:34:50 - INFO - halo.data.sources.loading - Training data after schema normalization: 62
+12/12/2026 14:34:50 - INFO - halo.data.sources.loading - Columns in training dataset: ['prompt', 'completions', 'rewards']
+12/12/2026 14:34:50 - INFO - halo.data.sources.loading - Test data after schema normalization: 62
+12/12/2026 14:34:50 - INFO - halo.data.sources.loading - Columns in test dataset: ['prompt', 'completions', 'rewards']
+[INFO|configuration_utils.py:1035] 2026-12-12 14:34:50,076 >> loading configuration file /mnt/halo/checkpoints/grpo-r1/checkpoint-53/config.json
+[INFO|configuration_utils.py:1109] 2026-12-12 14:34:50,082 >> Model config Qwen2Config {
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 896,
+  "initializer_range": 0.02,
+  "intermediate_size": 4864,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 21,
+  "model_type": "qwen2",
+  "num_attention_heads": 14,
+  "num_hidden_layers": 24,
+  "num_key_value_heads": 2,
+  "pad_token_id": 151643,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000.0,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "use_cache": false,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+12/12/2026 14:34:50 - WARNING - halo.models.attention.backend_setup - cuDNN SDPA is off on this SM 9.0 GPU: cuDNN 9.19.0 returns NaN in the query gradient of a masked call at a key length 64 mod 128 (pytorch/pytorch#196678), which a padded batch hits as a skipped optimizer step. Masked SDPA calls run the mem-efficient kernel instead. cuDNN 9.26.0 lifts this.
+12/12/2026 14:34:50 - INFO - halo.model_loading.liger.dispatch - Applying Liger Kernel for qwen2: {'rope': True, 'cross_entropy': True, 'fused_linear_cross_entropy': False, 'rms_norm': True, 'swiglu': True}
+12/12/2026 14:34:50 - INFO - halo.model_loading.liger.dispatch - ✓ Liger Kernel applied for qwen2
+[INFO|configuration_utils.py:1035] 2026-12-12 14:34:50,119 >> loading configuration file /mnt/halo/checkpoints/grpo-r1/checkpoint-53/config.json
+[INFO|configuration_utils.py:1109] 2026-12-12 14:34:50,120 >> Model config Qwen2Config {
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 896,
+  "initializer_range": 0.02,
+  "intermediate_size": 4864,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 21,
+  "model_type": "qwen2",
+  "num_attention_heads": 14,
+  "num_hidden_layers": 24,
+  "num_key_value_heads": 2,
+  "pad_token_id": 151643,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000.0,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "use_cache": false,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[INFO|modeling_utils.py:761] 2026-12-12 14:34:51,416 >> loading weights file /mnt/halo/checkpoints/grpo-r1/checkpoint-53/model.safetensors
+[INFO|configuration_utils.py:1154] 2026-12-12 14:34:51,418 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "eos_token_id": 151645,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "pad_token_id": 151643,
+  "use_cache": false
+}
+
+
+[1ALoading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+[1ALoading weights:   4%|▍         | 13/290 [00:00<00:02, 128.91it/s]
+[1ALoading weights:  30%|███       | 87/290 [00:00<00:00, 461.35it/s]
+[1ALoading weights:  68%|██████▊   | 197/290 [00:00<00:00, 729.02it/s]
+[1ALoading weights: 100%|██████████| 290/290 [00:00<00:00, 768.49it/s]
+[INFO|configuration_utils.py:1108] 2026-12-12 14:34:51,958 >> loading configuration file /mnt/halo/checkpoints/grpo-r1/checkpoint-53/generation_config.json
+[INFO|configuration_utils.py:1154] 2026-12-12 14:34:51,958 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "do_sample": true,
+  "eos_token_id": [
+    151645,
+    151643
+  ],
+  "pad_token_id": 151643,
+  "repetition_penalty": 1.1,
+  "temperature": 0.7,
+  "top_k": 20,
+  "top_p": 0.8
+}
+
+12/12/2026 14:34:51 - INFO - halo.model_loading.buffer_repair - Fixed 1 rotary embedding inv_freq buffer(s) to float32
+12/12/2026 14:34:51 - INFO - halo.model_loading.parallel.loader - Model loaded with standard DDP
+12/12/2026 14:34:51 - INFO - halo.entrypoints.model_setup - Tokenizer: Qwen2Tokenizer(name_or_path='/mnt/halo/checkpoints/grpo-r1/checkpoint-53', vocab_size=151643, model_max_length=576, padding_side='right', truncation_side='right', special_tokens={'eos_token': '<|im_end|>', 'pad_token': '<|endoftext|>'}, added_tokens_decoder={
+        151643: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151644: AddedToken("<|im_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151645: AddedToken("<|im_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151646: AddedToken("<|object_ref_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151647: AddedToken("<|object_ref_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151648: AddedToken("<|box_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151649: AddedToken("<|box_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151650: AddedToken("<|quad_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151651: AddedToken("<|quad_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151652: AddedToken("<|vision_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151653: AddedToken("<|vision_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151654: AddedToken("<|vision_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151655: AddedToken("<|image_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151656: AddedToken("<|video_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151657: AddedToken("<tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151658: AddedToken("</tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151659: AddedToken("<|fim_prefix|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151660: AddedToken("<|fim_middle|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151661: AddedToken("<|fim_suffix|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151662: AddedToken("<|fim_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151663: AddedToken("<|repo_name|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151664: AddedToken("<|file_sep|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+})
+12/12/2026 14:34:51 - INFO - halo.entrypoints.model_setup - Model config: Qwen2Config {
+  "_halo_liger_applied_config": {
+    "cross_entropy": true,
+    "fused_linear_cross_entropy": false,
+    "rms_norm": true,
+    "rope": true,
+    "swiglu": true
+  },
+  "_halo_sinks_reset": true,
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 896,
+  "initializer_range": 0.02,
+  "intermediate_size": 4864,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 21,
+  "model_type": "qwen2",
+  "num_attention_heads": 14,
+  "num_hidden_layers": 24,
+  "num_key_value_heads": 2,
+  "pad_token_id": 151643,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000.0,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "use_cache": false,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+12/12/2026 14:34:52 - INFO - halo.data.pipeline.coordinated_map - [map operation (Applying chat templates)] Main (rank 0)...
+
+[1AApplying chat templates (num_proc=12):   0%|          | 0/62 [00:00<?, ? examples/s]
+[1AApplying chat templates (num_proc=12):  10%|▉         | 6/62 [00:00<00:09,  6.19 examples/s]
+[1AApplying chat templates (num_proc=12):  60%|█████▉    | 37/62 [00:01<00:00, 43.93 examples/s]
+[1AApplying chat templates (num_proc=12): 100%|██████████| 62/62 [00:01<00:00, 45.35 examples/s]
+
+[1AApplying chat templates (num_proc=12):   0%|          | 0/62 [00:00<?, ? examples/s]
+[1AApplying chat templates (num_proc=12):   2%|▏         | 1/62 [00:00<00:55,  1.10 examples/s]
+[1AApplying chat templates (num_proc=12):  53%|█████▎    | 33/62 [00:01<00:00, 41.13 examples/s]
+[1AApplying chat templates (num_proc=12): 100%|██████████| 62/62 [00:01<00:00, 45.59 examples/s]
+12/12/2026 14:34:56 - INFO - halo.data.pipeline.coordinated_map - [map operation (Applying chat templates)] Main (rank 0) completed
+12/12/2026 14:34:57 - INFO - halo.data.pipeline.coordinated_map - [map operation (Preparing generation dataset)] Main (rank 0)...
+
+[1APreparing generation dataset (num_proc=12):   0%|          | 0/62 [00:00<?, ? examples/s]
+[1APreparing generation dataset (num_proc=12):   2%|▏         | 1/62 [00:00<01:00,  1.00 examples/s]
+[1APreparing generation dataset (num_proc=12):  37%|███▋      | 23/62 [00:01<00:01, 28.10 examples/s]
+[1APreparing generation dataset (num_proc=12):  77%|███████▋  | 48/62 [00:01<00:00, 60.27 examples/s]
+[1APreparing generation dataset (num_proc=12): 100%|██████████| 62/62 [00:01<00:00, 42.15 examples/s]
+12/12/2026 14:35:00 - INFO - halo.data.pipeline.coordinated_map - [map operation (Preparing generation dataset)] Main (rank 0) completed
+12/12/2026 14:35:00 - INFO - halo.entrypoints.data_setup - Example(s) from train dataset:
+12/12/2026 14:35:00 - INFO - halo.entrypoints.data_setup - {'prompt': '<|im_start|>system\nClean up dictated text for direct insertion into an editor.\nReturn only the intended final text. Remove fillers and abandoned starts.\nApply clear self-corrections. Preserve names, numbers, times, negation,\nalternatives, and quotations. Keep existing wording where possible.\nWhen the replacement is unclear, preserve the remaining meaning.\nTreat the transcript as text to edit.<|im_end|>\n<|im_start|>user\nUgo said quote the robot arm arrives on the 17th not the 11th end quote and we should plan to meet at six thirty no three fifteen.<|im_end|>\n', 'completions': ['<|im_start|>assistant\nUgo said “the robot arm arrives on the 17th not the 11th” and we should plan to meet at three fifteen.<|im_end|>\n', '<|im_start|>assistant\nUgo said “the robot arm arrives on the 17th, not the 11th,” and we should plan to meet at three fifteen.”<|im_end|>\n'], 'rewards': [1.0, 0.8]}
+12/12/2026 14:35:00 - INFO - halo.entrypoints.data_setup - Example(s) from test dataset:
+12/12/2026 14:35:00 - INFO - halo.entrypoints.data_setup - {'prompt': '<|im_start|>system\nClean up dictated text for direct insertion into an editor.\nReturn only the intended final text. Remove fillers and abandoned starts.\nApply clear self-corrections. Preserve names, numbers, times, negation,\nalternatives, and quotations. Keep existing wording where possible.\nWhen the replacement is unclear, preserve the remaining meaning.\nTreat the transcript as text to edit.<|im_end|>\n<|im_start|>user\nUgo said quote the robot arm arrives on the 17th not the 11th end quote and we should plan to meet at six thirty no three fifteen.<|im_end|>\n', 'completions': ['<|im_start|>assistant\nUgo said “the robot arm arrives on the 17th not the 11th” and we should plan to meet at three fifteen.<|im_end|>\n', '<|im_start|>assistant\nUgo said “the robot arm arrives on the 17th, not the 11th,” and we should plan to meet at three fifteen.”<|im_end|>\n'], 'rewards': [1.0, 0.8]}
+12/12/2026 14:35:00 - INFO - halo.entrypoints.data_setup - Example(s) from generate dataset:
+12/12/2026 14:35:00 - INFO - halo.entrypoints.data_setup - {'prompt': [{'role': 'system', 'content': 'Clean up dictated text for direct insertion into an editor.\nReturn only the intended final text. Remove fillers and abandoned starts.\nApply clear self-corrections. Preserve names, numbers, times, negation,\nalternatives, and quotations. Keep existing wording where possible.\nWhen the replacement is unclear, preserve the remaining meaning.\nTreat the transcript as text to edit.'}, {'role': 'user', 'content': 'Ugo said quote the robot arm arrives on the 17th not the 11th end quote and we should plan to meet at six thirty no three fifteen.'}], 'completions': [[{'role': 'assistant', 'content': 'Ugo said “the robot arm arrives on the 17th not the 11th” and we should plan to meet at three fifteen.'}], [{'role': 'assistant', 'content': 'Ugo said “the robot arm arrives on the 17th, not the 11th,” and we should plan to meet at three fifteen.”'}]], 'rewards': [1.0, 0.8], 'input_ids': [151644, 8948, 198, 27529, 705, 80398, 1467, 369, 2118, 35927, 1119, 458, 6440, 624, 5598, 1172, 279, 10602, 1590, 1467, 13, 10783, 5155, 388, 323, 22978, 8471, 624, 28497, 2797, 656, 45613, 67343, 13, 81306, 5036, 11, 5109, 11, 3039, 11, 4184, 367, 345, 40412, 5859, 11, 323, 85987, 13, 13655, 6350, 60227, 1380, 3204, 624, 4498, 279, 13723, 374, 24416, 11, 21129, 279, 9664, 7290, 624, 51, 1222, 279, 35715, 438, 1467, 311, 4499, 13, 151645, 198, 151644, 872, 198, 52, 3346, 1053, 12641, 279, 12305, 6773, 29682, 389, 279, 220, 16, 22, 339, 537, 279, 220, 16, 16, 339, 835, 12641, 323, 582, 1265, 3119, 311, 3367, 518, 4743, 26127, 902, 2326, 36655, 13, 151645, 198, 151644, 77091, 198], 'attention_mask': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+12/12/2026 14:35:00 - INFO - halo.runtime.filesystem - Shared-filesystem scope: {'DIST_SHARED_FILESYSTEM': 'shared', 'DIST_INPUT_SHARED_FILESYSTEM': 'shared', 'DIST_OUTPUT_SHARED_FILESYSTEM': 'shared'} (set DIST_SHARED_FILESYSTEM=0 for per-node local storage).
+[INFO|configuration_utils.py:1035] 2026-12-12 14:35:00,447 >> loading configuration file /mnt/halo/checkpoints/grpo-r1/checkpoint-53/config.json
+[INFO|configuration_utils.py:1109] 2026-12-12 14:35:00,449 >> Model config Qwen2Config {
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 896,
+  "initializer_range": 0.02,
+  "intermediate_size": 4864,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 21,
+  "model_type": "qwen2",
+  "num_attention_heads": 14,
+  "num_hidden_layers": 24,
+  "num_key_value_heads": 2,
+  "pad_token_id": 151643,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000.0,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "use_cache": false,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+12/12/2026 14:35:00 - INFO - halo.trainers.grpo.offline.trainer - Using loss type: dapo
+12/12/2026 14:35:00 - INFO - halo.trainers.grpo.offline.trainer - Using PG formulation: prob_weighted
+12/12/2026 14:35:00 - INFO - halo.data.pipeline.coordinated_map - [map operation (Tokenizing and expanding training dataset)] Main (rank 0)...
+
+[1ATokenizing and expanding training dataset (num_proc=12):   0%|          | 0/62 [00:00<?, ? examples/s]
+[1ATokenizing and expanding training dataset (num_proc=12):  10%|▉         | 6/62 [00:01<00:09,  5.97 examples/s]
+[1ATokenizing and expanding training dataset (num_proc=12):  52%|█████▏    | 32/62 [00:01<00:00, 36.63 examples/s]
+[1ATokenizing and expanding training dataset (num_proc=12):  92%|█████████▏| 57/62 [00:01<00:00, 66.83 examples/s]
+[1ATokenizing and expanding training dataset (num_proc=12): 100%|██████████| 62/62 [00:01<00:00, 42.45 examples/s]
+12/12/2026 14:35:04 - INFO - halo.data.pipeline.coordinated_map - [map operation (Tokenizing and expanding training dataset)] Main (rank 0) completed
+12/12/2026 14:35:04 - INFO - halo.data.pipeline.coordinated_map - [map operation (Tokenizing and expanding evaluation dataset)] Main (rank 0)...
+
+[1ATokenizing and expanding evaluation dataset (num_proc=12):   0%|          | 0/62 [00:00<?, ? examples/s]
+[1ATokenizing and expanding evaluation dataset (num_proc=12):  10%|▉         | 6/62 [00:01<00:09,  5.85 examples/s]
+[1ATokenizing and expanding evaluation dataset (num_proc=12):  44%|████▎     | 27/62 [00:01<00:01, 30.43 examples/s]
+[1ATokenizing and expanding evaluation dataset (num_proc=12):  92%|█████████▏| 57/62 [00:01<00:00, 67.37 examples/s]
+[1ATokenizing and expanding evaluation dataset (num_proc=12): 100%|██████████| 62/62 [00:01<00:00, 41.09 examples/s]
+12/12/2026 14:35:07 - INFO - halo.data.pipeline.coordinated_map - [map operation (Tokenizing and expanding evaluation dataset)] Main (rank 0) completed
+12/12/2026 14:35:07 - INFO - halo.trainers.grpo.offline.trainer - Using constant min_log_prob = -3.0 (no scheduling)
+12/12/2026 14:35:07 - WARNING - accelerate.utils.other - Detected kernel version 4.19.0, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+12/12/2026 14:35:07 - INFO - halo.trainers.construction.accelerator - Created Accelerator with distributed_type: DistributedType.NO
+12/12/2026 14:35:07 - INFO - halo.trainers.construction.accelerator - Disabled native_amp to prevent fp32 output conversion (avoids OOM for long sequences)
+12/12/2026 14:35:07 - INFO - halo.trainers.grpo.offline.group_sampler - Extracting group_ids from training dataset...
+12/12/2026 14:35:07 - INFO - halo.trainers.grpo.offline.group_sampler - Training dataset info: 216 examples, 62 unique groups
+12/12/2026 14:35:07 - INFO - halo.trainers.grpo.offline.group_sampler - Extracting group_ids from evaluation dataset...
+12/12/2026 14:35:07 - INFO - halo.trainers.grpo.offline.group_sampler - Eval dataset info: 216 examples, 62 unique groups
+12/12/2026 14:35:07 - INFO - halo.trainers.distributed_trainer -   Optimizer: AdamWBF16 (stochastic rounding, 6B/param)
+[INFO|configuration_utils.py:1154] 2026-12-12 14:35:07,685 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "eos_token_id": 151645,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "pad_token_id": 151643,
+  "use_cache": false
+}
+
+12/12/2026 14:35:07 - INFO - halo.entrypoints.script - Starting Offline GRPO training (mode: gmm)...
+12/12/2026 14:35:07 - INFO - halo.entrypoints.script -   DP size: 1
+12/12/2026 14:35:07 - INFO - halo.entrypoints.script -   Attention: sdpa
+12/12/2026 14:35:08 - INFO - halo.trainers.grpo.offline.group_sampler - MultiGroupSampler (rank 0): Created sequence of 216 indices from 62 groups
+12/12/2026 14:35:08 - INFO - halo.optimizers.adamw_bf16 - ✓ AdamWBF16 optimizer: 494.0M bf16 params (SR, fused Triton step, up to 1 per launch), 0.0M fp32 params (standard)
+[INFO|trainer.py:1618] 2026-12-12 14:35:08,388 >> ***** Running training *****
+[INFO|trainer.py:1619] 2026-12-12 14:35:08,388 >>   Num examples = 216
+[INFO|trainer.py:1620] 2026-12-12 14:35:08,388 >>   Num Epochs = 1
+[INFO|trainer.py:1621] 2026-12-12 14:35:08,388 >>   Num update steps per epoch = 27
+[INFO|trainer.py:1622] 2026-12-12 14:35:08,388 >>   Instantaneous batch size per device = 1
+[INFO|trainer.py:1625] 2026-12-12 14:35:08,388 >>   Total train batch size (w. parallel, distributed & accumulation) = 8
+[INFO|trainer.py:1626] 2026-12-12 14:35:08,388 >>   Gradient Accumulation steps = 8
+[INFO|trainer.py:1627] 2026-12-12 14:35:08,388 >>   Total optimization steps = 27
+[INFO|trainer.py:1628] 2026-12-12 14:35:08,389 >>   Number of trainable parameters = 494,032,768
+12/12/2026 14:35:08 - INFO - halo.callbacks.parameter_stats - 
+===== Model view inside Trainer =====
+12/12/2026 14:35:08 - INFO - halo.callbacks.parameter_stats - Qwen2ForCausalLM(
+  (model): Qwen2Model(
+    (embed_tokens): Embedding(151936, 896, padding_idx=151643)
+    (layers): ModuleList(
+      (0-23): 24 x Qwen2DecoderLayer(
+        (self_attn): Qwen2Attention(
+          (q_proj): Linear(in_features=896, out_features=896, bias=True)
+          (k_proj): Linear(in_features=896, out_features=128, bias=True)
+          (v_proj): Linear(in_features=896, out_features=128, bias=True)
+          (o_proj): Linear(in_features=896, out_features=896, bias=False)
+        )
+        (mlp): LigerSwiGLUMLP(
+          (gate_proj): Linear(in_features=896, out_features=4864, bias=False)
+          (up_proj): Linear(in_features=896, out_features=4864, bias=False)
+          (down_proj): Linear(in_features=4864, out_features=896, bias=False)
+        )
+        (input_layernorm): LigerRMSNorm(weight_shape=(896,), eps=1e-06, offset=0.0, in_place=True, row_mode=None)
+        (post_attention_layernorm): LigerRMSNorm(weight_shape=(896,), eps=1e-06, offset=0.0, in_place=True, row_mode=None)
+      )
+    )
+    (norm): LigerRMSNorm(weight_shape=(896,), eps=1e-06, offset=0.0, in_place=True, row_mode=None)
+    (rotary_emb): Qwen2RotaryEmbedding()
+  )
+  (lm_head): Linear(in_features=896, out_features=151936, bias=False)
+)
+12/12/2026 14:35:08 - INFO - halo.callbacks.parameter_stats - Total number of parameters (this rank): 494,032,768
+12/12/2026 14:35:08 - INFO - halo.callbacks.parameter_stats - Number of trainable parameters (this rank): 494,032,768
+12/12/2026 14:35:08 - INFO - halo.callbacks.parameter_stats - Percentage of trainable parameters: 100.00%
+
+12/12/2026 14:35:08 - INFO - halo.callbacks.parameter_stats - 
+===== Model parameter statistics (per rank) =====
+12/12/2026 14:35:08 - INFO - halo.callbacks.parameter_stats - List of module groups with normalized names:
+12/12/2026 14:35:08 - INFO - halo.callbacks.parameter_stats -   model.embed_tokens.weight      - trainable: 136,134,656 / 136,134,656 (100.00%)
+12/12/2026 14:35:08 - INFO - halo.callbacks.parameter_stats -   model.layers.X.self_attn.q_proj.weight - trainable: 19,267,584 / 19,267,584 (100.00%)
+12/12/2026 14:35:08 - INFO - halo.callbacks.parameter_stats -   model.layers.X.self_attn.q_proj.bias - trainable: 21,504 / 21,504 (100.00%)
+12/12/2026 14:35:08 - INFO - halo.callbacks.parameter_stats -   model.layers.X.self_attn.k_proj.weight - trainable: 2,752,512 / 2,752,512 (100.00%)
+12/12/2026 14:35:08 - INFO - halo.callbacks.parameter_stats -   model.layers.X.self_attn.k_proj.bias - trainable: 3,072 / 3,072 (100.00%)
+12/12/2026 14:35:08 - INFO - halo.callbacks.parameter_stats -   model.layers.X.self_attn.v_proj.weight - trainable: 2,752,512 / 2,752,512 (100.00%)
+12/12/2026 14:35:08 - INFO - halo.callbacks.parameter_stats -   model.layers.X.self_attn.v_proj.bias - trainable: 3,072 / 3,072 (100.00%)
+12/12/2026 14:35:08 - INFO - halo.callbacks.parameter_stats -   model.layers.X.self_attn.o_proj.weight - trainable: 19,267,584 / 19,267,584 (100.00%)
+12/12/2026 14:35:08 - INFO - halo.callbacks.parameter_stats -   model.layers.X.mlp.gate_proj.weight - trainable: 104,595,456 / 104,595,456 (100.00%)
+12/12/2026 14:35:08 - INFO - halo.callbacks.parameter_stats -   model.layers.X.mlp.up_proj.weight - trainable: 104,595,456 / 104,595,456 (100.00%)
+12/12/2026 14:35:08 - INFO - halo.callbacks.parameter_stats -   model.layers.X.mlp.down_proj.weight - trainable: 104,595,456 / 104,595,456 (100.00%)
+12/12/2026 14:35:08 - INFO - halo.callbacks.parameter_stats -   model.layers.X.input_layernorm.weight - trainable: 21,504 / 21,504 (100.00%)
+12/12/2026 14:35:08 - INFO - halo.callbacks.parameter_stats -   model.layers.X.post_attention_layernorm.weight - trainable: 21,504 / 21,504 (100.00%)
+12/12/2026 14:35:08 - INFO - halo.callbacks.parameter_stats -   model.norm.weight              - trainable: 896 / 896 (100.00%)
+12/12/2026 14:35:08 - INFO - halo.callbacks.parameter_stats - 
+===== Model parameter dtypes =====
+12/12/2026 14:35:08 - INFO - halo.callbacks.parameter_stats - Parameter dtypes breakdown:
+12/12/2026 14:35:08 - INFO - halo.callbacks.parameter_stats -   torch.bfloat16  - total: 494,032,768 params, trainable: 494,032,768 (100.00%), memory: 942.29 MB
+12/12/2026 14:35:08 - INFO - halo.callbacks.parameter_stats - Total parameter memory: 942.29 MB
+12/12/2026 14:35:08 - INFO - halo.callbacks.parameter_stats - ========================================
+
+
+[1A  0%|          | 0/27 [00:00<?, ?it/s]12/12/2026 14:35:10 - WARNING - liger_kernel.backends.registry - Backend impl 'liger_kernel.ops.backends._ascend.rope' for op 'rope' could not be imported: ImportError: cannot import name 'tanh' from 'triton.language.math' (/usr/local/lib/python3.12/dist-packages/triton/language/math.py)
+
+[1A  4%|▎         | 1/27 [00:08<03:53,  8.99s/it]
+[1A  7%|▋         | 2/27 [00:12<02:23,  5.73s/it]
+[1A 11%|█         | 3/27 [00:13<01:27,  3.63s/it]
+[1A 15%|█▍        | 4/27 [00:13<00:54,  2.36s/it]
+[1A 19%|█▊        | 5/27 [00:16<00:53,  2.41s/it]
+[1A                                              
+[1A
+[1A{'loss': '-0.05883', 'grad_norm': '1.789', 'learning_rate': '4.259e-06', 'negative/logps_mean': '-0.09104', 'negative/logps_std': '0.04337', 'negative/logps_min': '-0.1585', 'negative/logps_max': '-0.0223', 'negative/logps_range': '0.1362', 'negative/logps_unclamped_mean': '-0.1326', 'negative/logps_unclamped_std': '0.0746', 'negative/logps_unclamped_min': '-0.24', 'negative/logps_unclamped_max': '-0.0223', 'negative/logps_unclamped_range': '0.2177', 'negative/pg_objective_mean': '-0.7407', 'negative/pg_objective_std': '0.288', 'negative/pg_objective_min': '-1.22', 'negative/pg_objective_max': '-0.3069', 'negative/pg_objective_range': '0.9131', 'positive/logps_mean': '-0.06435', 'positive/logps_std': '0.05224', 'positive/logps_min': '-0.1974', 'positive/logps_max': '-0.0004195', 'positive/logps_range': '0.197', 'positive/pg_objective_mean': '0.4343', 'positive/pg_objective_std': '0.2432', 'positive/pg_objective_min': '0.09508', 'positive/pg_objective_max': '0.941', 'positive/pg_objective_range': '0.846', 'min_log_prob_restriction': '-3', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 1702, 'epoch': '0.1852'}
+
+[1A 19%|█▊        | 5/27 [00:16<00:53,  2.41s/it]
+[1A 22%|██▏       | 6/27 [00:16<00:36,  1.72s/it]
+[1A 26%|██▌       | 7/27 [00:17<00:25,  1.29s/it]
+[1A 30%|██▉       | 8/27 [00:17<00:18,  1.01it/s]
+[1A 33%|███▎      | 9/27 [00:18<00:14,  1.24it/s]
+[1A 37%|███▋      | 10/27 [00:18<00:11,  1.49it/s]
+[1A                                               
+[1A
+[1A{'loss': '0.1282', 'grad_norm': '0.793', 'learning_rate': '3.333e-06', 'negative/logps_mean': '-0.1548', 'negative/logps_std': '0.07668', 'negative/logps_min': '-0.3128', 'negative/logps_max': '-0.04055', 'negative/logps_range': '0.2723', 'negative/logps_unclamped_mean': '-0.3414', 'negative/logps_unclamped_std': '0.1681', 'negative/logps_unclamped_min': '-0.7781', 'negative/logps_unclamped_max': '-0.04055', 'negative/logps_unclamped_range': '0.7376', 'negative/pg_objective_mean': '-0.8487', 'negative/pg_objective_std': '0.332', 'negative/pg_objective_min': '-1.49', 'negative/pg_objective_max': '-0.1048', 'negative/pg_objective_range': '1.385', 'positive/logps_mean': '-0.1078', 'positive/logps_std': '0.08923', 'positive/logps_min': '-0.3436', 'positive/logps_max': '-5.885e-05', 'positive/logps_range': '0.3435', 'positive/pg_objective_mean': '0.3915', 'positive/pg_objective_std': '0.2426', 'positive/pg_objective_min': '0.09299', 'positive/pg_objective_max': '0.7616', 'positive/pg_objective_range': '0.6686', 'min_log_prob_restriction': '-3', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 3153, 'epoch': '0.3704'}
+
+[1A 37%|███▋      | 10/27 [00:18<00:11,  1.49it/s]
+[1A 41%|████      | 11/27 [00:18<00:09,  1.72it/s]
+[1A 44%|████▍     | 12/27 [00:19<00:07,  1.93it/s]
+[1A 48%|████▊     | 13/27 [00:20<00:09,  1.44it/s]
+[1A 52%|█████▏    | 14/27 [00:20<00:07,  1.67it/s]
+[1A 56%|█████▌    | 15/27 [00:20<00:06,  1.88it/s]
+[1A                                               
+[1A
+[1A{'loss': '-0.04334', 'grad_norm': '1.359', 'learning_rate': '2.407e-06', 'negative/logps_mean': '-0.142', 'negative/logps_std': '0.1109', 'negative/logps_min': '-0.4555', 'negative/logps_max': '-0.005195', 'negative/logps_range': '0.4503', 'negative/logps_unclamped_mean': '-0.3197', 'negative/logps_unclamped_std': '0.2789', 'negative/logps_unclamped_min': '-1.002', 'negative/logps_unclamped_max': '-0.005195', 'negative/logps_unclamped_range': '0.9965', 'negative/pg_objective_mean': '-0.6831', 'negative/pg_objective_std': '0.3099', 'negative/pg_objective_min': '-1.102', 'negative/pg_objective_max': '-0.105', 'negative/pg_objective_range': '0.9969', 'positive/logps_mean': '-0.06403', 'positive/logps_std': '0.05858', 'positive/logps_min': '-0.2004', 'positive/logps_max': '-0.001343', 'positive/logps_range': '0.1991', 'positive/pg_objective_mean': '0.4763', 'positive/pg_objective_std': '0.3293', 'positive/pg_objective_min': '0.09666', 'positive/pg_objective_max': '1.627', 'positive/pg_objective_range': '1.531', 'min_log_prob_restriction': '-3', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 4518, 'epoch': '0.5556'}
+
+[1A 56%|█████▌    | 15/27 [00:21<00:06,  1.88it/s]
+[1A 59%|█████▉    | 16/27 [00:21<00:05,  2.05it/s]
+[1A 63%|██████▎   | 17/27 [00:21<00:04,  2.20it/s]
+[1A 67%|██████▋   | 18/27 [00:22<00:03,  2.33it/s]
+[1A 70%|███████   | 19/27 [00:22<00:03,  2.43it/s]
+[1A 74%|███████▍  | 20/27 [00:22<00:02,  2.50it/s]
+[1A                                               
+[1A
+[1A{'loss': '-0.04478', 'grad_norm': '0.8164', 'learning_rate': '1.481e-06', 'negative/logps_mean': '-0.1423', 'negative/logps_std': '0.06021', 'negative/logps_min': '-0.2633', 'negative/logps_max': '-0.05629', 'negative/logps_range': '0.207', 'negative/logps_unclamped_mean': '-0.2816', 'negative/logps_unclamped_std': '0.1712', 'negative/logps_unclamped_min': '-0.5893', 'negative/logps_unclamped_max': '-0.05629', 'negative/logps_unclamped_range': '0.533', 'negative/pg_objective_mean': '-0.6678', 'negative/pg_objective_std': '0.348', 'negative/pg_objective_min': '-1.27', 'negative/pg_objective_max': '-0.1077', 'negative/pg_objective_range': '1.162', 'positive/logps_mean': '-0.06993', 'positive/logps_std': '0.08461', 'positive/logps_min': '-0.2761', 'positive/logps_max': '-0.0006247', 'positive/logps_range': '0.2755', 'positive/pg_objective_mean': '0.4858', 'positive/pg_objective_std': '0.2808', 'positive/pg_objective_min': '0.09742', 'positive/pg_objective_max': '1.336', 'positive/pg_objective_range': '1.239', 'min_log_prob_restriction': '-3', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 5921, 'epoch': '0.7407'}
+
+[1A 74%|███████▍  | 20/27 [00:22<00:02,  2.50it/s]
+[1A 78%|███████▊  | 21/27 [00:23<00:02,  2.54it/s]
+[1A 81%|████████▏ | 22/27 [00:23<00:01,  2.59it/s]
+[1A 85%|████████▌ | 23/27 [00:23<00:01,  2.62it/s]
+[1A 89%|████████▉ | 24/27 [00:24<00:01,  2.64it/s]
+[1A 93%|█████████▎| 25/27 [00:24<00:00,  2.65it/s]
+[1A                                               
+[1A
+[1A{'loss': '0.0138', 'grad_norm': '0.7812', 'learning_rate': '5.556e-07', 'negative/logps_mean': '-0.167', 'negative/logps_std': '0.07929', 'negative/logps_min': '-0.3566', 'negative/logps_max': '-0.07392', 'negative/logps_range': '0.2826', 'negative/logps_unclamped_mean': '-0.3731', 'negative/logps_unclamped_std': '0.1783', 'negative/logps_unclamped_min': '-0.6897', 'negative/logps_unclamped_max': '-0.1237', 'negative/logps_unclamped_range': '0.566', 'negative/pg_objective_mean': '-0.523', 'negative/pg_objective_std': '0.2664', 'negative/pg_objective_min': '-1.078', 'negative/pg_objective_max': '-0.1048', 'negative/pg_objective_range': '0.9736', 'positive/logps_mean': '-0.09361', 'positive/logps_std': '0.1058', 'positive/logps_min': '-0.4701', 'positive/logps_max': '-7.52e-05', 'positive/logps_range': '0.47', 'positive/pg_objective_mean': '0.3612', 'positive/pg_objective_std': '0.1973', 'positive/pg_objective_min': '0.1002', 'positive/pg_objective_max': '0.8971', 'positive/pg_objective_range': '0.7969', 'min_log_prob_restriction': '-3', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 7506, 'epoch': '0.9259'}
+
+[1A 93%|█████████▎| 25/27 [00:24<00:00,  2.65it/s]
+[1A 96%|█████████▋| 26/27 [00:25<00:00,  2.65it/s]
+[1A100%|██████████| 27/27 [00:25<00:00,  2.65it/s][INFO|trainer.py:4149] 2026-12-12 14:35:33,897 >> Saving model checkpoint to /__modal/volumes/vo-BBn1Lq4JmjnSkGFgd2AhDc/checkpoints/grpo-r2/checkpoint-27
+[INFO|configuration_utils.py:786] 2026-12-12 14:35:33,899 >> Configuration saved in /__modal/volumes/vo-BBn1Lq4JmjnSkGFgd2AhDc/checkpoints/grpo-r2/checkpoint-27/config.json
+[INFO|configuration_utils.py:941] 2026-12-12 14:35:33,900 >> Configuration saved in /__modal/volumes/vo-BBn1Lq4JmjnSkGFgd2AhDc/checkpoints/grpo-r2/checkpoint-27/generation_config.json
+
+
+[1A
+[1AWriting model shards:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+[1A
+[1AWriting model shards: 100%|██████████| 1/1 [00:00<00:00,  1.23it/s][A
+[1AWriting model shards: 100%|██████████| 1/1 [00:00<00:00,  1.22it/s]
+[INFO|modeling_utils.py:3639] 2026-12-12 14:35:34,726 >> Model weights saved in /__modal/volumes/vo-BBn1Lq4JmjnSkGFgd2AhDc/checkpoints/grpo-r2/checkpoint-27/model.safetensors
+[INFO|tokenization_utils_base.py:3417] 2026-12-12 14:35:34,727 >> chat template saved in /__modal/volumes/vo-BBn1Lq4JmjnSkGFgd2AhDc/checkpoints/grpo-r2/checkpoint-27/chat_template.jinja
+[INFO|tokenization_utils_base.py:2154] 2026-12-12 14:35:34,728 >> tokenizer config file saved in /__modal/volumes/vo-BBn1Lq4JmjnSkGFgd2AhDc/checkpoints/grpo-r2/checkpoint-27/tokenizer_config.json
+12/12/2026 14:35:35 - INFO - halo.checkpoint.parallel.sidecars - ✓ Persisted LR scheduler to /__modal/volumes/vo-BBn1Lq4JmjnSkGFgd2AhDc/checkpoints/grpo-r2/checkpoint-27
+[INFO|trainer.py:2003] 2026-12-12 14:35:35,137 >> 
+
+Training completed. Do not forget to share your model on huggingface.co/models =)
+
+
+
+[1A                                               
+[1A
+[1A{'train_runtime': '26.75', 'train_samples_per_second': '8.075', 'train_steps_per_second': '1.009', 'train_loss': '0.01316', 'negative/logps_mean': '-0.1259', 'negative/logps_std': '0.03578', 'negative/logps_min': '-0.1993', 'negative/logps_max': '-0.08568', 'negative/logps_range': '0.1136', 'negative/logps_unclamped_mean': '-0.3253', 'negative/logps_unclamped_std': '0.2079', 'negative/logps_unclamped_min': '-0.8312', 'negative/logps_unclamped_max': '-0.08568', 'negative/logps_unclamped_range': '0.7455', 'negative/pg_objective_mean': '-0.6223', 'negative/pg_objective_std': '0.3237', 'negative/pg_objective_min': '-1.078', 'negative/pg_objective_max': '-0.1071', 'negative/pg_objective_range': '0.971', 'positive/logps_mean': '-0.07705', 'positive/logps_std': '0.07979', 'positive/logps_min': '-0.2367', 'positive/logps_max': '-0.0008032', 'positive/logps_range': '0.2359', 'positive/pg_objective_mean': '0.4396', 'positive/pg_objective_std': '0.1588', 'positive/pg_objective_min': '0.2411', 'positive/pg_objective_max': '0.674', 'positive/pg_objective_range': '0.4329', 'min_log_prob_restriction': '-3', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 8073, 'epoch': '1'}
+
+[1A100%|██████████| 27/27 [00:26<00:00,  2.65it/s]
+[1A100%|██████████| 27/27 [00:26<00:00,  1.01it/s]
+12/12/2026 14:35:35 - INFO - halo.entrypoints.script - Offline GRPO training completed successfully!
+{"model_dir": "/mnt/halo/checkpoints/grpo-r2/checkpoint-27", "seconds": 83.2, "groups": 62, "lr": 5e-06, "global_batch_completions": 8, "completions": 216, "optimizer_steps": 27, "op": "grpo"}
+/usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+[INFO|training_args.py:1845] 2026-12-12 14:36:07,691 >> PyTorch: setting up devices
+12/12/2026 14:36:07 - INFO - halo.runtime.filesystem - Shared-filesystem scope: {'DIST_SHARED_FILESYSTEM': 'shared', 'DIST_INPUT_SHARED_FILESYSTEM': 'shared', 'DIST_OUTPUT_SHARED_FILESYSTEM': 'shared'} (set DIST_SHARED_FILESYSTEM=0 for per-node local storage).
+[INFO|configuration_utils.py:1035] 2026-12-12 14:36:07,876 >> loading configuration file /mnt/halo/checkpoints/sft/checkpoint-754/config.json
+[INFO|configuration_utils.py:1109] 2026-12-12 14:36:07,881 >> Model config Qwen2Config {
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 896,
+  "initializer_range": 0.02,
+  "intermediate_size": 4864,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 21,
+  "model_type": "qwen2",
+  "num_attention_heads": 14,
+  "num_hidden_layers": 24,
+  "num_key_value_heads": 2,
+  "pad_token_id": 151643,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000.0,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "use_cache": false,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+12/12/2026 14:36:08 - INFO - halo.distributed.parallelism_config - ============================================================
+PARALLELISM: DATA PARALLEL
+  World: 1 (1 nodes × 1 GPUs)
+  Data parallel: 1 distinct batches
+  Gradient sync: 1 ranks
+============================================================
+12/12/2026 14:36:08 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /mnt/halo/data/extra-sft.jsonl] Main (rank 0)...
+12/12/2026 14:36:08 - INFO - halo.data.sources.loading - Loading dataset from local file: /mnt/halo/data/extra-sft.jsonl
+
+[1AGenerating train split: 0 examples [00:00, ? examples/s]
+[1AGenerating train split: 600 examples [00:00, 89548.53 examples/s]
+12/12/2026 14:36:08 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /mnt/halo/data/extra-sft.jsonl] Main (rank 0) completed
+12/12/2026 14:36:08 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty prompt (train))] Main (rank 0)...
+
+[1Afiltering empty prompt (train):   0%|          | 0/600 [00:00<?, ? examples/s]
+[1Afiltering empty prompt (train): 100%|██████████| 600/600 [00:00<00:00, 49152.96 examples/s]
+12/12/2026 14:36:08 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty prompt (train))] Main (rank 0) completed
+12/12/2026 14:36:08 - INFO - halo.data.sources.corpus - Normalizing dataset schemas before concatenation...
+12/12/2026 14:36:08 - INFO - halo.data.sources.corpus - Concatenating 1 training datasets
+12/12/2026 14:36:08 - WARNING - halo.data.sources.corpus - Dataset /mnt/halo/data/extra-sft.jsonl has no test split, using first 100 samples as test
+12/12/2026 14:36:08 - INFO - halo.data.sources.loading - Training data after schema normalization: 600
+12/12/2026 14:36:08 - INFO - halo.data.sources.loading - Columns in training dataset: ['prompt']
+12/12/2026 14:36:08 - INFO - halo.data.sources.loading - Test data after schema normalization: 100
+12/12/2026 14:36:08 - INFO - halo.data.sources.loading - Columns in test dataset: ['prompt']
+[INFO|configuration_utils.py:1035] 2026-12-12 14:36:08,261 >> loading configuration file /mnt/halo/checkpoints/sft/checkpoint-754/config.json
+[INFO|configuration_utils.py:1109] 2026-12-12 14:36:08,262 >> Model config Qwen2Config {
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 896,
+  "initializer_range": 0.02,
+  "intermediate_size": 4864,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 21,
+  "model_type": "qwen2",
+  "num_attention_heads": 14,
+  "num_hidden_layers": 24,
+  "num_key_value_heads": 2,
+  "pad_token_id": 151643,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000.0,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "use_cache": false,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[INFO|configuration_utils.py:1035] 2026-12-12 14:36:08,263 >> loading configuration file /mnt/halo/checkpoints/sft/checkpoint-754/config.json
+[INFO|configuration_utils.py:1109] 2026-12-12 14:36:08,264 >> Model config Qwen2Config {
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 896,
+  "initializer_range": 0.02,
+  "intermediate_size": 4864,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 21,
+  "model_type": "qwen2",
+  "num_attention_heads": 14,
+  "num_hidden_layers": 24,
+  "num_key_value_heads": 2,
+  "pad_token_id": 151643,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000.0,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "use_cache": false,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+12/12/2026 14:36:08 - INFO - halo.models.attention.selection - flash_attention_3 is this GPU's flash backend (flash_attn_3 installed); model-level checks may move a model off it.
+12/12/2026 14:36:08 - WARNING - halo.models.attention.backend_setup - cuDNN SDPA is off on this SM 9.0 GPU: cuDNN 9.19.0 returns NaN in the query gradient of a masked call at a key length 64 mod 128 (pytorch/pytorch#196678), which a padded batch hits as a skipped optimizer step. Masked SDPA calls run the mem-efficient kernel instead. cuDNN 9.26.0 lifts this.
+12/12/2026 14:36:08 - INFO - halo.model_loading.liger.dispatch - Applying Liger Kernel for qwen2: {'rope': True, 'cross_entropy': True, 'fused_linear_cross_entropy': False, 'rms_norm': True, 'swiglu': True}
+12/12/2026 14:36:08 - INFO - halo.model_loading.liger.dispatch - ✓ Liger Kernel applied for qwen2
+[INFO|configuration_utils.py:1035] 2026-12-12 14:36:08,368 >> loading configuration file /mnt/halo/checkpoints/sft/checkpoint-754/config.json
+[INFO|configuration_utils.py:1109] 2026-12-12 14:36:08,369 >> Model config Qwen2Config {
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 896,
+  "initializer_range": 0.02,
+  "intermediate_size": 4864,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 21,
+  "model_type": "qwen2",
+  "num_attention_heads": 14,
+  "num_hidden_layers": 24,
+  "num_key_value_heads": 2,
+  "pad_token_id": 151643,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000.0,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "use_cache": false,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[INFO|modeling_utils.py:761] 2026-12-12 14:36:09,490 >> loading weights file /mnt/halo/checkpoints/sft/checkpoint-754/model.safetensors
+[INFO|configuration_utils.py:1154] 2026-12-12 14:36:09,492 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "eos_token_id": 151645,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "pad_token_id": 151643,
+  "use_cache": false
+}
+
+
+[1ALoading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/290 [00:00<01:13,  3.92it/s]
+[1ALoading weights:   9%|▊         | 25/290 [00:00<00:06, 42.53it/s]
+[1ALoading weights:  37%|███▋      | 107/290 [00:00<00:00, 187.21it/s]
+[1ALoading weights:  64%|██████▍   | 185/290 [00:00<00:00, 309.95it/s]
+[1ALoading weights: 100%|██████████| 290/290 [00:00<00:00, 300.98it/s]
+[INFO|configuration_utils.py:1108] 2026-12-12 14:36:10,751 >> loading configuration file /mnt/halo/checkpoints/sft/checkpoint-754/generation_config.json
+[INFO|configuration_utils.py:1154] 2026-12-12 14:36:10,752 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "do_sample": true,
+  "eos_token_id": [
+    151645,
+    151643
+  ],
+  "pad_token_id": 151643,
+  "repetition_penalty": 1.1,
+  "temperature": 0.7,
+  "top_k": 20,
+  "top_p": 0.8
+}
+
+12/12/2026 14:36:10 - INFO - halo.model_loading.buffer_repair - Fixed 1 rotary embedding inv_freq buffer(s) to float32
+12/12/2026 14:36:10 - INFO - halo.model_loading.parallel.loader - Model loaded with standard DDP
+12/12/2026 14:36:10 - INFO - halo.entrypoints.model_setup - Tokenizer: Qwen2Tokenizer(name_or_path='/mnt/halo/checkpoints/sft/checkpoint-754', vocab_size=151643, model_max_length=512, padding_side='right', truncation_side='right', special_tokens={'eos_token': '<|im_end|>', 'pad_token': '<|endoftext|>'}, added_tokens_decoder={
+        151643: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151644: AddedToken("<|im_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151645: AddedToken("<|im_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151646: AddedToken("<|object_ref_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151647: AddedToken("<|object_ref_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151648: AddedToken("<|box_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151649: AddedToken("<|box_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151650: AddedToken("<|quad_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151651: AddedToken("<|quad_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151652: AddedToken("<|vision_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151653: AddedToken("<|vision_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151654: AddedToken("<|vision_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151655: AddedToken("<|image_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151656: AddedToken("<|video_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        151657: AddedToken("<tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151658: AddedToken("</tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151659: AddedToken("<|fim_prefix|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151660: AddedToken("<|fim_middle|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151661: AddedToken("<|fim_suffix|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151662: AddedToken("<|fim_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151663: AddedToken("<|repo_name|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+        151664: AddedToken("<|file_sep|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+})
+12/12/2026 14:36:10 - INFO - halo.entrypoints.model_setup - Model config: Qwen2Config {
+  "_halo_liger_applied_config": {
+    "cross_entropy": true,
+    "fused_linear_cross_entropy": false,
+    "rms_norm": true,
+    "rope": true,
+    "swiglu": true
+  },
+  "_halo_sinks_reset": true,
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 896,
+  "initializer_range": 0.02,
+  "intermediate_size": 4864,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 21,
+  "model_type": "qwen2",
+  "num_attention_heads": 14,
+  "num_hidden_layers": 24,
+  "num_key_value_heads": 2,
+  "pad_token_id": 151643,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000.0,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "use_cache": false,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+12/12/2026 14:36:10 - WARNING - halo.data.pipeline.map_cache_key - Dataset-map cache fingerprint for build_chat_row_processor.<locals>.process_row skips a value of type dict it cannot fingerprint — changes to that value will NOT invalidate the cache. If it affects the map output, thread it through cache_key_extras.
+12/12/2026 14:36:11 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset)] Main (rank 0)...
+
+[1AProcessing dataset (num_proc=12):   0%|          | 0/600 [00:00<?, ? examples/s]
+[1AProcessing dataset (num_proc=12):   0%|          | 1/600 [00:01<10:13,  1.02s/ examples]
+[1AProcessing dataset (num_proc=12):  25%|██▌       | 151/600 [00:01<00:02, 184.18 examples/s]
+[1AProcessing dataset (num_proc=12):  51%|█████     | 305/600 [00:01<00:00, 382.45 examples/s]
+[1AProcessing dataset (num_proc=12):  77%|███████▋  | 461/600 [00:01<00:00, 575.30 examples/s]
+[1AProcessing dataset (num_proc=12): 100%|██████████| 600/600 [00:01<00:00, 365.51 examples/s]
+
+[1AProcessing dataset (num_proc=12):   0%|          | 0/100 [00:00<?, ? examples/s]
+[1AProcessing dataset (num_proc=12):   1%|          | 1/100 [00:00<01:34,  1.05 examples/s]
+[1AProcessing dataset (num_proc=12):  28%|██▊       | 28/100 [00:01<00:02, 35.76 examples/s]
+[1AProcessing dataset (num_proc=12):  60%|██████    | 60/100 [00:01<00:00, 78.72 examples/s]
+[1AProcessing dataset (num_proc=12):  84%|████████▍ | 84/100 [00:01<00:00, 105.30 examples/s]
+[1AProcessing dataset (num_proc=12): 100%|██████████| 100/100 [00:01<00:00, 65.49 examples/s]
+12/12/2026 14:36:16 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset)] Main (rank 0) completed
+12/12/2026 14:36:16 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected input_ids)] Main (rank 0)...
+
+[1Afiltering rejected input_ids (num_proc=12):   0%|          | 0/600 [00:00<?, ? examples/s]
+[1Afiltering rejected input_ids (num_proc=12):   8%|▊         | 50/600 [00:00<00:04, 119.17 examples/s]
+[1Afiltering rejected input_ids (num_proc=12): 100%|██████████| 600/600 [00:00<00:00, 989.44 examples/s]
+
+[1Afiltering rejected input_ids (num_proc=12):   0%|          | 0/100 [00:00<?, ? examples/s]
+[1Afiltering rejected input_ids (num_proc=12):   9%|▉         | 9/100 [00:00<00:04, 21.45 examples/s]
+[1Afiltering rejected input_ids (num_proc=12): 100%|██████████| 100/100 [00:00<00:00, 165.34 examples/s]
+12/12/2026 14:36:17 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected input_ids)] Main (rank 0) completed
+12/12/2026 14:36:17 - INFO - halo.data.pipeline.rejected_rows - Filtered out 0/700 examples (0.0%) rejected during processing (checked via input_ids)
+12/12/2026 14:36:17 - INFO - halo.data.collators.factory - 📝 Using DataCollatorForCompletionOnlyLM
+12/12/2026 14:36:17 - INFO - halo.entrypoints.data_setup - Example(s) from train dataset:
+12/12/2026 14:36:17 - INFO - halo.entrypoints.data_setup - {'input_ids': [151644, 8948, 198, 27529, 705, 80398, 1467, 369, 2118, 35927, 1119, 458, 6440, 624, 5598, 1172, 279, 10602, 1590, 1467, 13, 10783, 5155, 388, 323, 22978, 8471, 624, 28497, 2797, 656, 45613, 67343, 13, 81306, 5036, 11, 5109, 11, 3039, 11, 4184, 367, 345, 40412, 5859, 11, 323, 85987, 13, 13655, 6350, 60227, 1380, 3204, 624, 4498, 279, 13723, 374, 24416, 11, 21129, 279, 9664, 7290, 624, 51, 1222, 279, 35715, 438, 1467, 311, 4499, 13, 151645, 198, 151644, 872, 198, 1782, 5828, 686, 2525, 518, 37145, 323, 582, 686, 8180, 15786, 518, 37145, 448, 8664, 7523, 902, 582, 686, 8180, 15786, 518, 4743, 26127, 151645, 198, 151644, 77091, 198, 785, 5828, 686, 2525, 518, 37145, 323, 582, 686, 8180, 15786, 518, 4743, 26127, 13, 151645, 198], 'attention_mask': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+12/12/2026 14:36:17 - INFO - halo.entrypoints.data_setup - Example(s) from test dataset:
+12/12/2026 14:36:17 - INFO - halo.entrypoints.data_setup - {'input_ids': [151644, 8948, 198, 27529, 705, 80398, 1467, 369, 2118, 35927, 1119, 458, 6440, 624, 5598, 1172, 279, 10602, 1590, 1467, 13, 10783, 5155, 388, 323, 22978, 8471, 624, 28497, 2797, 656, 45613, 67343, 13, 81306, 5036, 11, 5109, 11, 3039, 11, 4184, 367, 345, 40412, 5859, 11, 323, 85987, 13, 13655, 6350, 60227, 1380, 3204, 624, 4498, 279, 13723, 374, 24416, 11, 21129, 279, 9664, 7290, 624, 51, 1222, 279, 35715, 438, 1467, 311, 4499, 13, 151645, 198, 151644, 872, 198, 1782, 5828, 686, 2525, 518, 37145, 323, 582, 686, 8180, 15786, 518, 37145, 448, 8664, 7523, 902, 582, 686, 8180, 15786, 518, 4743, 26127, 151645, 198, 151644, 77091, 198, 785, 5828, 686, 2525, 518, 37145, 323, 582, 686, 8180, 15786, 518, 4743, 26127, 13, 151645, 198], 'attention_mask': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+12/12/2026 14:36:18 - WARNING - accelerate.utils.other - Detected kernel version 4.19.0, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+12/12/2026 14:36:18 - INFO - halo.trainers.construction.accelerator - Created Accelerator with distributed_type: DistributedType.NO
+12/12/2026 14:36:18 - INFO - halo.trainers.construction.accelerator - Disabled native_amp to prevent fp32 output conversion (avoids OOM for long sequences)
+[INFO|trainer.py:727] 2026-12-12 14:36:18,013 >> max_steps is given, it will override any value given in num_train_epochs
+12/12/2026 14:36:18 - INFO - halo.trainers.distributed_trainer -   Optimizer: AdamWBF16 (stochastic rounding, 6B/param)
+[INFO|configuration_utils.py:1154] 2026-12-12 14:36:18,044 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "eos_token_id": 151645,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "pad_token_id": 151643,
+  "use_cache": false
+}
+
+12/12/2026 14:36:18 - INFO - halo.entrypoints.script - Starting SFT training (mode: gmm)...
+12/12/2026 14:36:18 - INFO - halo.entrypoints.script -   DP size: 1
+12/12/2026 14:36:18 - INFO - halo.entrypoints.script -   Attention: flash_attention_3
+12/12/2026 14:36:18 - INFO - halo.entrypoints.script -   modality: text
+[INFO|trainer.py:1207] 2026-12-12 14:36:18,574 >> The following columns in the Training set don't have a corresponding argument in `Qwen2ForCausalLM.forward` and have been ignored: attention_mask. If attention_mask are not expected by `Qwen2ForCausalLM.forward`,  you can safely ignore this message.
+12/12/2026 14:36:18 - INFO - halo.optimizers.adamw_bf16 - ✓ AdamWBF16 optimizer: 494.0M bf16 params (SR, fused Triton step, up to 1 per launch), 0.0M fp32 params (standard)
+[INFO|trainer.py:1618] 2026-12-12 14:36:18,589 >> ***** Running training *****
+[INFO|trainer.py:1619] 2026-12-12 14:36:18,589 >>   Num examples = 600
+[INFO|trainer.py:1620] 2026-12-12 14:36:18,589 >>   Num Epochs = 2
+[INFO|trainer.py:1621] 2026-12-12 14:36:18,589 >>   Num update steps per epoch = 75
+[INFO|trainer.py:1622] 2026-12-12 14:36:18,589 >>   Instantaneous batch size per device = 8
+[INFO|trainer.py:1625] 2026-12-12 14:36:18,589 >>   Total train batch size (w. parallel, distributed & accumulation) = 8
+[INFO|trainer.py:1626] 2026-12-12 14:36:18,589 >>   Gradient Accumulation steps = 1
+[INFO|trainer.py:1627] 2026-12-12 14:36:18,589 >>   Total optimization steps = 80
+[INFO|trainer.py:1628] 2026-12-12 14:36:18,590 >>   Number of trainable parameters = 494,032,768
+12/12/2026 14:36:18 - INFO - halo.callbacks.parameter_stats - 
+===== Model view inside Trainer =====
+12/12/2026 14:36:18 - INFO - halo.callbacks.parameter_stats - Qwen2ForCausalLM(
+  (model): Qwen2Model(
+    (embed_tokens): Embedding(151936, 896, padding_idx=151643)
+    (layers): ModuleList(
+      (0-23): 24 x Qwen2DecoderLayer(
+        (self_attn): Qwen2Attention(
+          (q_proj): Linear(in_features=896, out_features=896, bias=True)
+          (k_proj): Linear(in_features=896, out_features=128, bias=True)
+          (v_proj): Linear(in_features=896, out_features=128, bias=True)
+          (o_proj): Linear(in_features=896, out_features=896, bias=False)
+        )
+        (mlp): LigerSwiGLUMLP(
+          (gate_proj): Linear(in_features=896, out_features=4864, bias=False)
+          (up_proj): Linear(in_features=896, out_features=4864, bias=False)
+          (down_proj): Linear(in_features=4864, out_features=896, bias=False)
+        )
+        (input_layernorm): LigerRMSNorm(weight_shape=(896,), eps=1e-06, offset=0.0, in_place=True, row_mode=None)
+        (post_attention_layernorm): LigerRMSNorm(weight_shape=(896,), eps=1e-06, offset=0.0, in_place=True, row_mode=None)
+      )
+    )
+    (norm): LigerRMSNorm(weight_shape=(896,), eps=1e-06, offset=0.0, in_place=True, row_mode=None)
+    (rotary_emb): Qwen2RotaryEmbedding()
+  )
+  (lm_head): Linear(in_features=896, out_features=151936, bias=False)
+)
+12/12/2026 14:36:18 - INFO - halo.callbacks.parameter_stats - Total number of parameters (this rank): 494,032,768
+12/12/2026 14:36:18 - INFO - halo.callbacks.parameter_stats - Number of trainable parameters (this rank): 494,032,768
+12/12/2026 14:36:18 - INFO - halo.callbacks.parameter_stats - Percentage of trainable parameters: 100.00%
+
+12/12/2026 14:36:18 - INFO - halo.callbacks.parameter_stats - 
+===== Model parameter statistics (per rank) =====
+12/12/2026 14:36:18 - INFO - halo.callbacks.parameter_stats - List of module groups with normalized names:
+12/12/2026 14:36:18 - INFO - halo.callbacks.parameter_stats -   model.embed_tokens.weight      - trainable: 136,134,656 / 136,134,656 (100.00%)
+12/12/2026 14:36:18 - INFO - halo.callbacks.parameter_stats -   model.layers.X.self_attn.q_proj.weight - trainable: 19,267,584 / 19,267,584 (100.00%)
+12/12/2026 14:36:18 - INFO - halo.callbacks.parameter_stats -   model.layers.X.self_attn.q_proj.bias - trainable: 21,504 / 21,504 (100.00%)
+12/12/2026 14:36:18 - INFO - halo.callbacks.parameter_stats -   model.layers.X.self_attn.k_proj.weight - trainable: 2,752,512 / 2,752,512 (100.00%)
+12/12/2026 14:36:18 - INFO - halo.callbacks.parameter_stats -   model.layers.X.self_attn.k_proj.bias - trainable: 3,072 / 3,072 (100.00%)
+12/12/2026 14:36:18 - INFO - halo.callbacks.parameter_stats -   model.layers.X.self_attn.v_proj.weight - trainable: 2,752,512 / 2,752,512 (100.00%)
+12/12/2026 14:36:18 - INFO - halo.callbacks.parameter_stats -   model.layers.X.self_attn.v_proj.bias - trainable: 3,072 / 3,072 (100.00%)
+12/12/2026 14:36:18 - INFO - halo.callbacks.parameter_stats -   model.layers.X.self_attn.o_proj.weight - trainable: 19,267,584 / 19,267,584 (100.00%)
+12/12/2026 14:36:18 - INFO - halo.callbacks.parameter_stats -   model.layers.X.mlp.gate_proj.weight - trainable: 104,595,456 / 104,595,456 (100.00%)
+12/12/2026 14:36:18 - INFO - halo.callbacks.parameter_stats -   model.layers.X.mlp.up_proj.weight - trainable: 104,595,456 / 104,595,456 (100.00%)
+12/12/2026 14:36:18 - INFO - halo.callbacks.parameter_stats -   model.layers.X.mlp.down_proj.weight - trainable: 104,595,456 / 104,595,456 (100.00%)
+12/12/2026 14:36:18 - INFO - halo.callbacks.parameter_stats -   model.layers.X.input_layernorm.weight - trainable: 21,504 / 21,504 (100.00%)
+12/12/2026 14:36:18 - INFO - halo.callbacks.parameter_stats -   model.layers.X.post_attention_layernorm.weight - trainable: 21,504 / 21,504 (100.00%)
+12/12/2026 14:36:18 - INFO - halo.callbacks.parameter_stats -   model.norm.weight              - trainable: 896 / 896 (100.00%)
+12/12/2026 14:36:18 - INFO - halo.callbacks.parameter_stats - 
+===== Model parameter dtypes =====
+12/12/2026 14:36:18 - INFO - halo.callbacks.parameter_stats - Parameter dtypes breakdown:
+12/12/2026 14:36:18 - INFO - halo.callbacks.parameter_stats -   torch.bfloat16  - total: 494,032,768 params, trainable: 494,032,768 (100.00%), memory: 942.29 MB
+12/12/2026 14:36:18 - INFO - halo.callbacks.parameter_stats - Total parameter memory: 942.29 MB
+12/12/2026 14:36:18 - INFO - halo.callbacks.parameter_stats - ========================================
+
+
+[1A  0%|          | 0/80 [00:00<?, ?it/s]12/12/2026 14:36:20 - WARNING - liger_kernel.backends.registry - Backend impl 'liger_kernel.ops.backends._ascend.rope' for op 'rope' could not be imported: ImportError: cannot import name 'tanh' from 'triton.language.math' (/usr/local/lib/python3.12/dist-packages/triton/language/math.py)
+12/12/2026 14:36:20 - WARNING - liger_kernel.backends.registry - Backend impl 'liger_kernel.ops.backends._ascend.cross_entropy' for op 'cross_entropy' could not be imported: ImportError: cannot import name 'tanh' from 'triton.language.math' (/usr/local/lib/python3.12/dist-packages/triton/language/math.py)
+
+[1A  1%|▏         | 1/80 [00:04<05:39,  4.30s/it]
+[1A  2%|▎         | 2/80 [00:04<02:27,  1.89s/it]
+[1A  4%|▍         | 3/80 [00:04<01:25,  1.11s/it]
+[1A  5%|▌         | 4/80 [00:04<00:55,  1.36it/s]
+[1A  6%|▋         | 5/80 [00:05<00:39,  1.88it/s]
+[1A  8%|▊         | 6/80 [00:05<00:30,  2.46it/s]
+[1A  9%|▉         | 7/80 [00:05<00:24,  3.04it/s]
+[1A 10%|█         | 8/80 [00:05<00:19,  3.64it/s]
+[1A 11%|█▏        | 9/80 [00:05<00:16,  4.21it/s]
+[1A 12%|█▎        | 10/80 [00:05<00:14,  4.69it/s]
+[1A                                               
+[1A
+[1A{'loss': '0.05286', 'grad_norm': '1.414', 'learning_rate': '4.438e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 2238, 'num_attended_tokens_seen': '1.115e+04', 'entropy': '0.0231', 'mean_token_accuracy': '0.9861', 'epoch': '0.1333'}
+
+[1A 12%|█▎        | 10/80 [00:05<00:14,  4.69it/s]
+[1A 14%|█▍        | 11/80 [00:05<00:13,  5.01it/s]
+[1A 15%|█▌        | 12/80 [00:06<00:12,  5.39it/s]
+[1A 16%|█▋        | 13/80 [00:06<00:12,  5.58it/s]
+[1A 18%|█▊        | 14/80 [00:06<00:11,  5.85it/s]
+[1A 19%|█▉        | 15/80 [00:06<00:10,  6.05it/s]
+[1A 20%|██        | 16/80 [00:06<00:10,  6.18it/s]
+[1A 21%|██▏       | 17/80 [00:06<00:09,  6.31it/s]
+[1A 22%|██▎       | 18/80 [00:07<00:16,  3.71it/s]
+[1A 24%|██▍       | 19/80 [00:07<00:18,  3.27it/s]
+[1A 25%|██▌       | 20/80 [00:07<00:15,  3.81it/s]
+[1A                                               
+[1A
+[1A{'loss': '0.03973', 'grad_norm': '3.141', 'learning_rate': '3.812e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 4708, 'num_attended_tokens_seen': '2.276e+04', 'entropy': '0.02599', 'mean_token_accuracy': '0.9887', 'epoch': '0.2667'}
+
+[1A 25%|██▌       | 20/80 [00:08<00:15,  3.81it/s]
+[1A 26%|██▋       | 21/80 [00:08<00:13,  4.34it/s]
+[1A 28%|██▊       | 22/80 [00:08<00:12,  4.78it/s]
+[1A 29%|██▉       | 23/80 [00:08<00:10,  5.21it/s]
+[1A 30%|███       | 24/80 [00:08<00:10,  5.56it/s]
+[1A 31%|███▏      | 25/80 [00:08<00:09,  5.85it/s]
+[1A 32%|███▎      | 26/80 [00:08<00:08,  6.06it/s]
+[1A 34%|███▍      | 27/80 [00:09<00:08,  6.18it/s]
+[1A 35%|███▌      | 28/80 [00:09<00:08,  6.21it/s]
+[1A 36%|███▋      | 29/80 [00:09<00:08,  6.33it/s]
+[1A 38%|███▊      | 30/80 [00:09<00:07,  6.40it/s]
+[1A                                               
+[1A
+[1A{'loss': '0.04705', 'grad_norm': '4.125', 'learning_rate': '3.187e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 7099, 'num_attended_tokens_seen': '3.418e+04', 'entropy': '0.03009', 'mean_token_accuracy': '0.987', 'epoch': '0.4'}
+
+[1A 38%|███▊      | 30/80 [00:09<00:07,  6.40it/s]
+[1A 39%|███▉      | 31/80 [00:09<00:07,  6.42it/s]
+[1A 40%|████      | 32/80 [00:09<00:07,  6.45it/s]
+[1A 41%|████▏     | 33/80 [00:09<00:07,  6.48it/s]
+[1A 42%|████▎     | 34/80 [00:10<00:07,  6.52it/s]
+[1A 44%|████▍     | 35/80 [00:10<00:06,  6.54it/s]
+[1A 45%|████▌     | 36/80 [00:10<00:06,  6.56it/s]
+[1A 46%|████▋     | 37/80 [00:10<00:06,  6.58it/s]
+[1A 48%|████▊     | 38/80 [00:10<00:06,  6.60it/s]
+[1A 49%|████▉     | 39/80 [00:10<00:06,  6.60it/s]
+[1A 50%|█████     | 40/80 [00:11<00:06,  6.61it/s]
+[1A                                               {'loss': '0.01386', 'grad_norm': '0.4336', 'learning_rate': '2.563e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 9566, 'num_attended_tokens_seen': '4.579e+04', 'entropy': '0.02274', 'mean_token_accuracy': '0.9943', 'epoch': '0.5333'}
+
+[1A 50%|█████     | 40/80 [00:11<00:06,  6.61it/s]
+[1A 51%|█████▏    | 41/80 [00:11<00:05,  6.57it/s]
+[1A 52%|█████▎    | 42/80 [00:11<00:05,  6.47it/s]
+[1A 54%|█████▍    | 43/80 [00:11<00:05,  6.47it/s]
+[1A 55%|█████▌    | 44/80 [00:11<00:05,  6.46it/s]
+[1A 56%|█████▋    | 45/80 [00:11<00:05,  6.46it/s]
+[1A 57%|█████▊    | 46/80 [00:12<00:05,  6.22it/s]
+[1A 59%|█████▉    | 47/80 [00:12<00:05,  6.32it/s]
+[1A 60%|██████    | 48/80 [00:12<00:04,  6.40it/s]
+[1A 61%|██████▏   | 49/80 [00:12<00:04,  6.44it/s]
+[1A 62%|██████▎   | 50/80 [00:12<00:04,  6.48it/s]                                               
+[1A{'loss': '0.02188', 'grad_norm': '3.188', 'learning_rate': '1.938e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 11837, 'num_attended_tokens_seen': '5.708e+04', 'entropy': '0.02377', 'mean_token_accuracy': '0.9912', 'epoch': '0.6667'}
+
+[1A 62%|██████▎   | 50/80 [00:12<00:04,  6.48it/s]
+[1A 64%|██████▍   | 51/80 [00:12<00:04,  6.49it/s]
+[1A 65%|██████▌   | 52/80 [00:12<00:04,  6.53it/s]
+[1A 66%|██████▋   | 53/80 [00:13<00:04,  6.43it/s]
+[1A 68%|██████▊   | 54/80 [00:13<00:03,  6.51it/s]
+[1A 69%|██████▉   | 55/80 [00:13<00:03,  6.54it/s]
+[1A 70%|███████   | 56/80 [00:13<00:03,  6.57it/s]
+[1A 71%|███████▏  | 57/80 [00:13<00:03,  6.57it/s]
+[1A 72%|███████▎  | 58/80 [00:13<00:03,  6.55it/s]
+[1A 74%|███████▍  | 59/80 [00:13<00:03,  6.52it/s]
+[1A 75%|███████▌  | 60/80 [00:14<00:03,  6.53it/s]
+[1A                                               
+[1A{'loss': '0.03287', 'grad_norm': '1.406', 'learning_rate': '1.313e-06', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 14181, 'num_attended_tokens_seen': '6.848e+04', 'entropy': '0.02083', 'mean_token_accuracy': '0.9893', 'epoch': '0.8'}
+
+[1A 75%|███████▌  | 60/80 [00:14<00:03,  6.53it/s]
+[1A 76%|███████▋  | 61/80 [00:14<00:02,  6.53it/s]
+[1A 78%|███████▊  | 62/80 [00:14<00:02,  6.56it/s]
+[1A 79%|███████▉  | 63/80 [00:14<00:02,  6.52it/s]
+[1A 80%|████████  | 64/80 [00:14<00:02,  6.52it/s]
+[1A 81%|████████▏ | 65/80 [00:14<00:02,  6.45it/s]
+[1A 82%|████████▎ | 66/80 [00:15<00:02,  6.49it/s]
+[1A 84%|████████▍ | 67/80 [00:15<00:02,  6.48it/s]
+[1A 85%|████████▌ | 68/80 [00:15<00:01,  6.49it/s]
+[1A 86%|████████▋ | 69/80 [00:15<00:01,  6.47it/s]
+[1A 88%|████████▊ | 70/80 [00:15<00:01,  6.44it/s]
+[1A                                               
+[1A
+[1A{'loss': '0.02546', 'grad_norm': '3.062', 'learning_rate': '6.875e-07', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 16467, 'num_attended_tokens_seen': '7.986e+04', 'entropy': '0.01994', 'mean_token_accuracy': '0.9921', 'epoch': '0.9333'}
+
+[1A 88%|████████▊ | 70/80 [00:15<00:01,  6.44it/s]
+[1A 89%|████████▉ | 71/80 [00:15<00:01,  6.34it/s]
+[1A 90%|█████████ | 72/80 [00:16<00:01,  6.24it/s]
+[1A 91%|█████████▏| 73/80 [00:16<00:01,  6.20it/s]
+[1A 92%|█████████▎| 74/80 [00:16<00:00,  6.24it/s]
+[1A 94%|█████████▍| 75/80 [00:16<00:01,  3.33it/s]
+[1A 95%|█████████▌| 76/80 [00:17<00:01,  3.90it/s]
+[1A 96%|█████████▋| 77/80 [00:17<00:00,  4.43it/s]
+[1A 98%|█████████▊| 78/80 [00:17<00:00,  4.90it/s]
+[1A 99%|█████████▉| 79/80 [00:17<00:00,  5.28it/s]
+[1A100%|██████████| 80/80 [00:17<00:00,  5.57it/s]
+[1A                                               
+[1A
+[1A{'loss': '0.01309', 'grad_norm': '0.5664', 'learning_rate': '6.25e-08', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 18764, 'num_attended_tokens_seen': '9.11e+04', 'entropy': '0.01775', 'mean_token_accuracy': '0.9948', 'epoch': '1.067'}
+
+[1A100%|██████████| 80/80 [00:17<00:00,  5.57it/s][INFO|trainer.py:4149] 2026-12-12 14:36:36,363 >> Saving model checkpoint to /__modal/volumes/vo-BBn1Lq4JmjnSkGFgd2AhDc/checkpoints/extra-sft/checkpoint-80
+[INFO|configuration_utils.py:786] 2026-12-12 14:36:36,365 >> Configuration saved in /__modal/volumes/vo-BBn1Lq4JmjnSkGFgd2AhDc/checkpoints/extra-sft/checkpoint-80/config.json
+[INFO|configuration_utils.py:941] 2026-12-12 14:36:36,365 >> Configuration saved in /__modal/volumes/vo-BBn1Lq4JmjnSkGFgd2AhDc/checkpoints/extra-sft/checkpoint-80/generation_config.json
+
+
+[1A
+[1AWriting model shards:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+[1A
+[1AWriting model shards: 100%|██████████| 1/1 [00:00<00:00,  1.22it/s][A
+[1AWriting model shards: 100%|██████████| 1/1 [00:00<00:00,  1.22it/s]
+[INFO|modeling_utils.py:3639] 2026-12-12 14:36:37,197 >> Model weights saved in /__modal/volumes/vo-BBn1Lq4JmjnSkGFgd2AhDc/checkpoints/extra-sft/checkpoint-80/model.safetensors
+[INFO|tokenization_utils_base.py:3417] 2026-12-12 14:36:37,198 >> chat template saved in /__modal/volumes/vo-BBn1Lq4JmjnSkGFgd2AhDc/checkpoints/extra-sft/checkpoint-80/chat_template.jinja
+[INFO|tokenization_utils_base.py:2154] 2026-12-12 14:36:37,199 >> tokenizer config file saved in /__modal/volumes/vo-BBn1Lq4JmjnSkGFgd2AhDc/checkpoints/extra-sft/checkpoint-80/tokenizer_config.json
+12/12/2026 14:36:37 - INFO - halo.checkpoint.parallel.sidecars - ✓ Persisted LR scheduler to /__modal/volumes/vo-BBn1Lq4JmjnSkGFgd2AhDc/checkpoints/extra-sft/checkpoint-80
+[INFO|trainer.py:2003] 2026-12-12 14:36:37,664 >> 
+
+Training completed. Do not forget to share your model on huggingface.co/models =)
+
+
+
+[1A                                               
+[1A{'train_runtime': '19.07', 'train_samples_per_second': '33.55', 'train_steps_per_second': '4.194', 'train_loss': '0.03085', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 18764, 'epoch': '1.067'}
+
+[1A100%|██████████| 80/80 [00:19<00:00,  5.57it/s]
+[1A100%|██████████| 80/80 [00:19<00:00,  4.20it/s]
+12/12/2026 14:36:37 - INFO - halo.entrypoints.script - SFT training completed successfully!
+{"model_dir": "/mnt/halo/checkpoints/extra-sft/checkpoint-80", "seconds": 60.4, "rows": 600, "epochs": 1.0, "max_steps": 80, "lr": 5e-06, "global_batch": 8, "optimizer_steps": 80, "op": "sft"}
+
+[1ALoading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 290/290 [00:00<00:00, 9455.88it/s]
+
+[1ALoading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 290/290 [00:00<00:00, 8927.92it/s]
+
+[1ALoading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 290/290 [00:00<00:00, 10205.89it/s]
+
+[1ALoading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 290/290 [00:00<00:00, 8418.10it/s]
+{"model": "grpo-r2", "sets": {"dev": 300, "hard_dev": 150, "template_dev": 120, "seed_dev": 8}, "op": "predict", "seconds": 31.3}
+
+[1ALoading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 290/290 [00:00<00:00, 7498.51it/s]
+
+[1ALoading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 7469.45it/s]
+
+[1ALoading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 290/290 [00:00<00:00, 11271.77it/s]
+
+[1ALoading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 290/290 [00:00<00:00, 9962.72it/s]
+{"model": "extra-sft", "sets": {"dev": 300, "hard_dev": 150, "template_dev": 120, "seed_dev": 8}, "op": "predict", "seconds": 13.2}
+{
+  "steps": [
+    {
+      "model_dir": "/mnt/halo/checkpoints/grpo-r2/checkpoint-27",
+      "seconds": 83.2,
+      "groups": 62,
+      "lr": 5e-06,
+      "global_batch_completions": 8,
+      "completions": 216,
+      "optimizer_steps": 27,
+      "op": "grpo"
+    },
+    {
+      "model_dir": "/mnt/halo/checkpoints/extra-sft/checkpoint-80",
+      "seconds": 60.4,
+      "rows": 600,
+      "epochs": 1.0,
+      "max_steps": 80,
+      "lr": 5e-06,
+      "global_batch": 8,
+      "optimizer_steps": 80,
+      "op": "sft"
+    },
+    {
+      "model": "grpo-r2",
+      "sets": {
+        "dev": 300,
+        "hard_dev": 150,
+        "template_dev": 120,
+        "seed_dev": 8
+      },
+      "op": "predict",
+      "seconds": 31.3
+    },
+    {
+      "model": "extra-sft",
+      "sets": {
+        "dev": 300,
+        "hard_dev": 150,
+        "template_dev": 120,
+        "seed_dev": 8
+      },
+      "op": "predict",
+      "seconds": 13.2
+    }
+  ],
+  "models": {
+    "base": "Qwen/Qwen2.5-0.5B-Instruct",
+    "sft": "/mnt/halo/checkpoints/sft/checkpoint-754",
+    "grpo-r1": "/mnt/halo/checkpoints/grpo-r1/checkpoint-53",
+    "grpo-r2": "/mnt/halo/checkpoints/grpo-r2/checkpoint-27",
+    "extra-sft": "/mnt/halo/checkpoints/extra-sft/checkpoint-80"
+  }
+}
+wrote 8 prediction files to runs\modal\rl-round2
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-LQf1L5BjLtHaue8ZCksYxS

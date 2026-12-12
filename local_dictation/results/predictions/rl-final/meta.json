@@ -1,0 +1,43 @@
+{
+  "steps": [
+    {
+      "model": "base",
+      "sets": {
+        "test": 412
+      },
+      "op": "predict",
+      "seconds": 35.9
+    },
+    {
+      "model": "sft",
+      "sets": {
+        "test": 412
+      },
+      "op": "predict",
+      "seconds": 9.0
+    },
+    {
+      "model": "extra-sft",
+      "sets": {
+        "test": 412
+      },
+      "op": "predict",
+      "seconds": 16.9
+    },
+    {
+      "model": "grpo-r2",
+      "sets": {
+        "test": 412
+      },
+      "op": "predict",
+      "seconds": 15.7
+    }
+  ],
+  "models": {
+    "base": "Qwen/Qwen2.5-0.5B-Instruct",
+    "sft": "/mnt/halo/checkpoints/sft/checkpoint-754",
+    "grpo-r1": "/mnt/halo/checkpoints/grpo-r1/checkpoint-53",
+    "grpo-r2": "/mnt/halo/checkpoints/grpo-r2/checkpoint-27",
+    "extra-sft": "/mnt/halo/checkpoints/extra-sft/checkpoint-80"
+  }
+}

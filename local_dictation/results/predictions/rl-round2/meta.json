@@ -1,0 +1,54 @@
+{
+  "steps": [
+    {
+      "model_dir": "/mnt/halo/checkpoints/grpo-r2/checkpoint-27",
+      "seconds": 83.2,
+      "groups": 62,
+      "lr": 5e-06,
+      "global_batch_completions": 8,
+      "completions": 216,
+      "optimizer_steps": 27,
+      "op": "grpo"
+    },
+    {
+      "model_dir": "/mnt/halo/checkpoints/extra-sft/checkpoint-80",
+      "seconds": 60.4,
+      "rows": 600,
+      "epochs": 1.0,
+      "max_steps": 80,
+      "lr": 5e-06,
+      "global_batch": 8,
+      "optimizer_steps": 80,
+      "op": "sft"
+    },
+    {
+      "model": "grpo-r2",
+      "sets": {
+        "dev": 300,
+        "hard_dev": 150,
+        "template_dev": 120,
+        "seed_dev": 8
+      },
+      "op": "predict",
+      "seconds": 31.3
+    },
+    {
+      "model": "extra-sft",
+      "sets": {
+        "dev": 300,
+        "hard_dev": 150,
+        "template_dev": 120,
+        "seed_dev": 8
+      },
+      "op": "predict",
+      "seconds": 13.2
+    }
+  ],
+  "models": {
+    "base": "Qwen/Qwen2.5-0.5B-Instruct",
+    "sft": "/mnt/halo/checkpoints/sft/checkpoint-754",
+    "grpo-r1": "/mnt/halo/checkpoints/grpo-r1/checkpoint-53",
+    "grpo-r2": "/mnt/halo/checkpoints/grpo-r2/checkpoint-27",
+    "extra-sft": "/mnt/halo/checkpoints/extra-sft/checkpoint-80"
+  }
+}

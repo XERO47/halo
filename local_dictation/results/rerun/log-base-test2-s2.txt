@@ -1,0 +1,13 @@
+$ python -m dictation.run_eval --set test2 --model base --seed 2 --out /tmp/out/base-test2-s2.jsonl
+exit 0
+{"out": "/tmp/out/base-test2-s2.jsonl", "set": "test2", "model": "base", "model_id": "Qwen/Qwen2.5-0.5B-Instruct", "revision": "7ae557604adf67be50417f59c2c2f167def9a775", "seed": 2, "cases": 292, "accepted": 37, "critical": 187, "corrections": {"total": 172, "fixed": 4, "kept_superseded_or_lost_fact": 164, "left_unedited": 55}, "accidental_edits": {"total": 105, "edited": 74, "critical": 23}, "fillers": {"total": 15, "cleaned": 2, "critical": 0}}
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 21896.85it/s]
+[64/292]
+[128/292]
+[192/292]
+[256/292]
+[292/292]

@@ -1,0 +1,92 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-hAQ8QHzqkDqWEJqnGi2I0h
+✓ Created objects.
+├── ✓ Uploaded D:\halo\local-dictation\modal_app.py
+├── ✓ Created Function run_stage1.
+├── ✓ Created Function run_stage2.
+├── ✓ Created Function run_final_test.
+└── ✓ Created Function run_steps.
+
+[1ALoading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+[1ALoading weights:  19%|█▉        | 55/290 [00:00<00:00, 508.84it/s]
+[1ALoading weights:  44%|████▍     | 127/290 [00:00<00:00, 247.82it/s]
+[1ALoading weights:  55%|█████▌    | 160/290 [00:00<00:00, 253.02it/s]
+[1ALoading weights: 100%|██████████| 290/290 [00:00<00:00, 434.69it/s]
+{"model": "sft", "prompts": 300, "samples": 8, "temperature": 0.8, "seed": 1, "op": "sample", "seconds": 40.4}
+
+[1ALoading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3327.70it/s]
+{"model": "sft", "prompts": 300, "samples": 8, "temperature": 1.0, "seed": 2, "op": "sample", "seconds": 24.3}
+
+[1ALoading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4265.84it/s]
+
+[1ALoading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 290/290 [00:00<00:00, 4670.48it/s]
+
+[1ALoading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3754.68it/s]
+
+[1ALoading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3733.64it/s]
+{"model": "sft", "sets": {"dev": 300, "hard_dev": 150, "template_dev": 120, "seed_dev": 8}, "op": "predict", "seconds": 30.1}
+
+[1ALoading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+[1ALoading weights:  20%|██        | 59/290 [00:00<00:00, 541.49it/s]
+[1ALoading weights:  53%|█████▎    | 153/290 [00:00<00:00, 767.15it/s]
+[1ALoading weights:  86%|████████▌ | 249/290 [00:00<00:00, 834.03it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 885.63it/s]
+
+[1ALoading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4220.30it/s]
+
+[1ALoading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3593.63it/s]
+
+[1ALoading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3407.80it/s]
+{"model": "base", "sets": {"dev": 300, "hard_dev": 150, "template_dev": 120, "seed_dev": 8}, "op": "predict", "seconds": 25.4}
+{
+  "steps": [
+    {
+      "model": "sft",
+      "prompts": 300,
+      "samples": 8,
+      "temperature": 0.8,
+      "seed": 1,
+      "op": "sample",
+      "seconds": 40.4
+    },
+    {
+      "model": "sft",
+      "prompts": 300,
+      "samples": 8,
+      "temperature": 1.0,
+      "seed": 2,
+      "op": "sample",
+      "seconds": 24.3
+    },
+    {
+      "model": "sft",
+      "sets": {
+        "dev": 300,
+        "hard_dev": 150,
+        "template_dev": 120,
+        "seed_dev": 8
+      },
+      "op": "predict",
+      "seconds": 30.1
+    },
+    {
+      "model": "base",
+      "sets": {
+        "dev": 300,
+        "hard_dev": 150,
+        "template_dev": 120,
+        "seed_dev": 8
+      },
+      "op": "predict",
+      "seconds": 25.4
+    }
+  ],
+  "models": {
+    "base": "Qwen/Qwen2.5-0.5B-Instruct",
+    "sft": "/mnt/halo/checkpoints/sft/checkpoint-754"
+  }
+}
+wrote 10 prediction files to runs\modal\rl-sample0
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-hAQ8QHzqkDqWEJqnGi2I0h

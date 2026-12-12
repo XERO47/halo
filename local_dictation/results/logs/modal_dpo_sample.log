@@ -1,0 +1,59 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-oYRxufL1iNwV8Txk46R3Gd
+✓ Created objects.
+├── ✓ Uploaded D:\halo\local-dictation\modal_app.py
+├── ✓ Created Function run_stage1.
+├── ✓ Created Function run_stage2.
+├── ✓ Created Function run_final_test.
+└── ✓ Created Function run_steps.
+
+[1ALoading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+[1ALoading weights:  20%|██        | 58/290 [00:00<00:00, 527.56it/s]
+[1ALoading weights: 100%|██████████| 290/290 [00:00<00:00, 1472.38it/s]
+{"model": "sft", "prompts": 385, "samples": 8, "temperature": 0.8, "seed": 1, "op": "sample", "seconds": 25.3}
+
+[1ALoading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 11399.06it/s]
+{"model": "sft", "prompts": 385, "samples": 8, "temperature": 1.0, "seed": 2, "op": "sample", "seconds": 8.5}
+
+[1ALoading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 290/290 [00:00<00:00, 10824.68it/s]
+{"model": "sft", "sets": {"dpo": 385}, "op": "predict", "seconds": 8.0}
+{
+  "steps": [
+    {
+      "model": "sft",
+      "prompts": 385,
+      "samples": 8,
+      "temperature": 0.8,
+      "seed": 1,
+      "op": "sample",
+      "seconds": 25.3
+    },
+    {
+      "model": "sft",
+      "prompts": 385,
+      "samples": 8,
+      "temperature": 1.0,
+      "seed": 2,
+      "op": "sample",
+      "seconds": 8.5
+    },
+    {
+      "model": "sft",
+      "sets": {
+        "dpo": 385
+      },
+      "op": "predict",
+      "seconds": 8.0
+    }
+  ],
+  "models": {
+    "base": "Qwen/Qwen2.5-0.5B-Instruct",
+    "sft": "/mnt/halo/checkpoints/sft/checkpoint-754"
+  }
+}
+wrote 3 prediction files to runs\modal\dpo-sample
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-oYRxufL1iNwV8Txk46R3Gd

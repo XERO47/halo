@@ -1,0 +1,18 @@
+{
+  "stats": {
+    "prompts": 1500,
+    "distinct": 2094,
+    "all_right": 1414,
+    "all_wrong": 26,
+    "mixed": 60,
+    "spread": 61,
+    "best_reward_+1.0": 1474,
+    "best_reward_+0.0": 13,
+    "best_reward_-1.0": 12,
+    "zero_reward_with_dropped_fact": 26,
+    "best_reward_-0.5": 1,
+    "groups_kept": 61,
+    "groups_skipped": 1439
+  },
+  "top_reward_drops": []
+}

@@ -1,0 +1,11 @@
+sft round 0: 675 batches, 675 to request with openai/gpt-oss-120b
+  25/675 batches, tokens so far {'completion_tokens': 39842, 'prompt_tokens': 38205, 'total_tokens': 78047}
+  50/675 batches, tokens so far {'completion_tokens': 82970, 'prompt_tokens': 76547, 'total_tokens': 159517}
+  sft-r0-00058 failed: empty answer (finish_reason=stop)
+  75/675 batches, tokens so far {'completion_tokens': 121687, 'prompt_tokens': 113554, 'total_tokens': 235241}
+  100/675 batches, tokens so far {'completion_tokens': 160991, 'prompt_tokens': 151648, 'total_tokens': 312639}
+  125/675 batches, tokens so far {'completion_tokens': 199927, 'prompt_tokens': 189903, 'total_tokens': 389830}
+  150/675 batches, tokens so far {'completion_tokens': 240028, 'prompt_tokens': 229624, 'total_tokens': 469652}
+  175/675 batches, tokens so far {'completion_tokens': 278425, 'prompt_tokens': 268291, 'total_tokens': 546716}
+  200/675 batches, tokens so far {'completion_tokens': 314751, 'prompt_tokens': 306831, 'total_tokens': 621582}
+  225/675 batches, tokens so far {'completion_tokens': 354072, 'prompt_tokens': 345657, 'total_tokens': 699729}

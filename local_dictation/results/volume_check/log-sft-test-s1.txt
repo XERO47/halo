@@ -1,0 +1,14 @@
+$ python -m dictation.run_eval --set test --model /mnt/halo/checkpoints/sft/checkpoint-754 --seed 1 --out /tmp/out/sft-test-s1.jsonl
+exit 0
+{"out": "/tmp/out/sft-test-s1.jsonl", "set": "test", "model": "/mnt/halo/checkpoints/sft/checkpoint-754", "model_id": "/mnt/halo/checkpoints/sft/checkpoint-754", "revision": null, "seed": 1, "cases": 412, "accepted": 350, "critical": 36, "corrections": {"total": 224, "fixed": 171, "kept_superseded_or_lost_fact": 31, "left_unedited": 14}, "accidental_edits": {"total": 127, "edited": 3, "critical": 2}, "fillers": {"total": 61, "cleaned": 55, "critical": 3}}
+
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4136.66it/s]
+[64/412]
+[128/412]
+[192/412]
+[256/412]
+[320/412]
+[384/412]
+[412/412]
