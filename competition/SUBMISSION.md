@@ -12,6 +12,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Best-use tracks: modal
 - Team lead: @XERO47
 - Branch of the public fork that holds the final code: `work` (https://github.com/XERO47/halo/tree/work)
+- Status: not the judged submission. `final_review` is false here; the participant's judged ft-hf entry is the `dictation` branch (https://github.com/XERO47/halo/tree/dictation).
 
 ## What changed and why
 
