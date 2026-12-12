@@ -57,7 +57,9 @@ cd local_dictation && for s in 1 2 3; do for set in test2 test; do for m in base
 - **What it needs:** 1× H100 in the Halo 1.3.0 image, about 9 minutes for all 18 runs.
 - **What it does:** it downloads the models and the frozen test files from the Hub. It refuses any file whose sha256 differs from the freeze.
 - **Recorded outputs:** in `local_dictation/results/rerun`. The original runs are in `results/predictions`.
-- **Training:** `finetune.command` in the manifest. The configs, reconstructed from the training code, are in `local_dictation/configs/`. Data is on https://huggingface.co/datasets/hemlo231/halo-dictation-cleanup-data.
+- **Training, as run:** `finetune.command` in the manifest (Modal). The configs, reconstructed from the training code, are in `local_dictation/configs/`. Data is on https://huggingface.co/datasets/hemlo231/halo-dictation-cleanup-data.
+- **Retraining without Modal:** in the Halo 1.3.0 image on one GPU, `cd local_dictation && python -m dictation.retrain_local --work /tmp/dictation-retrain` (about 5 minutes), then `python -m dictation.run_eval --set test2 --model /tmp/dictation-retrain/dpo-final --seed 1 --out /tmp/eval.jsonl`. It stages the published SFT cases and audited DPO pairs (hash-checked) and runs `halo launch sft`, then `halo launch dpo`.
+- **What a retrain gives:** two clean retrains (`results/retrain_check`) reproduced the training curves but not the exact weights, because the bf16 optimizer rounds stochastically. Retrained DPO scored 219 and 221 of 292 fully right on test 2 (published 227) and 346 and 366 of 412 on test 1 (published 367). In the retrain that also scored its own SFT, DPO beat it: test 2 211 to 221, test 1 corrections 161 to 183.
 
 ## What it builds on
 

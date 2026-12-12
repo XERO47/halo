@@ -1,0 +1,83 @@
+{
+  "what": "dictation.retrain_local run end to end in public.ecr.aws/whitecircle/halo:hopper-1.3.0 on 1x H100 (Modal), no token, no Modal volume, no local data; then dictation.run_eval seed 1 on the retrained models. Two independent retrains (run1 scored DPO only; run2 scored SFT and DPO).",
+  "published": {
+    "test2": {
+      "sft": {
+        "accepted": 212,
+        "fixed": 105,
+        "edited": 13
+      },
+      "dpo": {
+        "accepted": 227,
+        "fixed": 113,
+        "edited": 5
+      }
+    },
+    "test": {
+      "sft": {
+        "accepted": 349,
+        "fixed": 171,
+        "edited": 4
+      },
+      "dpo": {
+        "accepted": 367,
+        "fixed": 188,
+        "edited": 5
+      }
+    }
+  },
+  "runs": {
+    "run1": {
+      "dpo-retrained-test-s1": {
+        "accepted": 346,
+        "fixed": 172,
+        "edited": 11,
+        "critical": 38
+      },
+      "dpo-retrained-test2-s1": {
+        "accepted": 219,
+        "fixed": 104,
+        "edited": 4,
+        "critical": 52
+      }
+    },
+    "run2": {
+      "dpo-retrained-test-s1": {
+        "accepted": 366,
+        "fixed": 183,
+        "edited": 4,
+        "critical": 31
+      },
+      "dpo-retrained-test2-s1": {
+        "accepted": 221,
+        "fixed": 104,
+        "edited": 3,
+        "critical": 49
+      },
+      "sft-retrained-test-s1": {
+        "accepted": 345,
+        "fixed": 161,
+        "edited": 3,
+        "critical": 43
+      },
+      "sft-retrained-test2-s1": {
+        "accepted": 211,
+        "fixed": 98,
+        "edited": 7,
+        "critical": 62
+      }
+    }
+  },
+  "run2_mcnemar_dpo_vs_sft_corrections": {
+    "test2": {
+      "dpo_only": 8,
+      "sft_only": 2,
+      "p": 0.109
+    },
+    "test": {
+      "dpo_only": 24,
+      "sft_only": 2,
+      "p": 1.05e-05
+    }
+  }
+}

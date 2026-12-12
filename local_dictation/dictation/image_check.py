@@ -6,6 +6,8 @@ from the public Hub repos into an empty cache; with --source volume the SFT and 
 come from the training volume (a pre-publication check). All runs of a plan share one container:
 
   DICTATION_CHECKOUT=<dir> modal run dictation/image_check.py --out-dir <dir> --seeds 1,2,3
+
+With --retrain it runs dictation.retrain_local (SFT then DPO from the Hub data) and scores the retrained model.
 """
 
 from __future__ import annotations
@@ -72,10 +74,25 @@ def run_commands(runs: list[tuple[str, list[str]]]) -> dict[str, str]:
     return files
 
 
+def _retrain_plan(seeds: list[int], sets: list[str], smoke: bool) -> list[tuple[str, list[str]]]:
+    """dictation.retrain_local from the Hub data, then run_eval on the retrained SFT and DPO models."""
+    cmd = ["python", "-m", "dictation.retrain_local", "--work", "/tmp/retrain"] + (["--smoke"] if smoke else [])
+    runs = [("retrain", cmd)]
+    for seed in seeds:
+        for name in sets:
+            for model in ("sft", "dpo"):
+                runs.append((f"{model}-retrained-{name}-s{seed}", [
+                    "python", "-m", "dictation.run_eval", "--set", name, "--model", f"/tmp/retrain/{model}-final",
+                    "--seed", str(seed), "--out", f"/tmp/out/{model}-retrained-{name}-s{seed}.jsonl"]))
+    return runs
+
+
 @app.local_entrypoint()
 def main(out_dir: str, source: str = "hub", seeds: str = "1,2,3", sets: str = "test2,test",
-         models: str = "base,sft,dpo", limit: int = 0) -> None:
-    plan = _plan(source, [int(s) for s in seeds.split(",")], sets.split(","), models.split(","), limit)
+         models: str = "base,sft,dpo", limit: int = 0, retrain: bool = False, smoke: bool = False) -> None:
+    seed_list, set_list = [int(s) for s in seeds.split(",")], sets.split(",")
+    plan = (_retrain_plan(seed_list, set_list, smoke) if retrain
+            else _plan(source, seed_list, set_list, models.split(","), limit))
     files = run_commands.remote(plan)
     target = Path(out_dir)
     target.mkdir(parents=True, exist_ok=True)

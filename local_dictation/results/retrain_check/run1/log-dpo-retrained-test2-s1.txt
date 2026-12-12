@@ -1,0 +1,13 @@
+$ python -m dictation.run_eval --set test2 --model /tmp/retrain/dpo-final --seed 1 --out /tmp/out/dpo-retrained-test2-s1.jsonl
+exit 0
+{"out": "/tmp/out/dpo-retrained-test2-s1.jsonl", "set": "test2", "model": "/tmp/retrain/dpo-final", "model_id": "/tmp/retrain/dpo-final", "revision": null, "seed": 1, "cases": 292, "accepted": 219, "critical": 52, "corrections": {"total": 172, "fixed": 104, "kept_superseded_or_lost_fact": 51, "left_unedited": 33}, "accidental_edits": {"total": 105, "edited": 4, "critical": 1}, "fillers": {"total": 15, "cleaned": 14, "critical": 0}}
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3456.22it/s]
+[64/292]
+[128/292]
+[192/292]
+[256/292]
+[292/292]
