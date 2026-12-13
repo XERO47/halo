@@ -198,13 +198,13 @@ notes: >-
   trajectory (trajectories.tar.gz) is this Claude Code session from the move to Nemotron onward, redacted for
   keys, email, workspace and home paths; trufflehog reports 0 verified and 8 unverified hits, all base64
   screenshot fragments, a git blob hash or its own echoed output. Halo's
-  documented Nemotron family is Nemotron-H; this model trains through Halo's generic dense path. the judges should know
+  documented Nemotron family is Nemotron-H; this model trains through Halo's generic dense path.
 limitations: >-
   The test measures new writers and new digit strings inside the generator, not natural handwriting: digits are
   isolated glyphs and operators are drawn by code. Six layouts of two operands of one or two digits only. Errors
   concentrate on a few writers (six of 34 score 50-72%). A collection page and protocol for 100-200 natural
   expressions are included but were not run before the cutoff. Retraining does not reproduce weights bit for bit
-  (bf16 optimizer with stochastic rounding).     # free form: where it does not help, what it costs, what you did not test
+  (bf16 optimizer with stochastic rounding).
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
