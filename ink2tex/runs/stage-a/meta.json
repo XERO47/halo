@@ -1,0 +1,191 @@
+{
+  "train_sha256": "858ce10b8dc1afcd4d88be38d933e9e08c61bfdea2ec0ed3ec3345e909ced470",
+  "base_model": "nvidia/Nemotron-Mini-4B-Instruct",
+  "base_revision": "791833e92ebddb0bc2c1007f6d2b6764f886a2ae",
+  "stop_tokens": [
+    "</s>",
+    "<extra_id_1>"
+  ],
+  "masking": {
+    "returncode": 0,
+    "log_tail": "ls>.process_row skips a value of type dict it cannot fingerprint \u2014 changes to that value will NOT invalidate the cache. If it affects the map output, thread it through cache_key_extras.\n2026-12-13 07:19:37,226 INFO [map operation (tokenizing train)] Main (rank 0)...\n\ntokenizing train:   0%|          | 0/6 [00:00<?, ? examples/s][WARNING|logging.py:340] 2026-12-13 07:19:37,470 >> Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.\n\ntokenizing train: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 6/6 [00:00<00:00, 397.69 examples/s]\n2026-12-13 07:19:37,478 INFO [map operation (tokenizing train)] Main (rank 0) completed\n2026-12-13 07:19:37,478 INFO [filter operation (filtering train)] Main (rank 0)...\n\nfiltering train:   0%|          | 0/6 [00:00<?, ? examples/s]\nfiltering train: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 6/6 [00:00<00:00, 1575.72 examples/s]\n2026-12-13 07:19:37,483 INFO [filter operation (filtering train)] Main (rank 0) completed\n2026-12-13 07:19:37,484 INFO Filtered out 0/6 examples (0.0%) rejected during tokenization of 'train' (rows over max_length=1024)\n2026-12-13 07:19:37,487 WARNING Dataset-map cache fingerprint for _bake_labels.<locals>.<lambda> skips a value of type dict it cannot fingerprint \u2014 changes to that value will NOT invalidate the cache. If it affects the map output, thread it through cache_key_extras.\n2026-12-13 07:19:38,455 INFO [map operation (masking completions in train)] Main (rank 0)...\n\nmasking completions in train:   0%|          | 0/6 [00:00<?, ? examples/s]\nmasking completions in train: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 6/6 [00:00<00:00, 510.54 examples/s]\n2026-12-13 07:19:38,710 INFO [map operation (masking completions in train)] Main (rank 0) completed\n\nSaving the dataset (0/1 shards):   0%|          | 0/6 [00:00<?, ? examples/s]\nSaving the dataset (1/1 shards): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 6/6 [00:00<00:00, 1957.67 examples/s]\nSaving the dataset (1/1 shards): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 6/6 [00:00<00:00, 1890.60 examples/s]\n2026-12-13 07:19:38,824 INFO Saved metadata to /mnt/halo/ink2tex/mask_check/baked-1797146356.halo-staging/metadata.json\n2026-12-13 07:19:38,824 INFO ============================================================\n2026-12-13 07:19:38,824 INFO Preprocessing Complete\n2026-12-13 07:19:38,824 INFO ============================================================\n2026-12-13 07:19:38,825 INFO Train examples: 6\n2026-12-13 07:19:38,825 INFO Test examples: 0\n2026-12-13 07:19:38,825 INFO Num shards: 1\n2026-12-13 07:19:38,825 INFO Packed: False\n2026-12-13 07:19:38,825 INFO ============================================================\n2026-12-13 07:19:38,825 INFO Saved to /mnt/halo/ink2tex/mask_check/baked-1797146356\n2026-12-13 07:19:38,825 INFO Done!\n",
+    "columns": [
+      "input_ids",
+      "attention_mask",
+      "labels"
+    ],
+    "rows": [
+      {
+        "tokens": 315,
+        "tail": "3\n<extra_id_1>Assistant\n3\\times 2\n<extra_id_1>",
+        "trained_text": "<extra_id_1>Assistant\n3\\times 2\n<extra_id_1>",
+        "trained_tokens": [
+          "<extra_id_1>",
+          "Assistant",
+          "<0x0A>",
+          "3",
+          "\\",
+          "times",
+          "\u2581",
+          "2",
+          "<0x0A>",
+          "<extra_id_1>"
+        ]
+      },
+      {
+        "tokens": 395,
+        "tail": "<extra_id_1>Assistant\n44\\times 35\n<extra_id_1>",
+        "trained_text": "<extra_id_1>Assistant\n44\\times 35\n<extra_id_1>",
+        "trained_tokens": [
+          "<extra_id_1>",
+          "Assistant",
+          "<0x0A>",
+          "4",
+          "4",
+          "\\",
+          "times",
+          "\u2581",
+          "3",
+          "5",
+          "<0x0A>",
+          "<extra_id_1>"
+        ]
+      },
+      {
+        "tokens": 307,
+        "tail": ",42\n<extra_id_1>Assistant\n8+6\n<extra_id_1>",
+        "trained_text": "<extra_id_1>Assistant\n8+6\n<extra_id_1>",
+        "trained_tokens": [
+          "<extra_id_1>",
+          "Assistant",
+          "<0x0A>",
+          "8",
+          "+",
+          "6",
+          "<0x0A>",
+          "<extra_id_1>"
+        ]
+      },
+      {
+        "tokens": 363,
+        "tail": "22\n<extra_id_1>Assistant\n2218\n<extra_id_1>",
+        "trained_text": "<extra_id_1>Assistant\n2218\n<extra_id_1>",
+        "trained_tokens": [
+          "<extra_id_1>",
+          "Assistant",
+          "<0x0A>",
+          "2",
+          "2",
+          "1",
+          "8",
+          "<0x0A>",
+          "<extra_id_1>"
+        ]
+      },
+      {
+        "tokens": 324,
+        "tail": ",32\n<extra_id_1>Assistant\n5+8\n<extra_id_1>",
+        "trained_text": "<extra_id_1>Assistant\n5+8\n<extra_id_1>",
+        "trained_tokens": [
+          "<extra_id_1>",
+          "Assistant",
+          "<0x0A>",
+          "5",
+          "+",
+          "8",
+          "<0x0A>",
+          "<extra_id_1>"
+        ]
+      },
+      {
+        "tokens": 308,
+        "tail": ",20\n<extra_id_1>Assistant\n8+8\n<extra_id_1>",
+        "trained_text": "<extra_id_1>Assistant\n8+8\n<extra_id_1>",
+        "trained_tokens": [
+          "<extra_id_1>",
+          "Assistant",
+          "<0x0A>",
+          "8",
+          "+",
+          "8",
+          "<0x0A>",
+          "<extra_id_1>"
+        ]
+      }
+    ]
+  },
+  "base.validation_zeroshot.seconds": 33.5,
+  "base.validation_fewshot.seconds": 45.1,
+  "smoke": {
+    "output_dir": "/mnt/halo/checkpoints/smoke",
+    "checkpoints": [
+      "/mnt/halo/checkpoints/smoke/checkpoint-10"
+    ],
+    "seconds": 55.4,
+    "config": {
+      "conversation_field": "messages",
+      "assistant_message_template": "<extra_id_1>Assistant\n",
+      "eos_token": "<extra_id_1>",
+      "use_peft": true,
+      "lora_r": 64,
+      "lora_alpha": 128,
+      "lora_dropout": 0.05,
+      "lora_target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "up_proj",
+        "down_proj"
+      ],
+      "per_device_train_batch_size": 16,
+      "gradient_accumulation_steps": 2,
+      "learning_rate": 0.0001,
+      "lr_scheduler_type": "cosine",
+      "warmup_steps": 1,
+      "max_length": 1024,
+      "packing": false,
+      "bf16": true,
+      "seed": 42,
+      "eval_strategy": "no",
+      "save_only_model": true,
+      "logging_steps": 5,
+      "report_to": "none",
+      "max_steps": 10,
+      "save_strategy": "steps",
+      "save_steps": 1000000,
+      "save_total_limit": 1,
+      "model_name_or_path": "nvidia/Nemotron-Mini-4B-Instruct@791833e92ebddb0bc2c1007f6d2b6764f886a2ae",
+      "dataset": [
+        "/mnt/halo/ink2tex/data/train.jsonl"
+      ],
+      "planned_steps": 10
+    },
+    "log_history": [
+      {
+        "entropy": 2.190785039421971,
+        "epoch": 0.015873015873015872,
+        "grad_norm": 5.4375,
+        "learning_rate": 7.500000000000001e-05,
+        "loss": 6.235586547851563,
+        "mean_token_accuracy": 0.24662576687116564,
+        "num_attended_tokens_seen": 52753.0,
+        "num_unmasked_output_tokens_seen": 1630,
+        "parallelism/dp_size": 1,
+        "step": 5
+      },
+      {
+        "entropy": 1.402264197078752,
+        "epoch": 0.031746031746031744,
+        "grad_norm": 2.34375,
+        "learning_rate": 3.0153689607045845e-06,
+        "loss": 1.227121353149414,
+        "mean_token_accuracy": 0.6358024691358025,
+        "num_attended_tokens_seen": 105679.0,
+        "num_unmasked_output_tokens_seen": 3250,
+        "parallelism/dp_size": 1,
+        "step": 10
+      }
+    ]
+  }
+}

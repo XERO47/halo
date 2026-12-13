@@ -1,0 +1,43 @@
+{
+  "selected": {
+    "run": "sft-r64",
+    "checkpoint": "/mnt/halo/checkpoints/sft-r64/checkpoint-945",
+    "epoch": 3,
+    "rule": "highest normalized exact match on the validation split among the three epoch adapters",
+    "validation_exact": {
+      "checkpoint-315": 0.67,
+      "checkpoint-630": 0.91,
+      "checkpoint-945": 0.95
+    }
+  },
+  "prompt": {
+    "zeroshot": "dataset system prompt + user ink turn, no examples",
+    "system_sha256": "6a63026e2c6747acce0cff3f757415d35543ffcded412999a9ad172f426b91b9",
+    "fewshot_baseline": "bundle train-0000, six layouts in latex_eval.LAYOUTS order"
+  },
+  "decoding": {
+    "greedy": true,
+    "max_new_tokens": 32,
+    "stop_tokens": [
+      "</s>",
+      "<extra_id_1>"
+    ],
+    "dtype": "bfloat16",
+    "attn": "sdpa"
+  },
+  "scorer": "ink2tex/latex_eval.py: extract_answer then normalize_latex; primary metric normalized exact match",
+  "data_sha256": {
+    "train": "858ce10b8dc1afcd4d88be38d933e9e08c61bfdea2ec0ed3ec3345e909ced470",
+    "validation": "a5dc66989f5c9845ac179f7c36b6badee26f55fe156bf9cb3706a417b83a6bee",
+    "test": "a455229546adffe28b89b7a3181eb246f8b4abe6a8028655cac9deabb49160f9"
+  },
+  "code_sha256": {
+    "ink2tex/latex_eval.py": "c4d12ef75e3e6d6736a7f54c8d92e3d66e70846bcdcce19f2088c6148162d4d0",
+    "ink2tex/transcribe.py": "2832061755a1c9e57fd3ec636279d15c472e0eca348aaee3c9222bfe322f335c",
+    "ink2tex/base_model.py": "330c6616192f8e3ae0b792671dcc3ac4b6ebd9aeb410d963c9825df57e4c4319",
+    "ink2tex/pilot_data.py": "569bd05ef6d240bfe9150ee18d74f792048eb3af9bfdb53f5b9e03243716605e",
+    "ink2tex/evaluate.py": "7b51fdd37ae67dd8f1d6534155f79e3dd6c2e449eff42284cd72496a5b7fa98d",
+    "ink2tex/modal_app.py": "0a18e6f1eb40a693be6d1ba68093eb699c86562c1c76134690e3b8c8586f0b36"
+  },
+  "test_opened": false
+}

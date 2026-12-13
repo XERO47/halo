@@ -1,0 +1,39 @@
+# Ink2TeX: LoRA SFT of Nemotron-Mini-4B-Instruct on handwritten arithmetic, one H100.
+# Launch from a Halo 1.3.0 checkout or image: halo launch sft ink2tex/configs/sft.yaml -n 1
+# The run in the writeup is ink2tex/modal_app.py::stage_c, which passes these same keys through whitehalo; it loads the
+# base from a snapshot pinned at revision 791833e92ebddb0bc2c1007f6d2b6764f886a2ae (Halo 1.3.0 has no model_revision).
+# 10,080 rows / 32 per step = 315 steps per epoch, 945 in all; warmup_steps is ceil(0.03 * 945).
+
+model_name_or_path: nvidia/Nemotron-Mini-4B-Instruct
+
+dataset:
+- hemlo231/ink2tex-handwritten-arithmetic@train
+conversation_field: messages
+assistant_message_template: "<extra_id_1>Assistant\n"
+# The chat template closes no assistant turn; the next turn's <extra_id_1> does, so it is the turn terminator.
+eos_token: "<extra_id_1>"
+max_length: 1024
+packing: false
+
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_dropout: 0.05
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, up_proj, down_proj]
+
+per_device_train_batch_size: 16
+gradient_accumulation_steps: 2
+num_train_epochs: 3
+learning_rate: 1.0e-4
+lr_scheduler_type: cosine
+warmup_steps: 29
+bf16: true
+seed: 42
+
+output_dir: checkpoints/ink2tex-sft-r64
+eval_strategy: "no"
+save_strategy: epoch
+save_total_limit: 3
+save_only_model: true
+logging_steps: 5
+report_to: none

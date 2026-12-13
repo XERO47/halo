@@ -1,0 +1,2 @@
+# Launcher logs carry the Modal account URL; results live in the JSON files beside them.
+runs/*.log
