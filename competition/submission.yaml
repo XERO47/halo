@@ -177,7 +177,7 @@ final_review: false
 #   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
-trajectories: []
+trajectories: [trajectories.tar.gz]
 builds_on: ["https://doi.org/10.24432/C5FG8S", "https://doi.org/10.24432/C5MG6K", "https://huggingface.co/nvidia/Nemotron-Mini-4B-Instruct"]       # anyone else's published work you reused. You only get credit for what you add on top.
 writeup: "https://huggingface.co/spaces/hemlo231/ink2tex"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
@@ -194,7 +194,10 @@ notes: >-
   used the frozen generation and scoring code, checked by hash. Nemotron-Mini's chat template closes no assistant
   turn, so the recipe sets eos_token: <extra_id_1>; Halo's prepare_dataset.py in the 1.3.0 image confirmed the
   prompt is masked and each answer is trained up to that token. The adapter is a Derivative Model of
-  nvidia/Nemotron-Mini-4B-Instruct under the NVIDIA Community Model License, shipped with the licence. Halo's
+  nvidia/Nemotron-Mini-4B-Instruct under the NVIDIA Community Model License, shipped with the licence. The
+  trajectory (trajectories.tar.gz) is this Claude Code session from the move to Nemotron onward, redacted for
+  keys, email, workspace and home paths; trufflehog reports 0 verified and 8 unverified hits, all base64
+  screenshot fragments, a git blob hash or its own echoed output. Halo's
   documented Nemotron family is Nemotron-H; this model trains through Halo's generic dense path. the judges should know
 limitations: >-
   The test measures new writers and new digit strings inside the generator, not natural handwriting: digits are
