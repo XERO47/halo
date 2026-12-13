@@ -299,5 +299,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 </script>
+<script>
+// The Space shows this page in a frame; Hugging Face and GitHub refuse to load inside one, so external links open a new tab.
+document.querySelectorAll('a[href^="http"]').forEach((a) => {
+  if (new URL(a.href).host !== location.host) { a.target = "_blank"; a.rel = "noopener"; }
+});
+</script>
 </body>
 </html>
