@@ -39,5 +39,6 @@
     "ink2tex/evaluate.py": "7b51fdd37ae67dd8f1d6534155f79e3dd6c2e449eff42284cd72496a5b7fa98d",
     "ink2tex/modal_app.py": "0a18e6f1eb40a693be6d1ba68093eb699c86562c1c76134690e3b8c8586f0b36"
   },
-  "test_opened": false
+  "test_opened": true,
+  "test_note": "The test split was transcribed once with the frozen selection. A first attempt crashed before any test prediction was returned (the launcher shell rewrote the /mnt checkpoint path); the only code change before the rerun made the final stage keep each prediction file on the volume and check the adapter path. transcribe.py, latex_eval.py, base_model.py and pilot_data.py are unchanged from the hashes above."
 }

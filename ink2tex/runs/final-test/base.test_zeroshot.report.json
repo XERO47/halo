@@ -1,0 +1,190 @@
+{
+  "overall": {
+    "n": 600,
+    "exact": 0,
+    "raw_exact": 0,
+    "cer": 5.079511428386429,
+    "edit_distance": 24.43,
+    "digit_accuracy": 0,
+    "layout_accuracy": 0,
+    "well_formed": 0.4083333333333333
+  },
+  "exact_ci95_bundle_bootstrap": [
+    0.0,
+    0.0
+  ],
+  "full_bundle_accuracy": 0,
+  "bundles": 100,
+  "by_layout": {
+    "integer": {
+      "n": 100,
+      "exact": 0,
+      "raw_exact": 0,
+      "cer": 9.12,
+      "edit_distance": 25.61,
+      "digit_accuracy": 0,
+      "layout_accuracy": 0,
+      "well_formed": 0.37
+    },
+    "power": {
+      "n": 100,
+      "exact": 0,
+      "raw_exact": 0,
+      "cer": 3.5576666666666665,
+      "edit_distance": 20.53,
+      "digit_accuracy": 0,
+      "layout_accuracy": 0,
+      "well_formed": 0.34
+    },
+    "fraction": {
+      "n": 100,
+      "exact": 0,
+      "raw_exact": 0,
+      "cer": 2.260874125874126,
+      "edit_distance": 26.89,
+      "digit_accuracy": 0,
+      "layout_accuracy": 0,
+      "well_formed": 0.51
+    },
+    "minus": {
+      "n": 100,
+      "exact": 0,
+      "raw_exact": 0,
+      "cer": 6.781166666666667,
+      "edit_distance": 26.17,
+      "digit_accuracy": 0,
+      "layout_accuracy": 0,
+      "well_formed": 0.41
+    },
+    "plus": {
+      "n": 100,
+      "exact": 0,
+      "raw_exact": 0,
+      "cer": 6.0605,
+      "edit_distance": 23.24,
+      "digit_accuracy": 0,
+      "layout_accuracy": 0,
+      "well_formed": 0.39
+    },
+    "times": {
+      "n": 100,
+      "exact": 0,
+      "raw_exact": 0,
+      "cer": 2.696861111111111,
+      "edit_distance": 24.14,
+      "digit_accuracy": 0,
+      "layout_accuracy": 0,
+      "well_formed": 0.43
+    }
+  },
+  "by_source": {
+    "uji2": {
+      "n": 354,
+      "exact": 0,
+      "raw_exact": 0,
+      "cer": 5.047049058913466,
+      "edit_distance": 24.875706214689266,
+      "digit_accuracy": 0,
+      "layout_accuracy": 0,
+      "well_formed": 0.4209039548022599
+    },
+    "pendigits": {
+      "n": 246,
+      "exact": 0,
+      "raw_exact": 0,
+      "cer": 5.126225569823131,
+      "edit_distance": 23.788617886178862,
+      "digit_accuracy": 0,
+      "layout_accuracy": 0,
+      "well_formed": 0.3902439024390244
+    }
+  },
+  "by_digit_count": {
+    "2": {
+      "n": 192,
+      "exact": 0,
+      "raw_exact": 0,
+      "cer": 6.557082544191919,
+      "edit_distance": 25.088541666666668,
+      "digit_accuracy": 0,
+      "layout_accuracy": 0,
+      "well_formed": 0.4947916666666667
+    },
+    "3": {
+      "n": 234,
+      "exact": 0,
+      "raw_exact": 0,
+      "cer": 4.355887939221272,
+      "edit_distance": 22.22222222222222,
+      "digit_accuracy": 0,
+      "layout_accuracy": 0,
+      "well_formed": 0.32905982905982906
+    },
+    "4": {
+      "n": 174,
+      "exact": 0,
+      "raw_exact": 0,
+      "cer": 4.422236958443855,
+      "edit_distance": 26.67241379310345,
+      "digit_accuracy": 0,
+      "layout_accuracy": 0,
+      "well_formed": 0.41954022988505746
+    }
+  },
+  "by_writer": {
+    "pen_tes_1": 0,
+    "pen_tes_10": 0,
+    "pen_tes_11": 0,
+    "pen_tes_12": 0,
+    "pen_tes_13": 0,
+    "pen_tes_14": 0,
+    "pen_tes_2": 0,
+    "pen_tes_3": 0,
+    "pen_tes_4": 0,
+    "pen_tes_5": 0,
+    "pen_tes_6": 0,
+    "pen_tes_7": 0,
+    "pen_tes_8": 0,
+    "pen_tes_9": 0,
+    "uji2_tst_UJI_W12": 0,
+    "uji2_tst_UJI_W13": 0,
+    "uji2_tst_UJI_W14": 0,
+    "uji2_tst_UJI_W15": 0,
+    "uji2_tst_UJI_W16": 0,
+    "uji2_tst_UPV_W18": 0,
+    "uji2_tst_UPV_W21": 0,
+    "uji2_tst_UPV_W24": 0,
+    "uji2_tst_UPV_W27": 0,
+    "uji2_tst_UPV_W30": 0,
+    "uji2_tst_UPV_W33": 0,
+    "uji2_tst_UPV_W36": 0,
+    "uji2_tst_UPV_W39": 0,
+    "uji2_tst_UPV_W42": 0,
+    "uji2_tst_UPV_W45": 0,
+    "uji2_tst_UPV_W48": 0,
+    "uji2_tst_UPV_W51": 0,
+    "uji2_tst_UPV_W54": 0,
+    "uji2_tst_UPV_W57": 0,
+    "uji2_tst_UPV_W60": 0
+  },
+  "layout_confusion": {
+    "minus": {
+      "other": 100
+    },
+    "power": {
+      "other": 100
+    },
+    "integer": {
+      "other": 100
+    },
+    "plus": {
+      "other": 100
+    },
+    "fraction": {
+      "other": 100
+    },
+    "times": {
+      "other": 100
+    }
+  }
+}

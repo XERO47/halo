@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ink2TeX: handwritten arithmetic to LaTeX</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script src="ink_encode.js"></script>
@@ -37,6 +38,7 @@
   table { border-collapse: collapse; width: 100%; background: var(--card); font-size: 14px; }
   th, td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: middle; }
   th { font-weight: 600; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  #example-table .raw { max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   td.ok::before { content: "✓ "; color: #1f7a3a; font-weight: 700; }
   td.bad::before { content: "✗ "; color: #a63a24; font-weight: 700; }
   .note { font-size: 13px; color: var(--muted); max-width: 820px; }
@@ -83,7 +85,7 @@
     <p class="note">Validation ink from writers the model never saw in training. Each row of a bundle reuses the same
     handwritten digits in a different layout, so only the arrangement tells them apart. Click a row to load its ink into
     the pad.</p>
-    <table id="example-table"><thead><tr><th>Ink</th><th>Gold</th><th>Base model</th><th>Fine-tuned</th></tr></thead><tbody></tbody></table>
+    <table id="example-table"><thead><tr><th>Ink</th><th>Gold</th><th>Base model (zero-shot)</th><th>Fine-tuned</th></tr></thead><tbody></tbody></table>
   </section>
 
   <section id="collect" hidden>

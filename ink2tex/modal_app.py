@@ -309,10 +309,14 @@ def run_final_test(payload: bytes) -> dict:
     job = json.loads(payload)
     _prepare_scratch()
     base = _base_dir()
+    if not Path(job["checkpoint"], "adapter_config.json").exists():
+        raise FileNotFoundError(f"no adapter at {job['checkpoint']}")
     outputs = {
-        "base.test_zeroshot": _generate(base, None, job["test_zeroshot"]),
-        "base.test_fewshot": _generate(base, None, job["test_fewshot"], batch=16),
-        "sft.test": _generate(base, job["checkpoint"], job["test_zeroshot"]),
+        "base.test_zeroshot": _predictions("final-test", "base.test_zeroshot", base, None, job["test_zeroshot"]),
+        "base.test_fewshot": _predictions(
+            "final-test", "base.test_fewshot", base, None, job["test_fewshot"], batch=16
+        ),
+        "sft.test": _predictions("final-test", "sft.test", base, job["checkpoint"], job["test_zeroshot"]),
     }
     merged = ROOT / "ink2tex" / "merged" / Path(job["checkpoint"]).name
     from ink2tex.transcribe import load_model  # noqa: PLC0415

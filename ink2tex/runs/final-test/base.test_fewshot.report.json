@@ -1,0 +1,213 @@
+{
+  "overall": {
+    "n": 600,
+    "exact": 0,
+    "raw_exact": 0,
+    "cer": 2.0262637316387315,
+    "edit_distance": 10.066666666666666,
+    "digit_accuracy": 0,
+    "layout_accuracy": 0.08833333333333333,
+    "well_formed": 0.9916666666666667
+  },
+  "exact_ci95_bundle_bootstrap": [
+    0.0,
+    0.0
+  ],
+  "full_bundle_accuracy": 0,
+  "bundles": 100,
+  "by_layout": {
+    "integer": {
+      "n": 100,
+      "exact": 0,
+      "raw_exact": 0,
+      "cer": 3.546666666666667,
+      "edit_distance": 9.93,
+      "digit_accuracy": 0,
+      "layout_accuracy": 0.06,
+      "well_formed": 0.99
+    },
+    "power": {
+      "n": 100,
+      "exact": 0,
+      "raw_exact": 0,
+      "cer": 1.9537142857142857,
+      "edit_distance": 11.46,
+      "digit_accuracy": 0,
+      "layout_accuracy": 0.44,
+      "well_formed": 0.97
+    },
+    "fraction": {
+      "n": 100,
+      "exact": 0,
+      "raw_exact": 0,
+      "cer": 0.9705069930069931,
+      "edit_distance": 11.61,
+      "digit_accuracy": 0,
+      "layout_accuracy": 0,
+      "well_formed": 1
+    },
+    "minus": {
+      "n": 100,
+      "exact": 0,
+      "raw_exact": 0,
+      "cer": 2.2578333333333336,
+      "edit_distance": 8.79,
+      "digit_accuracy": 0,
+      "layout_accuracy": 0,
+      "well_formed": 1
+    },
+    "plus": {
+      "n": 100,
+      "exact": 0,
+      "raw_exact": 0,
+      "cer": 2.3805,
+      "edit_distance": 9.25,
+      "digit_accuracy": 0,
+      "layout_accuracy": 0,
+      "well_formed": 0.99
+    },
+    "times": {
+      "n": 100,
+      "exact": 0,
+      "raw_exact": 0,
+      "cer": 1.048361111111111,
+      "edit_distance": 9.36,
+      "digit_accuracy": 0,
+      "layout_accuracy": 0.03,
+      "well_formed": 1
+    }
+  },
+  "by_source": {
+    "uji2": {
+      "n": 354,
+      "exact": 0,
+      "raw_exact": 0,
+      "cer": 1.973963356166746,
+      "edit_distance": 10.064971751412429,
+      "digit_accuracy": 0,
+      "layout_accuracy": 0.09322033898305085,
+      "well_formed": 0.9943502824858758
+    },
+    "pendigits": {
+      "n": 246,
+      "exact": 0,
+      "raw_exact": 0,
+      "cer": 2.101525247561833,
+      "edit_distance": 10.06910569105691,
+      "digit_accuracy": 0,
+      "layout_accuracy": 0.08130081300813008,
+      "well_formed": 0.9878048780487805
+    }
+  },
+  "by_digit_count": {
+    "2": {
+      "n": 192,
+      "exact": 0,
+      "raw_exact": 0,
+      "cer": 2.501108743686869,
+      "edit_distance": 9.734375,
+      "digit_accuracy": 0,
+      "layout_accuracy": 0.06770833333333333,
+      "well_formed": 0.984375
+    },
+    "3": {
+      "n": 234,
+      "exact": 0,
+      "raw_exact": 0,
+      "cer": 1.7736229819563152,
+      "edit_distance": 9.350427350427351,
+      "digit_accuracy": 0,
+      "layout_accuracy": 0.11965811965811966,
+      "well_formed": 0.9914529914529915
+    },
+    "4": {
+      "n": 174,
+      "exact": 0,
+      "raw_exact": 0,
+      "cer": 1.8420550713654162,
+      "edit_distance": 11.39655172413793,
+      "digit_accuracy": 0,
+      "layout_accuracy": 0.06896551724137931,
+      "well_formed": 1
+    }
+  },
+  "by_writer": {
+    "pen_tes_1": 0,
+    "pen_tes_10": 0,
+    "pen_tes_11": 0,
+    "pen_tes_12": 0,
+    "pen_tes_13": 0,
+    "pen_tes_14": 0,
+    "pen_tes_2": 0,
+    "pen_tes_3": 0,
+    "pen_tes_4": 0,
+    "pen_tes_5": 0,
+    "pen_tes_6": 0,
+    "pen_tes_7": 0,
+    "pen_tes_8": 0,
+    "pen_tes_9": 0,
+    "uji2_tst_UJI_W12": 0,
+    "uji2_tst_UJI_W13": 0,
+    "uji2_tst_UJI_W14": 0,
+    "uji2_tst_UJI_W15": 0,
+    "uji2_tst_UJI_W16": 0,
+    "uji2_tst_UPV_W18": 0,
+    "uji2_tst_UPV_W21": 0,
+    "uji2_tst_UPV_W24": 0,
+    "uji2_tst_UPV_W27": 0,
+    "uji2_tst_UPV_W30": 0,
+    "uji2_tst_UPV_W33": 0,
+    "uji2_tst_UPV_W36": 0,
+    "uji2_tst_UPV_W39": 0,
+    "uji2_tst_UPV_W42": 0,
+    "uji2_tst_UPV_W45": 0,
+    "uji2_tst_UPV_W48": 0,
+    "uji2_tst_UPV_W51": 0,
+    "uji2_tst_UPV_W54": 0,
+    "uji2_tst_UPV_W57": 0,
+    "uji2_tst_UPV_W60": 0
+  },
+  "layout_confusion": {
+    "minus": {
+      "integer": 5,
+      "power": 74,
+      "other": 16,
+      "times": 4,
+      "fraction": 1
+    },
+    "power": {
+      "power": 44,
+      "other": 46,
+      "integer": 6,
+      "fraction": 3,
+      "times": 1
+    },
+    "integer": {
+      "other": 31,
+      "times": 4,
+      "power": 57,
+      "integer": 6,
+      "fraction": 2
+    },
+    "plus": {
+      "power": 73,
+      "other": 21,
+      "times": 4,
+      "fraction": 1,
+      "integer": 1
+    },
+    "fraction": {
+      "other": 31,
+      "power": 56,
+      "times": 6,
+      "integer": 7
+    },
+    "times": {
+      "power": 70,
+      "other": 22,
+      "times": 3,
+      "integer": 2,
+      "fraction": 3
+    }
+  }
+}
