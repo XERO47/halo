@@ -1,0 +1,190 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-U8Av5lpLsIS14TXCPHXVc7
+✓ Created objects.
+├── ✓ Uploaded D:\halo\halo-ink2tex\ink2tex\modal_app.py
+├── ✓ Uploaded PythonPackage:ink2tex
+├── ✓ Created Function run_stage_a.
+├── ✓ Created Function run_stage_c.
+├── ✓ Created Function run_final_test.
+├── ✓ Created Function run_eval_command.
+├── ✓ Created Function run_predict.
+└── ✓ Created Function run_continue.
+
+[1AFetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]
+[1AFetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 59.18it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 58.64it/s]
+
+[1ALoading weights:   0%|          | 0/324 [00:00<?, ?it/s]Loading weights: 100%|██████████| 324/324 [00:00<00:00, 17358.18it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+{
+  "model": "/__modal/volumes/vo-bBiJsxDIrZfuBqDhRXYFDW/hf/hub/models--nvidia--Nemotron-Mini-4B-Instruct/snapshots/791833e92ebddb0bc2c1007f6d2b6764f886a2ae",
+  "split": "test",
+  "prompt": "zeroshot",
+  "overall": {
+    "n": 600,
+    "exact": 0,
+    "raw_exact": 0,
+    "cer": 5.079511428386429,
+    "edit_distance": 24.43,
+    "digit_accuracy": 0,
+    "layout_accuracy": 0,
+    "well_formed": 0.4083333333333333
+  }
+}
+
+[1ALoading weights:   0%|          | 0/324 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 324/324 [00:00<00:00, 16167.64it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+{
+  "model": "/__modal/volumes/vo-bBiJsxDIrZfuBqDhRXYFDW/hf/hub/models--nvidia--Nemotron-Mini-4B-Instruct/snapshots/791833e92ebddb0bc2c1007f6d2b6764f886a2ae",
+  "split": "test",
+  "prompt": "zeroshot",
+  "overall": {
+    "n": 600,
+    "exact": 0.965,
+    "raw_exact": 0.965,
+    "cer": 0.008247312872312873,
+    "edit_distance": 0.041666666666666664,
+    "digit_accuracy": 0.9666666666666667,
+    "layout_accuracy": 0.9983333333333333,
+    "well_formed": 1
+  }
+}
+
+[1ALoading weights:   0%|          | 0/324 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 324/324 [00:00<00:00, 14927.99it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+{
+  "model": "/__modal/volumes/vo-bBiJsxDIrZfuBqDhRXYFDW/hf/hub/models--nvidia--Nemotron-Mini-4B-Instruct/snapshots/791833e92ebddb0bc2c1007f6d2b6764f886a2ae",
+  "split": "test",
+  "prompt": "zeroshot",
+  "overall": {
+    "n": 600,
+    "exact": 0,
+    "raw_exact": 0,
+    "cer": 5.079511428386429,
+    "edit_distance": 24.43,
+    "digit_accuracy": 0,
+    "layout_accuracy": 0,
+    "well_formed": 0.4083333333333333
+  }
+}
+
+[1ALoading weights:   0%|          | 0/324 [00:00<?, ?it/s]Loading weights: 100%|██████████| 324/324 [00:00<00:00, 15349.52it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+{
+  "model": "/__modal/volumes/vo-bBiJsxDIrZfuBqDhRXYFDW/hf/hub/models--nvidia--Nemotron-Mini-4B-Instruct/snapshots/791833e92ebddb0bc2c1007f6d2b6764f886a2ae",
+  "split": "test",
+  "prompt": "zeroshot",
+  "overall": {
+    "n": 600,
+    "exact": 0.965,
+    "raw_exact": 0.965,
+    "cer": 0.008247312872312873,
+    "edit_distance": 0.041666666666666664,
+    "digit_accuracy": 0.9666666666666667,
+    "layout_accuracy": 0.9983333333333333,
+    "well_formed": 1
+  }
+}
+
+[1ALoading weights:   0%|          | 0/324 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 324/324 [00:00<00:00, 18271.17it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+{
+  "model": "/__modal/volumes/vo-bBiJsxDIrZfuBqDhRXYFDW/hf/hub/models--nvidia--Nemotron-Mini-4B-Instruct/snapshots/791833e92ebddb0bc2c1007f6d2b6764f886a2ae",
+  "split": "test",
+  "prompt": "zeroshot",
+  "overall": {
+    "n": 600,
+    "exact": 0,
+    "raw_exact": 0,
+    "cer": 5.079511428386429,
+    "edit_distance": 24.43,
+    "digit_accuracy": 0,
+    "layout_accuracy": 0,
+    "well_formed": 0.4083333333333333
+  }
+}
+
+[1ALoading weights:   0%|          | 0/324 [00:00<?, ?it/s]Loading weights: 100%|██████████| 324/324 [00:00<00:00, 20563.11it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+{
+  "model": "/__modal/volumes/vo-bBiJsxDIrZfuBqDhRXYFDW/hf/hub/models--nvidia--Nemotron-Mini-4B-Instruct/snapshots/791833e92ebddb0bc2c1007f6d2b6764f886a2ae",
+  "split": "test",
+  "prompt": "zeroshot",
+  "overall": {
+    "n": 600,
+    "exact": 0.965,
+    "raw_exact": 0.965,
+    "cer": 0.008247312872312873,
+    "edit_distance": 0.041666666666666664,
+    "digit_accuracy": 0.9666666666666667,
+    "layout_accuracy": 0.9983333333333333,
+    "well_formed": 1
+  }
+}
+{
+  "base-s1": {
+    "n": 600,
+    "exact": 0,
+    "raw_exact": 0,
+    "cer": 5.079511428386429,
+    "edit_distance": 24.43,
+    "digit_accuracy": 0,
+    "layout_accuracy": 0,
+    "well_formed": 0.4083333333333333
+  },
+  "finetuned-s1": {
+    "n": 600,
+    "exact": 0.965,
+    "raw_exact": 0.965,
+    "cer": 0.008247312872312873,
+    "edit_distance": 0.041666666666666664,
+    "digit_accuracy": 0.9666666666666667,
+    "layout_accuracy": 0.9983333333333333,
+    "well_formed": 1
+  },
+  "base-s2": {
+    "n": 600,
+    "exact": 0,
+    "raw_exact": 0,
+    "cer": 5.079511428386429,
+    "edit_distance": 24.43,
+    "digit_accuracy": 0,
+    "layout_accuracy": 0,
+    "well_formed": 0.4083333333333333
+  },
+  "finetuned-s2": {
+    "n": 600,
+    "exact": 0.965,
+    "raw_exact": 0.965,
+    "cer": 0.008247312872312873,
+    "edit_distance": 0.041666666666666664,
+    "digit_accuracy": 0.9666666666666667,
+    "layout_accuracy": 0.9983333333333333,
+    "well_formed": 1
+  },
+  "base-s3": {
+    "n": 600,
+    "exact": 0,
+    "raw_exact": 0,
+    "cer": 5.079511428386429,
+    "edit_distance": 24.43,
+    "digit_accuracy": 0,
+    "layout_accuracy": 0,
+    "well_formed": 0.4083333333333333
+  },
+  "finetuned-s3": {
+    "n": 600,
+    "exact": 0.965,
+    "raw_exact": 0.965,
+    "cer": 0.008247312872312873,
+    "edit_distance": 0.041666666666666664,
+    "digit_accuracy": 0.9666666666666667,
+    "layout_accuracy": 0.9983333333333333,
+    "well_formed": 1
+  }
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-U8Av5lpLsIS14TXCPHXVc7

@@ -12,39 +12,35 @@
 
 ## What changed and why
 
-Ink2TeX teaches a text-only model to read handwriting. Nemotron-Mini-4B-Instruct gets pen trajectories as text, x,y
-points on a 64 × 64 grid with "/" for each pen lift, and answers in LaTeX. The data is the Ink2TeX pilot:
-- **Real:** every digit trajectory was handwritten by a person, from two CC BY 4.0 UCI datasets.
-- **Synthetic:** a generator composes them into six layouts (`23`, `2^{3}`, `\frac{2}{3}`, `2-3`, `2+3`,
-  `2\times 3`) and draws the operator strokes.
-- **Bundles:** each group of six reuses the same ink, so only the arrangement tells the layouts apart.
+Nemotron-Mini-4B-Instruct cannot see images. Ink2TeX hands it handwriting as text, the pen's x,y points on a 64 × 64
+grid with "/" at each pen lift, and asks for LaTeX: it must rebuild the digits and the layout (superscript, fraction
+bar, operator) from numbers alone. The base model scores 0%.
 
-Training is one Halo 1.3.0 LoRA SFT run: r 64, 3 epochs over 10,080 rows, 945 steps, 14 minutes on one H100 on
-Modal. Nemotron's chat template closes no assistant turn, so the run sets `eos_token: <extra_id_1>`, the token that
-opens the next turn. Halo's completion masking then trains each answer up to it, and generation stops there.
+- **Data:** real handwritten digit and symbol strokes from two CC BY 4.0 UCI datasets, composed by a generator into
+  layouts (`23`, `2^{3}`, `\frac{2}{3}`, `2-3`, `2+3`, `2\times 3`, and `2.3`, `2<3`, `2>3`, `2:3`, `23\%`,
+  `(2+3)`). The arrangements and some operator strokes are synthetic; the ink is human.
+- **Training:** Halo 1.3.0 LoRA SFT (r 64) on one H100 on Modal. The submitted model (v2) trains 2 epochs on the
+  dataset's `full` subset, 36,528 rows covering every eligible training digit; v1 used a 10,080-row pilot.
+- **Masking fix:** Nemotron's chat template closes no assistant turn, so the run sets `eos_token: <extra_id_1>`, the
+  token that opens the next turn. Halo then trains each answer up to it, and generation stops there.
 
-All code is in `ink2tex/`. The writeup and demo are at https://huggingface.co/spaces/hemlo231/ink2tex.
+All code is in `ink2tex/`. Writeup: https://huggingface.co/spaces/hemlo231/ink2tex. Live demo on Modal, linked there.
 
 ## Result
 
-Normalized LaTeX exact match, deterministic scorer with no LLM judge, greedy decoding with 32 new tokens. Each split
-has 600 rows in 100 bundles. Intervals resample bundles.
+Normalized LaTeX exact match on the pilot test file (600 rows, 34 unseen writers), deterministic scorer, no LLM
+judge, greedy decoding, 1× H100, seed 42, 3 eval repeats (identical): **base 0.0 → v2 0.965** (95% CI 0.933–0.988).
 
-| | Base, zero-shot | Base, 6-shot | Fine-tuned |
-|---|---:|---:|---:|
-| Test (34 official test writers, sealed) | 0.0% | 0.0% | 90.8% (86.0–95.0) |
-| Validation (7 held-out writers) | 0.0% | 0.0% | 95.0% (92.0–97.8) |
+| | Base, zero-shot | Base, 6-shot | v1 (pilot) | **v2 (submitted)** |
+|---|---:|---:|---:|---:|
+| Pilot test exact | 0.0 | 0.0 | 0.9083 | **0.965** |
+| Symbol test exact (420 rows, 20 unseen writers) | | | | **0.8929** |
 
-On test the fine-tuned model gets:
-- the layout right on 99.8% of rows;
-- all six layouts of a bundle right on 81.0%;
-- well-formed LaTeX on 100%.
-
-Its remaining errors are misread digits, concentrated on six writers who score between 50% and 72%. The base model
-writes unrelated LaTeX zero-shot. Given six worked examples, it copies their digits.
-
-Validation picked epoch 3 over epochs 1 and 2 (67.0% and 91.0%). The pick and the scorer were committed before the
-test split was opened (`ink2tex/runs/freeze.json`).
+- v2 beats v1 on the same rows by 0.0567 (paired 95% CI 0.025–0.0933).
+- v2 gets the layout right on 0.9983 of rows, the digits on 0.9667, and all six layouts of a group on 0.91; CER 0.0082.
+- By layout 0.96 to 0.98; UJI writers 0.952, PenDigits writers 0.9837.
+- Validation chose epoch 2 (0.98 against 0.9767). The choice was frozen (`ink2tex/runs/freeze-full.json`) before v2's
+  test files were scored once. The pilot test had been opened for v1 (`ink2tex/runs/freeze.json`); no v2 decision used it.
 
 ## How to reproduce
 
@@ -52,13 +48,12 @@ test split was opened (`ink2tex/runs/freeze.json`).
 python -m ink2tex.evaluate --split test --out /tmp/ink2tex/base && python -m ink2tex.evaluate --split test --adapter hemlo231/ink2tex-nemotron-mini-4b --out /tmp/ink2tex/finetuned
 ```
 
-- **What it needs:** one H100 in the Halo 1.3.0 image. It downloads the base model at its pinned revision, the
-  adapter and the dataset from the Hub.
-- **Training:** `ink2tex/configs/sft.yaml` (`halo launch sft ink2tex/configs/sft.yaml -n 1`). As run, that was
-  `python -m modal run ink2tex/modal_app.py::stage_c`.
-- **Measured rerun:** the command ran in the Halo 1.3.0 image with eval seeds 1, 2 and 3 on both models. Greedy
-  decoding gave identical results every time, 0.0% and 90.8%, in about 45 seconds per model
-  (`ink2tex/runs/eval-command/`).
+- **What it needs:** one H100 in the Halo 1.3.0 image, about 3 minutes. It downloads the base model at its pinned
+  revision, the adapter and the dataset from the Hub.
+- **Training:** `ink2tex/configs/sft-full.yaml` (`halo launch sft ink2tex/configs/sft-full.yaml -n 1`). As run, that was
+  `python -m modal run ink2tex/modal_app.py::stage_c_full`.
+- **Measured rerun:** the eval command ran in the Halo 1.3.0 image with seeds 1, 2 and 3 on both models; greedy decoding
+  gave 0.0 and 0.965 every time (`ink2tex/runs/eval-command-v2/`).
 - **Recorded outputs:** every prediction, per-row score and report is in `ink2tex/runs/`.
 
 ## What it builds on
@@ -67,11 +62,17 @@ python -m ink2tex.evaluate --split test --out /tmp/ink2tex/base && python -m ink
   [Pen-Based Recognition of Handwritten Digits](https://doi.org/10.24432/C5MG6K), UCI Machine Learning Repository,
   CC BY 4.0.
 - The base model, nvidia/Nemotron-Mini-4B-Instruct, under the NVIDIA Community Model License.
+- The live demo's experimental operator round, not part of any result, also learned from the
+  [HWRT database](https://doi.org/10.5281/zenodo.50022) (ODbL 1.0); its weights are not released.
 
 ## Limits
 
-- **Synthetic composition:** the test measures new writers and new digit strings within the generator. It does not
-  measure natural handwriting, where people join digits and write operators in their own way.
-- **Narrow scope:** six layouts of two operands, each one or two digits long.
+- **Synthetic composition:** the tests measure new writers and new digit strings within the generator, not natural
+  handwriting, where people join digits and write operators in their own way.
+- **Narrow scope:** two operands of one or two digits; symbol layouts come from UJI writers only.
 - **No natural-handwriting data yet:** a collection page and protocol are included
-  (`competition/COLLECTION_PROTOCOL.md`), but no natural handwriting was collected before the cutoff.
+  (`competition/COLLECTION_PROTOCOL.md`), but nothing was collected before the cutoff.
+
+## Acknowledgment
+
+- Rules read and accepted by: @XERO47, 2026-12-08

@@ -446,7 +446,7 @@ def run_eval_command(adapter: str, seeds: list[int]) -> dict:
 
 
 @app.local_entrypoint()
-def eval_check(data: str, adapter: str, seeds: str = "1,2,3") -> None:
+def eval_check(data: str, adapter: str, seeds: str = "1,2,3", out: str = "ink2tex/runs/eval-command") -> None:
     with volume.batch_upload(force=True) as upload:
         for split in ("train", "validation", "test"):
             for suffix in ("jsonl", "meta.jsonl"):
@@ -454,7 +454,7 @@ def eval_check(data: str, adapter: str, seeds: str = "1,2,3") -> None:
                     str(Path(data) / "pilot" / f"{split}.{suffix}"), f"/ink2tex/data/pilot/{split}.{suffix}"
                 )
     reports = run_eval_command.remote(adapter, [int(s) for s in seeds.split(",")])
-    directory = Path("ink2tex/runs/eval-command")
+    directory = Path(out)
     directory.mkdir(parents=True, exist_ok=True)
     (directory / "reports.json").write_text(json.dumps(reports, indent=2), encoding="utf-8")
     os.write(1, json.dumps({k: v["overall"] for k, v in reports.items()}, indent=2).encode() + b"\n")

@@ -1,0 +1,1187 @@
+{
+  "base-s1": {
+    "model": "/__modal/volumes/vo-bBiJsxDIrZfuBqDhRXYFDW/hf/hub/models--nvidia--Nemotron-Mini-4B-Instruct/snapshots/791833e92ebddb0bc2c1007f6d2b6764f886a2ae",
+    "revision": null,
+    "adapter": null,
+    "split": "test",
+    "prompt": "zeroshot",
+    "seed": 1,
+    "overall": {
+      "n": 600,
+      "exact": 0,
+      "raw_exact": 0,
+      "cer": 5.079511428386429,
+      "edit_distance": 24.43,
+      "digit_accuracy": 0,
+      "layout_accuracy": 0,
+      "well_formed": 0.4083333333333333
+    },
+    "exact_ci95_bundle_bootstrap": [
+      0.0,
+      0.0
+    ],
+    "full_bundle_accuracy": 0,
+    "bundles": 100,
+    "by_layout": {
+      "integer": {
+        "n": 100,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 9.12,
+        "edit_distance": 25.61,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.37
+      },
+      "power": {
+        "n": 100,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 3.5576666666666665,
+        "edit_distance": 20.53,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.34
+      },
+      "fraction": {
+        "n": 100,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 2.260874125874126,
+        "edit_distance": 26.89,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.51
+      },
+      "minus": {
+        "n": 100,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 6.781166666666667,
+        "edit_distance": 26.17,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.41
+      },
+      "plus": {
+        "n": 100,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 6.0605,
+        "edit_distance": 23.24,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.39
+      },
+      "times": {
+        "n": 100,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 2.696861111111111,
+        "edit_distance": 24.14,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.43
+      }
+    },
+    "by_source": {
+      "uji2": {
+        "n": 354,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 5.047049058913466,
+        "edit_distance": 24.875706214689266,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.4209039548022599
+      },
+      "pendigits": {
+        "n": 246,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 5.126225569823131,
+        "edit_distance": 23.788617886178862,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.3902439024390244
+      }
+    },
+    "by_digit_count": {
+      "2": {
+        "n": 192,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 6.557082544191919,
+        "edit_distance": 25.088541666666668,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.4947916666666667
+      },
+      "3": {
+        "n": 234,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 4.355887939221272,
+        "edit_distance": 22.22222222222222,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.32905982905982906
+      },
+      "4": {
+        "n": 174,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 4.422236958443855,
+        "edit_distance": 26.67241379310345,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.41954022988505746
+      }
+    },
+    "by_writer": {
+      "pen_tes_1": 0,
+      "pen_tes_10": 0,
+      "pen_tes_11": 0,
+      "pen_tes_12": 0,
+      "pen_tes_13": 0,
+      "pen_tes_14": 0,
+      "pen_tes_2": 0,
+      "pen_tes_3": 0,
+      "pen_tes_4": 0,
+      "pen_tes_5": 0,
+      "pen_tes_6": 0,
+      "pen_tes_7": 0,
+      "pen_tes_8": 0,
+      "pen_tes_9": 0,
+      "uji2_tst_UJI_W12": 0,
+      "uji2_tst_UJI_W13": 0,
+      "uji2_tst_UJI_W14": 0,
+      "uji2_tst_UJI_W15": 0,
+      "uji2_tst_UJI_W16": 0,
+      "uji2_tst_UPV_W18": 0,
+      "uji2_tst_UPV_W21": 0,
+      "uji2_tst_UPV_W24": 0,
+      "uji2_tst_UPV_W27": 0,
+      "uji2_tst_UPV_W30": 0,
+      "uji2_tst_UPV_W33": 0,
+      "uji2_tst_UPV_W36": 0,
+      "uji2_tst_UPV_W39": 0,
+      "uji2_tst_UPV_W42": 0,
+      "uji2_tst_UPV_W45": 0,
+      "uji2_tst_UPV_W48": 0,
+      "uji2_tst_UPV_W51": 0,
+      "uji2_tst_UPV_W54": 0,
+      "uji2_tst_UPV_W57": 0,
+      "uji2_tst_UPV_W60": 0
+    },
+    "layout_confusion": {
+      "minus": {
+        "other": 100
+      },
+      "power": {
+        "other": 100
+      },
+      "integer": {
+        "other": 100
+      },
+      "plus": {
+        "other": 100
+      },
+      "fraction": {
+        "other": 100
+      },
+      "times": {
+        "other": 100
+      }
+    },
+    "seconds": 60.6
+  },
+  "finetuned-s1": {
+    "model": "/__modal/volumes/vo-bBiJsxDIrZfuBqDhRXYFDW/hf/hub/models--nvidia--Nemotron-Mini-4B-Instruct/snapshots/791833e92ebddb0bc2c1007f6d2b6764f886a2ae",
+    "revision": null,
+    "adapter": "/mnt/halo/checkpoints/sft-full-r64/checkpoint-2284",
+    "split": "test",
+    "prompt": "zeroshot",
+    "seed": 1,
+    "overall": {
+      "n": 600,
+      "exact": 0.965,
+      "raw_exact": 0.965,
+      "cer": 0.008247312872312873,
+      "edit_distance": 0.041666666666666664,
+      "digit_accuracy": 0.9666666666666667,
+      "layout_accuracy": 0.9983333333333333,
+      "well_formed": 1
+    },
+    "exact_ci95_bundle_bootstrap": [
+      0.9333333333333333,
+      0.9883333333333333
+    ],
+    "full_bundle_accuracy": 0.91,
+    "bundles": 100,
+    "by_layout": {
+      "integer": {
+        "n": 100,
+        "exact": 0.98,
+        "raw_exact": 0.98,
+        "cer": 0.008333333333333333,
+        "edit_distance": 0.02,
+        "digit_accuracy": 0.98,
+        "layout_accuracy": 1,
+        "well_formed": 1
+      },
+      "power": {
+        "n": 100,
+        "exact": 0.96,
+        "raw_exact": 0.96,
+        "cer": 0.011,
+        "edit_distance": 0.06,
+        "digit_accuracy": 0.97,
+        "layout_accuracy": 0.99,
+        "well_formed": 1
+      },
+      "fraction": {
+        "n": 100,
+        "exact": 0.96,
+        "raw_exact": 0.96,
+        "cer": 0.003344988344988345,
+        "edit_distance": 0.04,
+        "digit_accuracy": 0.96,
+        "layout_accuracy": 1,
+        "well_formed": 1
+      },
+      "minus": {
+        "n": 100,
+        "exact": 0.97,
+        "raw_exact": 0.97,
+        "cer": 0.0095,
+        "edit_distance": 0.04,
+        "digit_accuracy": 0.97,
+        "layout_accuracy": 1,
+        "well_formed": 1
+      },
+      "plus": {
+        "n": 100,
+        "exact": 0.96,
+        "raw_exact": 0.96,
+        "cer": 0.012833333333333334,
+        "edit_distance": 0.05,
+        "digit_accuracy": 0.96,
+        "layout_accuracy": 1,
+        "well_formed": 1
+      },
+      "times": {
+        "n": 100,
+        "exact": 0.96,
+        "raw_exact": 0.96,
+        "cer": 0.004472222222222222,
+        "edit_distance": 0.04,
+        "digit_accuracy": 0.96,
+        "layout_accuracy": 1,
+        "well_formed": 1
+      }
+    },
+    "by_source": {
+      "uji2": {
+        "n": 354,
+        "exact": 0.9519774011299436,
+        "raw_exact": 0.9519774011299436,
+        "cer": 0.011718609388100914,
+        "edit_distance": 0.059322033898305086,
+        "digit_accuracy": 0.9548022598870056,
+        "layout_accuracy": 0.9971751412429378,
+        "well_formed": 1
+      },
+      "pendigits": {
+        "n": 246,
+        "exact": 0.983739837398374,
+        "raw_exact": 0.983739837398374,
+        "cer": 0.0032520325203252032,
+        "edit_distance": 0.016260162601626018,
+        "digit_accuracy": 0.983739837398374,
+        "layout_accuracy": 1,
+        "well_formed": 1
+      }
+    },
+    "by_digit_count": {
+      "2": {
+        "n": 192,
+        "exact": 0.9739583333333334,
+        "raw_exact": 0.9739583333333334,
+        "cer": 0.008589804292929293,
+        "edit_distance": 0.036458333333333336,
+        "digit_accuracy": 0.9791666666666666,
+        "layout_accuracy": 0.9947916666666666,
+        "well_formed": 1
+      },
+      "3": {
+        "n": 234,
+        "exact": 0.9487179487179487,
+        "raw_exact": 0.9487179487179487,
+        "cer": 0.011633428300094966,
+        "edit_distance": 0.05982905982905983,
+        "digit_accuracy": 0.9487179487179487,
+        "layout_accuracy": 1,
+        "well_formed": 1
+      },
+      "4": {
+        "n": 174,
+        "exact": 0.9770114942528736,
+        "raw_exact": 0.9770114942528736,
+        "cer": 0.0033156498673740055,
+        "edit_distance": 0.022988505747126436,
+        "digit_accuracy": 0.9770114942528736,
+        "layout_accuracy": 1,
+        "well_formed": 1
+      }
+    },
+    "by_writer": {
+      "pen_tes_1": 1,
+      "pen_tes_10": 1,
+      "pen_tes_11": 0.8888888888888888,
+      "pen_tes_12": 1,
+      "pen_tes_13": 1,
+      "pen_tes_14": 1,
+      "pen_tes_2": 1,
+      "pen_tes_3": 1,
+      "pen_tes_4": 0.9444444444444444,
+      "pen_tes_5": 1,
+      "pen_tes_6": 1,
+      "pen_tes_7": 0.9444444444444444,
+      "pen_tes_8": 1,
+      "pen_tes_9": 1,
+      "uji2_tst_UJI_W12": 0.7777777777777778,
+      "uji2_tst_UJI_W13": 0.5555555555555556,
+      "uji2_tst_UJI_W14": 1,
+      "uji2_tst_UJI_W15": 1,
+      "uji2_tst_UJI_W16": 0.9444444444444444,
+      "uji2_tst_UPV_W18": 0.9444444444444444,
+      "uji2_tst_UPV_W21": 1,
+      "uji2_tst_UPV_W24": 1,
+      "uji2_tst_UPV_W27": 1,
+      "uji2_tst_UPV_W30": 1,
+      "uji2_tst_UPV_W33": 1,
+      "uji2_tst_UPV_W36": 1,
+      "uji2_tst_UPV_W39": 1,
+      "uji2_tst_UPV_W42": 1,
+      "uji2_tst_UPV_W45": 1,
+      "uji2_tst_UPV_W48": 0.8333333333333334,
+      "uji2_tst_UPV_W51": 1,
+      "uji2_tst_UPV_W54": 1,
+      "uji2_tst_UPV_W57": 1,
+      "uji2_tst_UPV_W60": 1
+    },
+    "layout_confusion": {
+      "minus": {
+        "minus": 100
+      },
+      "power": {
+        "power": 99,
+        "integer": 1
+      },
+      "integer": {
+        "integer": 100
+      },
+      "plus": {
+        "plus": 100
+      },
+      "fraction": {
+        "fraction": 100
+      },
+      "times": {
+        "times": 100
+      }
+    },
+    "seconds": 47.0
+  },
+  "base-s2": {
+    "model": "/__modal/volumes/vo-bBiJsxDIrZfuBqDhRXYFDW/hf/hub/models--nvidia--Nemotron-Mini-4B-Instruct/snapshots/791833e92ebddb0bc2c1007f6d2b6764f886a2ae",
+    "revision": null,
+    "adapter": null,
+    "split": "test",
+    "prompt": "zeroshot",
+    "seed": 2,
+    "overall": {
+      "n": 600,
+      "exact": 0,
+      "raw_exact": 0,
+      "cer": 5.079511428386429,
+      "edit_distance": 24.43,
+      "digit_accuracy": 0,
+      "layout_accuracy": 0,
+      "well_formed": 0.4083333333333333
+    },
+    "exact_ci95_bundle_bootstrap": [
+      0.0,
+      0.0
+    ],
+    "full_bundle_accuracy": 0,
+    "bundles": 100,
+    "by_layout": {
+      "integer": {
+        "n": 100,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 9.12,
+        "edit_distance": 25.61,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.37
+      },
+      "power": {
+        "n": 100,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 3.5576666666666665,
+        "edit_distance": 20.53,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.34
+      },
+      "fraction": {
+        "n": 100,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 2.260874125874126,
+        "edit_distance": 26.89,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.51
+      },
+      "minus": {
+        "n": 100,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 6.781166666666667,
+        "edit_distance": 26.17,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.41
+      },
+      "plus": {
+        "n": 100,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 6.0605,
+        "edit_distance": 23.24,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.39
+      },
+      "times": {
+        "n": 100,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 2.696861111111111,
+        "edit_distance": 24.14,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.43
+      }
+    },
+    "by_source": {
+      "uji2": {
+        "n": 354,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 5.047049058913466,
+        "edit_distance": 24.875706214689266,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.4209039548022599
+      },
+      "pendigits": {
+        "n": 246,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 5.126225569823131,
+        "edit_distance": 23.788617886178862,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.3902439024390244
+      }
+    },
+    "by_digit_count": {
+      "2": {
+        "n": 192,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 6.557082544191919,
+        "edit_distance": 25.088541666666668,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.4947916666666667
+      },
+      "3": {
+        "n": 234,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 4.355887939221272,
+        "edit_distance": 22.22222222222222,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.32905982905982906
+      },
+      "4": {
+        "n": 174,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 4.422236958443855,
+        "edit_distance": 26.67241379310345,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.41954022988505746
+      }
+    },
+    "by_writer": {
+      "pen_tes_1": 0,
+      "pen_tes_10": 0,
+      "pen_tes_11": 0,
+      "pen_tes_12": 0,
+      "pen_tes_13": 0,
+      "pen_tes_14": 0,
+      "pen_tes_2": 0,
+      "pen_tes_3": 0,
+      "pen_tes_4": 0,
+      "pen_tes_5": 0,
+      "pen_tes_6": 0,
+      "pen_tes_7": 0,
+      "pen_tes_8": 0,
+      "pen_tes_9": 0,
+      "uji2_tst_UJI_W12": 0,
+      "uji2_tst_UJI_W13": 0,
+      "uji2_tst_UJI_W14": 0,
+      "uji2_tst_UJI_W15": 0,
+      "uji2_tst_UJI_W16": 0,
+      "uji2_tst_UPV_W18": 0,
+      "uji2_tst_UPV_W21": 0,
+      "uji2_tst_UPV_W24": 0,
+      "uji2_tst_UPV_W27": 0,
+      "uji2_tst_UPV_W30": 0,
+      "uji2_tst_UPV_W33": 0,
+      "uji2_tst_UPV_W36": 0,
+      "uji2_tst_UPV_W39": 0,
+      "uji2_tst_UPV_W42": 0,
+      "uji2_tst_UPV_W45": 0,
+      "uji2_tst_UPV_W48": 0,
+      "uji2_tst_UPV_W51": 0,
+      "uji2_tst_UPV_W54": 0,
+      "uji2_tst_UPV_W57": 0,
+      "uji2_tst_UPV_W60": 0
+    },
+    "layout_confusion": {
+      "minus": {
+        "other": 100
+      },
+      "power": {
+        "other": 100
+      },
+      "integer": {
+        "other": 100
+      },
+      "plus": {
+        "other": 100
+      },
+      "fraction": {
+        "other": 100
+      },
+      "times": {
+        "other": 100
+      }
+    },
+    "seconds": 50.6
+  },
+  "finetuned-s2": {
+    "model": "/__modal/volumes/vo-bBiJsxDIrZfuBqDhRXYFDW/hf/hub/models--nvidia--Nemotron-Mini-4B-Instruct/snapshots/791833e92ebddb0bc2c1007f6d2b6764f886a2ae",
+    "revision": null,
+    "adapter": "/mnt/halo/checkpoints/sft-full-r64/checkpoint-2284",
+    "split": "test",
+    "prompt": "zeroshot",
+    "seed": 2,
+    "overall": {
+      "n": 600,
+      "exact": 0.965,
+      "raw_exact": 0.965,
+      "cer": 0.008247312872312873,
+      "edit_distance": 0.041666666666666664,
+      "digit_accuracy": 0.9666666666666667,
+      "layout_accuracy": 0.9983333333333333,
+      "well_formed": 1
+    },
+    "exact_ci95_bundle_bootstrap": [
+      0.9333333333333333,
+      0.9883333333333333
+    ],
+    "full_bundle_accuracy": 0.91,
+    "bundles": 100,
+    "by_layout": {
+      "integer": {
+        "n": 100,
+        "exact": 0.98,
+        "raw_exact": 0.98,
+        "cer": 0.008333333333333333,
+        "edit_distance": 0.02,
+        "digit_accuracy": 0.98,
+        "layout_accuracy": 1,
+        "well_formed": 1
+      },
+      "power": {
+        "n": 100,
+        "exact": 0.96,
+        "raw_exact": 0.96,
+        "cer": 0.011,
+        "edit_distance": 0.06,
+        "digit_accuracy": 0.97,
+        "layout_accuracy": 0.99,
+        "well_formed": 1
+      },
+      "fraction": {
+        "n": 100,
+        "exact": 0.96,
+        "raw_exact": 0.96,
+        "cer": 0.003344988344988345,
+        "edit_distance": 0.04,
+        "digit_accuracy": 0.96,
+        "layout_accuracy": 1,
+        "well_formed": 1
+      },
+      "minus": {
+        "n": 100,
+        "exact": 0.97,
+        "raw_exact": 0.97,
+        "cer": 0.0095,
+        "edit_distance": 0.04,
+        "digit_accuracy": 0.97,
+        "layout_accuracy": 1,
+        "well_formed": 1
+      },
+      "plus": {
+        "n": 100,
+        "exact": 0.96,
+        "raw_exact": 0.96,
+        "cer": 0.012833333333333334,
+        "edit_distance": 0.05,
+        "digit_accuracy": 0.96,
+        "layout_accuracy": 1,
+        "well_formed": 1
+      },
+      "times": {
+        "n": 100,
+        "exact": 0.96,
+        "raw_exact": 0.96,
+        "cer": 0.004472222222222222,
+        "edit_distance": 0.04,
+        "digit_accuracy": 0.96,
+        "layout_accuracy": 1,
+        "well_formed": 1
+      }
+    },
+    "by_source": {
+      "uji2": {
+        "n": 354,
+        "exact": 0.9519774011299436,
+        "raw_exact": 0.9519774011299436,
+        "cer": 0.011718609388100914,
+        "edit_distance": 0.059322033898305086,
+        "digit_accuracy": 0.9548022598870056,
+        "layout_accuracy": 0.9971751412429378,
+        "well_formed": 1
+      },
+      "pendigits": {
+        "n": 246,
+        "exact": 0.983739837398374,
+        "raw_exact": 0.983739837398374,
+        "cer": 0.0032520325203252032,
+        "edit_distance": 0.016260162601626018,
+        "digit_accuracy": 0.983739837398374,
+        "layout_accuracy": 1,
+        "well_formed": 1
+      }
+    },
+    "by_digit_count": {
+      "2": {
+        "n": 192,
+        "exact": 0.9739583333333334,
+        "raw_exact": 0.9739583333333334,
+        "cer": 0.008589804292929293,
+        "edit_distance": 0.036458333333333336,
+        "digit_accuracy": 0.9791666666666666,
+        "layout_accuracy": 0.9947916666666666,
+        "well_formed": 1
+      },
+      "3": {
+        "n": 234,
+        "exact": 0.9487179487179487,
+        "raw_exact": 0.9487179487179487,
+        "cer": 0.011633428300094966,
+        "edit_distance": 0.05982905982905983,
+        "digit_accuracy": 0.9487179487179487,
+        "layout_accuracy": 1,
+        "well_formed": 1
+      },
+      "4": {
+        "n": 174,
+        "exact": 0.9770114942528736,
+        "raw_exact": 0.9770114942528736,
+        "cer": 0.0033156498673740055,
+        "edit_distance": 0.022988505747126436,
+        "digit_accuracy": 0.9770114942528736,
+        "layout_accuracy": 1,
+        "well_formed": 1
+      }
+    },
+    "by_writer": {
+      "pen_tes_1": 1,
+      "pen_tes_10": 1,
+      "pen_tes_11": 0.8888888888888888,
+      "pen_tes_12": 1,
+      "pen_tes_13": 1,
+      "pen_tes_14": 1,
+      "pen_tes_2": 1,
+      "pen_tes_3": 1,
+      "pen_tes_4": 0.9444444444444444,
+      "pen_tes_5": 1,
+      "pen_tes_6": 1,
+      "pen_tes_7": 0.9444444444444444,
+      "pen_tes_8": 1,
+      "pen_tes_9": 1,
+      "uji2_tst_UJI_W12": 0.7777777777777778,
+      "uji2_tst_UJI_W13": 0.5555555555555556,
+      "uji2_tst_UJI_W14": 1,
+      "uji2_tst_UJI_W15": 1,
+      "uji2_tst_UJI_W16": 0.9444444444444444,
+      "uji2_tst_UPV_W18": 0.9444444444444444,
+      "uji2_tst_UPV_W21": 1,
+      "uji2_tst_UPV_W24": 1,
+      "uji2_tst_UPV_W27": 1,
+      "uji2_tst_UPV_W30": 1,
+      "uji2_tst_UPV_W33": 1,
+      "uji2_tst_UPV_W36": 1,
+      "uji2_tst_UPV_W39": 1,
+      "uji2_tst_UPV_W42": 1,
+      "uji2_tst_UPV_W45": 1,
+      "uji2_tst_UPV_W48": 0.8333333333333334,
+      "uji2_tst_UPV_W51": 1,
+      "uji2_tst_UPV_W54": 1,
+      "uji2_tst_UPV_W57": 1,
+      "uji2_tst_UPV_W60": 1
+    },
+    "layout_confusion": {
+      "minus": {
+        "minus": 100
+      },
+      "power": {
+        "power": 99,
+        "integer": 1
+      },
+      "integer": {
+        "integer": 100
+      },
+      "plus": {
+        "plus": 100
+      },
+      "fraction": {
+        "fraction": 100
+      },
+      "times": {
+        "times": 100
+      }
+    },
+    "seconds": 49.4
+  },
+  "base-s3": {
+    "model": "/__modal/volumes/vo-bBiJsxDIrZfuBqDhRXYFDW/hf/hub/models--nvidia--Nemotron-Mini-4B-Instruct/snapshots/791833e92ebddb0bc2c1007f6d2b6764f886a2ae",
+    "revision": null,
+    "adapter": null,
+    "split": "test",
+    "prompt": "zeroshot",
+    "seed": 3,
+    "overall": {
+      "n": 600,
+      "exact": 0,
+      "raw_exact": 0,
+      "cer": 5.079511428386429,
+      "edit_distance": 24.43,
+      "digit_accuracy": 0,
+      "layout_accuracy": 0,
+      "well_formed": 0.4083333333333333
+    },
+    "exact_ci95_bundle_bootstrap": [
+      0.0,
+      0.0
+    ],
+    "full_bundle_accuracy": 0,
+    "bundles": 100,
+    "by_layout": {
+      "integer": {
+        "n": 100,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 9.12,
+        "edit_distance": 25.61,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.37
+      },
+      "power": {
+        "n": 100,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 3.5576666666666665,
+        "edit_distance": 20.53,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.34
+      },
+      "fraction": {
+        "n": 100,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 2.260874125874126,
+        "edit_distance": 26.89,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.51
+      },
+      "minus": {
+        "n": 100,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 6.781166666666667,
+        "edit_distance": 26.17,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.41
+      },
+      "plus": {
+        "n": 100,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 6.0605,
+        "edit_distance": 23.24,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.39
+      },
+      "times": {
+        "n": 100,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 2.696861111111111,
+        "edit_distance": 24.14,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.43
+      }
+    },
+    "by_source": {
+      "uji2": {
+        "n": 354,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 5.047049058913466,
+        "edit_distance": 24.875706214689266,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.4209039548022599
+      },
+      "pendigits": {
+        "n": 246,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 5.126225569823131,
+        "edit_distance": 23.788617886178862,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.3902439024390244
+      }
+    },
+    "by_digit_count": {
+      "2": {
+        "n": 192,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 6.557082544191919,
+        "edit_distance": 25.088541666666668,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.4947916666666667
+      },
+      "3": {
+        "n": 234,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 4.355887939221272,
+        "edit_distance": 22.22222222222222,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.32905982905982906
+      },
+      "4": {
+        "n": 174,
+        "exact": 0,
+        "raw_exact": 0,
+        "cer": 4.422236958443855,
+        "edit_distance": 26.67241379310345,
+        "digit_accuracy": 0,
+        "layout_accuracy": 0,
+        "well_formed": 0.41954022988505746
+      }
+    },
+    "by_writer": {
+      "pen_tes_1": 0,
+      "pen_tes_10": 0,
+      "pen_tes_11": 0,
+      "pen_tes_12": 0,
+      "pen_tes_13": 0,
+      "pen_tes_14": 0,
+      "pen_tes_2": 0,
+      "pen_tes_3": 0,
+      "pen_tes_4": 0,
+      "pen_tes_5": 0,
+      "pen_tes_6": 0,
+      "pen_tes_7": 0,
+      "pen_tes_8": 0,
+      "pen_tes_9": 0,
+      "uji2_tst_UJI_W12": 0,
+      "uji2_tst_UJI_W13": 0,
+      "uji2_tst_UJI_W14": 0,
+      "uji2_tst_UJI_W15": 0,
+      "uji2_tst_UJI_W16": 0,
+      "uji2_tst_UPV_W18": 0,
+      "uji2_tst_UPV_W21": 0,
+      "uji2_tst_UPV_W24": 0,
+      "uji2_tst_UPV_W27": 0,
+      "uji2_tst_UPV_W30": 0,
+      "uji2_tst_UPV_W33": 0,
+      "uji2_tst_UPV_W36": 0,
+      "uji2_tst_UPV_W39": 0,
+      "uji2_tst_UPV_W42": 0,
+      "uji2_tst_UPV_W45": 0,
+      "uji2_tst_UPV_W48": 0,
+      "uji2_tst_UPV_W51": 0,
+      "uji2_tst_UPV_W54": 0,
+      "uji2_tst_UPV_W57": 0,
+      "uji2_tst_UPV_W60": 0
+    },
+    "layout_confusion": {
+      "minus": {
+        "other": 100
+      },
+      "power": {
+        "other": 100
+      },
+      "integer": {
+        "other": 100
+      },
+      "plus": {
+        "other": 100
+      },
+      "fraction": {
+        "other": 100
+      },
+      "times": {
+        "other": 100
+      }
+    },
+    "seconds": 48.9
+  },
+  "finetuned-s3": {
+    "model": "/__modal/volumes/vo-bBiJsxDIrZfuBqDhRXYFDW/hf/hub/models--nvidia--Nemotron-Mini-4B-Instruct/snapshots/791833e92ebddb0bc2c1007f6d2b6764f886a2ae",
+    "revision": null,
+    "adapter": "/mnt/halo/checkpoints/sft-full-r64/checkpoint-2284",
+    "split": "test",
+    "prompt": "zeroshot",
+    "seed": 3,
+    "overall": {
+      "n": 600,
+      "exact": 0.965,
+      "raw_exact": 0.965,
+      "cer": 0.008247312872312873,
+      "edit_distance": 0.041666666666666664,
+      "digit_accuracy": 0.9666666666666667,
+      "layout_accuracy": 0.9983333333333333,
+      "well_formed": 1
+    },
+    "exact_ci95_bundle_bootstrap": [
+      0.9333333333333333,
+      0.9883333333333333
+    ],
+    "full_bundle_accuracy": 0.91,
+    "bundles": 100,
+    "by_layout": {
+      "integer": {
+        "n": 100,
+        "exact": 0.98,
+        "raw_exact": 0.98,
+        "cer": 0.008333333333333333,
+        "edit_distance": 0.02,
+        "digit_accuracy": 0.98,
+        "layout_accuracy": 1,
+        "well_formed": 1
+      },
+      "power": {
+        "n": 100,
+        "exact": 0.96,
+        "raw_exact": 0.96,
+        "cer": 0.011,
+        "edit_distance": 0.06,
+        "digit_accuracy": 0.97,
+        "layout_accuracy": 0.99,
+        "well_formed": 1
+      },
+      "fraction": {
+        "n": 100,
+        "exact": 0.96,
+        "raw_exact": 0.96,
+        "cer": 0.003344988344988345,
+        "edit_distance": 0.04,
+        "digit_accuracy": 0.96,
+        "layout_accuracy": 1,
+        "well_formed": 1
+      },
+      "minus": {
+        "n": 100,
+        "exact": 0.97,
+        "raw_exact": 0.97,
+        "cer": 0.0095,
+        "edit_distance": 0.04,
+        "digit_accuracy": 0.97,
+        "layout_accuracy": 1,
+        "well_formed": 1
+      },
+      "plus": {
+        "n": 100,
+        "exact": 0.96,
+        "raw_exact": 0.96,
+        "cer": 0.012833333333333334,
+        "edit_distance": 0.05,
+        "digit_accuracy": 0.96,
+        "layout_accuracy": 1,
+        "well_formed": 1
+      },
+      "times": {
+        "n": 100,
+        "exact": 0.96,
+        "raw_exact": 0.96,
+        "cer": 0.004472222222222222,
+        "edit_distance": 0.04,
+        "digit_accuracy": 0.96,
+        "layout_accuracy": 1,
+        "well_formed": 1
+      }
+    },
+    "by_source": {
+      "uji2": {
+        "n": 354,
+        "exact": 0.9519774011299436,
+        "raw_exact": 0.9519774011299436,
+        "cer": 0.011718609388100914,
+        "edit_distance": 0.059322033898305086,
+        "digit_accuracy": 0.9548022598870056,
+        "layout_accuracy": 0.9971751412429378,
+        "well_formed": 1
+      },
+      "pendigits": {
+        "n": 246,
+        "exact": 0.983739837398374,
+        "raw_exact": 0.983739837398374,
+        "cer": 0.0032520325203252032,
+        "edit_distance": 0.016260162601626018,
+        "digit_accuracy": 0.983739837398374,
+        "layout_accuracy": 1,
+        "well_formed": 1
+      }
+    },
+    "by_digit_count": {
+      "2": {
+        "n": 192,
+        "exact": 0.9739583333333334,
+        "raw_exact": 0.9739583333333334,
+        "cer": 0.008589804292929293,
+        "edit_distance": 0.036458333333333336,
+        "digit_accuracy": 0.9791666666666666,
+        "layout_accuracy": 0.9947916666666666,
+        "well_formed": 1
+      },
+      "3": {
+        "n": 234,
+        "exact": 0.9487179487179487,
+        "raw_exact": 0.9487179487179487,
+        "cer": 0.011633428300094966,
+        "edit_distance": 0.05982905982905983,
+        "digit_accuracy": 0.9487179487179487,
+        "layout_accuracy": 1,
+        "well_formed": 1
+      },
+      "4": {
+        "n": 174,
+        "exact": 0.9770114942528736,
+        "raw_exact": 0.9770114942528736,
+        "cer": 0.0033156498673740055,
+        "edit_distance": 0.022988505747126436,
+        "digit_accuracy": 0.9770114942528736,
+        "layout_accuracy": 1,
+        "well_formed": 1
+      }
+    },
+    "by_writer": {
+      "pen_tes_1": 1,
+      "pen_tes_10": 1,
+      "pen_tes_11": 0.8888888888888888,
+      "pen_tes_12": 1,
+      "pen_tes_13": 1,
+      "pen_tes_14": 1,
+      "pen_tes_2": 1,
+      "pen_tes_3": 1,
+      "pen_tes_4": 0.9444444444444444,
+      "pen_tes_5": 1,
+      "pen_tes_6": 1,
+      "pen_tes_7": 0.9444444444444444,
+      "pen_tes_8": 1,
+      "pen_tes_9": 1,
+      "uji2_tst_UJI_W12": 0.7777777777777778,
+      "uji2_tst_UJI_W13": 0.5555555555555556,
+      "uji2_tst_UJI_W14": 1,
+      "uji2_tst_UJI_W15": 1,
+      "uji2_tst_UJI_W16": 0.9444444444444444,
+      "uji2_tst_UPV_W18": 0.9444444444444444,
+      "uji2_tst_UPV_W21": 1,
+      "uji2_tst_UPV_W24": 1,
+      "uji2_tst_UPV_W27": 1,
+      "uji2_tst_UPV_W30": 1,
+      "uji2_tst_UPV_W33": 1,
+      "uji2_tst_UPV_W36": 1,
+      "uji2_tst_UPV_W39": 1,
+      "uji2_tst_UPV_W42": 1,
+      "uji2_tst_UPV_W45": 1,
+      "uji2_tst_UPV_W48": 0.8333333333333334,
+      "uji2_tst_UPV_W51": 1,
+      "uji2_tst_UPV_W54": 1,
+      "uji2_tst_UPV_W57": 1,
+      "uji2_tst_UPV_W60": 1
+    },
+    "layout_confusion": {
+      "minus": {
+        "minus": 100
+      },
+      "power": {
+        "power": 99,
+        "integer": 1
+      },
+      "integer": {
+        "integer": 100
+      },
+      "plus": {
+        "plus": 100
+      },
+      "fraction": {
+        "fraction": 100
+      },
+      "times": {
+        "times": 100
+      }
+    },
+    "seconds": 45.5
+  }
+}

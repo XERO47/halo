@@ -3,20 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ink2TeX: teaching a text-only Nemotron to read handwritten arithmetic</title>
+<title>Ink2TeX: teaching a text-only Nemotron to read handwriting</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <style>
-  :root { --ink: #1c2230; --muted: #5a6273; --line: #dcdfe5; --bg: #fdfdfc; --accent: #2456a6; }
+  :root { --ink: #1c2230; --muted: #5a6273; --line: #dcdfe5; --bg: #fdfdfc; --accent: #2456a6; --soft: #eef3fb; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.62 Georgia, "Iowan Old Style", "Times New Roman", serif; }
   article { max-width: 780px; margin: 0 auto; padding: 40px 22px 70px; }
   h1 { font-size: 30px; line-height: 1.25; margin: 0 0 10px; }
   h2 { font: 600 20px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 38px 0 10px; }
   h3 { font: 600 16px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 24px 0 6px; }
   .meta { font: 14px/1.5 system-ui, sans-serif; color: var(--muted); margin-bottom: 18px; }
-  .meta a, a { color: var(--accent); }
-  .abstract { border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; margin: 22px 0; }
+  a { color: var(--accent); }
+  .glance { background: var(--soft); border-radius: 10px; padding: 18px 22px; margin: 22px 0; }
+  .glance p { margin: 0 0 10px; }
+  .glance p:last-child { margin: 0; }
+  .big { display: flex; gap: 26px; flex-wrap: wrap; font: 14px/1.3 system-ui, sans-serif; color: var(--muted); margin: 14px 0 4px; }
+  .big b { display: block; font: 700 34px/1.1 system-ui, sans-serif; color: var(--ink); }
+  .big .arrow { font: 300 34px/1.1 system-ui, sans-serif; color: var(--muted); align-self: center; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 680px) { .two { grid-template-columns: 1fr; } }
+  .two ul { margin: 4px 0 0; }
   .cta { display: inline-block; font: 600 15px system-ui, sans-serif; background: var(--accent); color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 6px; margin: 4px 8px 4px 0; }
   .cta.alt { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
   table { border-collapse: collapse; width: 100%; font: 14.5px/1.45 system-ui, sans-serif; margin: 12px 0 6px; }
@@ -39,227 +47,253 @@
 </head>
 <body>
 <article>
-<h1>Ink2TeX: teaching a text-only Nemotron to read handwritten arithmetic</h1>
+<h1>Ink2TeX: teaching a text-only Nemotron to read handwriting</h1>
 <div class="meta">White Circle Halo Competition · track <code>ft-nemotron</code> · best-use track Modal ·
 Team lead: @XERO47 · December 2026</div>
 <p>
-<a class="cta" href="demo.html">Open the demo</a>
+<a class="cta" href="DEMO_URL">Draw something: live demo</a>
 <a class="cta alt" href="https://huggingface.co/hemlo231/ink2tex-nemotron-mini-4b">Adapter</a>
 <a class="cta alt" href="https://huggingface.co/datasets/hemlo231/ink2tex-handwritten-arithmetic">Dataset</a>
 <a class="cta alt" href="https://github.com/XERO47/halo/tree/ink2tex/ink2tex">Code</a>
 </p>
 
-<div class="abstract">
-<p><strong>Summary.</strong> A language model that only reads text can learn to read handwriting if the pen's path
-is written out as numbers. We give Nemotron-Mini-4B-Instruct the trajectory of a handwritten expression, as x,y
-points on a 64 × 64 grid with <code>/</code> at each pen lift, and ask for LaTeX. Out of the box it scores 0% exact,
-with or without six worked examples. One LoRA SFT run in Halo, 14 minutes on one H100, takes it to <strong>90.8%
-normalized exact match</strong> on a sealed test set of 34 writers it never saw (95% interval 86.0–95.0). It tells
-<span class="tex">23</span>, <span class="tex">2^{3}</span>, <span class="tex">\frac{2}{3}</span>,
-<span class="tex">2-3</span>, <span class="tex">2+3</span> and <span class="tex">2\times 3</span> apart on 99.8% of
-rows. The digits are real handwriting; the arrangements and operator strokes are synthetic.</p>
+<div class="glance">
+<p><strong>Nemotron-Mini-4B-Instruct cannot see images.</strong> We hand it handwriting as plain text, the pen's
+path as x,y numbers with <code>/</code> at each pen lift, and ask for LaTeX. It has to rebuild the digits and the
+layout, which number is a superscript and what sits over a fraction bar, from numbers alone.</p>
+<p>Out of the box it scores 0%. One LoRA fine-tune in Halo, on real handwritten digits and symbols arranged by a
+generator, takes it to 96.5% exact on writers it never saw.</p>
+<div class="big">
+  <div><b>0%</b>base model, zero-shot or 6-shot</div>
+  <div class="arrow">→</div>
+  <div><b>96.5%</b>after Halo SFT (CI 93.3–98.8)</div>
+  <div><b>89.3%</b>new symbol layouts</div>
+</div>
+</div>
+
+<div class="two">
+<div>
+<h3>Why it is hard</h3>
+<ul>
+<li><strong>No pixels.</strong> A 4B chat model must turn a list of coordinates into shapes in its head.</li>
+<li><strong>Layout is geometry.</strong> The same strokes mean <span class="tex">23</span>,
+<span class="tex">2^{3}</span> or <span class="tex">\frac{2}{3}</span> depending only on where they sit.</li>
+<li><strong>Every writer differs.</strong> Test writers are people the model never saw.</li>
+<li><strong>Answers must stop.</strong> Nemotron's chat template never closes an assistant turn (section 3).</li>
+</ul>
+</div>
+<div>
+<h3>What we did</h3>
+<ul>
+<li>Built a dataset from real pen traces in two UCI datasets: a generator composes isolated handwritten digits and symbols into expressions.</li>
+<li>Fine-tuned with Halo LoRA SFT on a Modal H100: first on a pilot subset (v1, 90.8%), then, same recipe, on
+every usable digit plus real symbol ink (v2, 96.5%).</li>
+<li>Kept each test file sealed until its model was frozen; scored deterministically, no LLM judge.</li>
+<li>Served it live on Modal: draw, and compare base and fine-tuned side by side.</li>
+</ul>
+</div>
 </div>
 
 <h2>1. The task</h2>
 <p>Handwritten maths is usually read from images. Pen input arrives as something else: an ordered list of points,
 with the pen lifting between strokes. That is already text-shaped, so a plain language model can read it with no
-vision encoder. The question is whether a small instruction-tuned model can learn to read it from a modest amount
-of data, and whether it learns the <em>arrangement</em> of the strokes (what is a superscript, what sits over a
-fraction bar) and not just the digits.</p>
-<p>The input looks like this (truncated), and the answer is <code>30\times 8</code>:</p>
+vision encoder. The question is whether a small instruction-tuned model can learn to read it, and whether it learns
+the <em>arrangement</em> of the strokes and not just the digits. The input looks like this (truncated); the answer
+is <code>30\times 8</code>:</p>
 <pre>0,24 4,22 10,23 10,24 12,25 12,27 8,30 5,30 ... / 26,21 24,21 22,25 21,33 26,39 ... / 36,25 47,36 / 36,36 47,25 / 55,32 57,32 ...</pre>
 
 <h2>2. Data</h2>
-<p><strong>What is real and what is synthetic.</strong> Every digit trajectory was written by a person: they come
-from UJI Pen Characters v2 and Pen-Based Recognition of Handwritten Digits (UCI, CC BY 4.0). A generator then
-composes two operands of one or two digits each into one of six layouts, draws the operator strokes and fraction
-bars, and normalizes the whole expression onto the 64 × 64 grid with the origin top left.</p>
+<p><strong>What is real and what is synthetic.</strong> Every digit and symbol stroke was written by a person: they
+come from UJI Pen Characters v2 and Pen-Based Recognition of Handwritten Digits (UCI, CC BY 4.0). A generator then
+composes two operands of one or two digits into a layout, draws the <code>−</code>, <code>+</code>, <code>×</code> and
+fraction-bar strokes, and normalizes the expression onto a 64 × 64 grid. No model generated any data.</p>
 <figure>
-<img src="samples.png" alt="Four bundles of handwritten expressions, each shown in six layouts">
-<figcaption>Figure 1. Training and validation bundles. Each row reuses the same handwritten digits in all six
-layouts (colours mark separate strokes), so only the arrangement distinguishes <code>7575</code> from
-<code>75^{75}</code> or <code>\frac{75}{75}</code>.</figcaption>
+<img src="samples.png" alt="Four groups of handwritten expressions, each shown in six layouts">
+<figcaption>Figure 1. Each row reuses one writer's digits in all six layouts (colours mark separate strokes), so only
+the arrangement distinguishes <code>7575</code> from <code>75^{75}</code> or <code>\frac{75}{75}</code>. A model
+that only recognized digits would score one in six.</figcaption>
 </figure>
-<p>Each <em>bundle</em> holds one writer's digits in all six layouts. That makes the dataset a controlled test of
-layout reading: a model that only recognized digits would score one in six.</p>
+<figure>
+<img src="symbols.png" alt="One validation group in the seven symbol layouts">
+<figcaption>Figure 2. The seven symbol layouts of v2, one validation group. The dot, <code>&lt;</code>,
+<code>&gt;</code>, colon, percent sign, parentheses and minus are the writer's own ink; only the plus is drawn by
+code.</figcaption>
+</figure>
 <table>
-<tr><th>Split</th><th class="n">Rows</th><th class="n">Writers</th><th class="n">Bundles</th><th>Writers drawn from</th></tr>
-<tr><td>Train</td><td class="n">10,080</td><td class="n">63</td><td class="n">1,680</td><td>official training writers</td></tr>
-<tr><td>Validation</td><td class="n">600</td><td class="n">7</td><td class="n">100</td><td>training partition, held out (4 UJI, 3 PenDigits)</td></tr>
-<tr><td>Test</td><td class="n">600</td><td class="n">34</td><td class="n">100</td><td>the datasets' official test writers</td></tr>
+<tr><th>Subset</th><th>Split</th><th class="n">Rows</th><th class="n">Writers</th><th>Contents</th></tr>
+<tr><td rowspan="3">pilot (v1)</td><td>Train</td><td class="n">10,080</td><td class="n">63</td><td>1,680 groups × 6 layouts; 2,569 distinct digits</td></tr>
+<tr><td>Validation</td><td class="n">600</td><td class="n">7</td><td>held-out training writers (4 UJI, 3 PenDigits)</td></tr>
+<tr><td>Test</td><td class="n">600</td><td class="n">34</td><td>the datasets' official test writers: <strong>the benchmark</strong></td></tr>
+<tr><td rowspan="3">full (v2)</td><td>Train</td><td class="n">36,528</td><td class="n">63</td><td>all 7,437 eligible training digits, about twice each, + 540 symbol groups</td></tr>
+<tr><td>Validation</td><td class="n">364</td><td class="n">4</td><td>symbol groups</td></tr>
+<tr><td>Test</td><td class="n">420</td><td class="n">20</td><td>symbol groups, official test writers</td></tr>
 </table>
-<p>Splits share no writer, glyph, digit string, encoded input or LaTeX target; <code>verify.py</code> checks every
-one of these and the coordinate bounds, and regenerating from the two source archives reproduced the released
-files byte for byte. Google's MathWriting was left out pending a separate licensing question.</p>
+<p class="caption">Table 1. Both subsets share one generator, the same writer partition and the same split of digit
+strings, so v2 trains on nothing from the pilot's validation or test writers, glyphs or targets and is scored on the
+pilot's own test file. <code>verify.py</code> checks the pilot splits field by field; <code>full.py</code> asserts
+unique inputs and split-exclusive targets as it writes. Both rebuild byte for byte from the UCI archives. Google's
+MathWriting was left out pending a separate licensing question.</p>
 
 <h2>3. Method</h2>
 <h3>Model and training</h3>
-<p>Base model: <code>nvidia/Nemotron-Mini-4B-Instruct</code> at revision <code>791833e9</code>, 4B parameters,
-4,096-token context. One Halo 1.3.0 SFT run with LoRA:</p>
-<ul>
-<li>rank 64, alpha 128, dropout 0.05, on the q, k, v, o, up and down projections;</li>
-<li>learning rate 1e-4, cosine schedule, 29 warmup steps (3%), 3 epochs, 32 rows per step (945 steps);</li>
-<li>bf16, seed 42, <code>max_length</code> 1024 (the longest row is 618 tokens), no packing;</li>
-<li>loss on the assistant turn only.</li>
-</ul>
-<p>The prompt is the dataset's system instruction plus the trajectory as the user turn. Nothing else, and no
-metadata, reaches the model.</p>
+<p>Base model: <code>nvidia/Nemotron-Mini-4B-Instruct</code> at revision <code>791833e9</code>. One Halo 1.3.0 SFT
+run with LoRA rank 64, alpha 128, dropout 0.05 on the q, k, v, o, up and down projections; learning rate 1e-4,
+cosine, 3% warmup; 32 rows per step; bf16; seed 42; loss on the assistant turn only. v1 ran 3 epochs on the pilot
+(945 steps, 14 minutes); v2 ran 2 epochs on the full subset (2,284 steps, 34 minutes), otherwise identical. The
+prompt is the dataset's system instruction plus the trajectory. Nothing else, and no metadata, reaches the model.</p>
 
 <h3>A detail that mattered: where an answer ends</h3>
-<p>Halo trains only the assistant's tokens, from the assistant marker to the turn's terminator. Nemotron-Mini's
-chat template writes no terminator after an assistant turn. A turn ends only where the next one opens with
-<code>&lt;extra_id_1&gt;</code>. With the tokenizer's <code>&lt;/s&gt;</code> as terminator, Halo's trainer refused
-the run because no span would ever close. That is the right call: the alternative is a model that never learns to
-stop. Setting <code>eos_token: &lt;extra_id_1&gt;</code> fixes it. We checked the result with Halo's own
-<code>prepare_dataset.py</code> in the 1.3.0 image: the prompt is fully masked and the trained span is
-<code>&lt;extra_id_1&gt;Assistant\n</code>, the answer, a newline and <code>&lt;extra_id_1&gt;</code>. That is the
-model's native turn boundary, and generation stops there.</p>
+<p>Halo trains only the assistant's tokens, up to the turn's terminator. Nemotron-Mini's chat template writes no
+terminator after an assistant turn; a turn ends only where the next opens with <code>&lt;extra_id_1&gt;</code>. With
+<code>&lt;/s&gt;</code> as terminator, Halo's trainer refused the run because no span would ever close. That is the
+right call: the alternative is a model that never learns to stop. Setting <code>eos_token: &lt;extra_id_1&gt;</code>
+fixes it; Halo's own <code>prepare_dataset.py</code> in the 1.3.0 image confirmed the prompt is masked and each
+answer is trained up to that token, which is where generation then stops.</p>
 
 <h3>Evaluation protocol</h3>
 <ul>
-<li><strong>Primary metric:</strong> normalized LaTeX exact match. The scorer takes the first line of the answer,
-removes whitespace and <code>$</code> delimiters, and rewrites equivalent spellings (<code>2^3</code> as
-<code>2^{3}</code>, <code>\dfrac</code> as <code>\frac</code>). It keeps <code>\times</code> and <code>\cdot</code>
-distinct, and every layout distinct. Raw exact match is reported beside it.</li>
-<li><strong>Also reported:</strong> character error rate, digit-sequence accuracy, layout accuracy, a well-formed
-LaTeX check, the share of bundles with all six right, and breakdowns by layout, source dataset, length and writer.</li>
-<li><strong>Uncertainty:</strong> 95% intervals from 2,000 bootstrap draws over whole bundles, since a bundle's six
-rows share ink.</li>
-<li><strong>No LLM judge</strong> anywhere. Decoding is greedy with 32 new tokens.</li>
-<li><strong>Sealed test:</strong> the checkpoint was chosen on validation. The choice, prompt, decoding settings and
-the hashes of the scorer and generation code were committed (<code>ink2tex/runs/freeze.json</code>) before the
-test split was sent to a GPU. The test was then scored once.</li>
+<li><strong>Metric:</strong> normalized LaTeX exact match. The scorer takes the first line, removes whitespace and
+<code>$</code>, and rewrites equivalent spellings (<code>2^3</code> as <code>2^{3}</code>). Every layout stays
+distinct. Raw exact match is identical for both fine-tuned models.</li>
+<li><strong>Uncertainty:</strong> 95% intervals from 2,000 bootstrap draws over whole groups, since a group's rows
+share ink; model comparisons use a paired bootstrap on the same rows.</li>
+<li><strong>No LLM judge.</strong> Greedy decoding, 32 new tokens.</li>
+<li><strong>Sealed tests.</strong> v1's checkpoint, prompt, decoding and code hashes were committed
+(<code>runs/freeze.json</code>) before the pilot test was opened. v2 was chosen on validation only and frozen
+(<code>runs/freeze-full.json</code>) before its test files were scored, once. The pilot test had been opened for v1
+before v2 existed; no v2 decision used it.</li>
 </ul>
-<p><strong>Baselines:</strong> the same base model with the same prompt (zero-shot), and with six worked examples,
-one training bundle in all six layouts, ahead of the question (6-shot).</p>
+<p><strong>Baselines:</strong> the same base model and prompt, zero-shot, and with six worked examples (one training
+group in all six layouts) ahead of the question.</p>
 
 <h2>4. Results</h2>
 <table>
-<tr><th>Model</th><th class="n">Test exact</th><th class="n">95% CI</th><th class="n">Layout right</th><th class="n">Bundles all right</th><th class="n">CER</th><th class="n">Well-formed</th></tr>
-<tr><td>Base, zero-shot</td><td class="n">0.0%</td><td class="n">0.0–0.0</td><td class="n">0.0%</td><td class="n">0%</td><td class="n">5.08</td><td class="n">40.8%</td></tr>
-<tr><td>Base, 6-shot</td><td class="n">0.0%</td><td class="n">0.0–0.0</td><td class="n">8.8%</td><td class="n">0%</td><td class="n">2.03</td><td class="n">99.2%</td></tr>
-<tr class="hl"><td>Halo LoRA SFT</td><td class="n">90.8%</td><td class="n">86.0–95.0</td><td class="n">99.8%</td><td class="n">81%</td><td class="n">0.028</td><td class="n">100%</td></tr>
+<tr><th>Model</th><th class="n">Pilot test exact</th><th class="n">95% CI</th><th class="n">Groups all right</th><th class="n">CER</th><th class="n">Symbol test exact</th></tr>
+<tr><td>Base, zero-shot</td><td class="n">0.0%</td><td class="n">0.0–0.0</td><td class="n">0%</td><td class="n">5.08</td><td class="n"></td></tr>
+<tr><td>Base, 6-shot</td><td class="n">0.0%</td><td class="n">0.0–0.0</td><td class="n">0%</td><td class="n">2.03</td><td class="n"></td></tr>
+<tr><td>v1: Halo SFT on the pilot</td><td class="n">90.8%</td><td class="n">86.0–95.0</td><td class="n">81%</td><td class="n">0.028</td><td class="n">7.6%</td></tr>
+<tr class="hl"><td>v2: Halo SFT on the full subset</td><td class="n">96.5%</td><td class="n">93.3–98.8</td><td class="n">91%</td><td class="n">0.008</td><td class="n">89.3%</td></tr>
 </table>
-<p class="caption">Table 1. Sealed test split, 600 rows in 100 bundles, 34 writers. Raw and normalized exact match
-are identical for the fine-tuned model: it always writes the canonical form. The paired bootstrap difference
-against the 6-shot base is +90.8 points (86.0–95.0).</p>
+<p class="caption">Table 2. Pilot test: 600 rows, 100 groups, 34 unseen writers. Symbol test: 420 rows, 60 groups,
+20 unseen UJI writers (CI 82.6–95.5). On the same pilot rows v2 beats v1 by +5.7 points (paired 95% CI +2.5 to
++9.3; no bootstrap draw favoured v1). v1 never saw a symbol layout.</p>
 
 <p>Zero-shot, the base model writes unrelated LaTeX (aligned equations, fractions of nothing) or echoes coordinate
-pairs. With six worked examples it adopts the output format, 99% well-formed, but copies the example's digits:
-<code>75^{75}</code> for almost any input. It never reads the ink.</p>
+pairs. With six worked examples it adopts the format but copies the examples' digits. It never reads the ink.</p>
 
 <table>
 <tr><th>Layout</th><th class="n">integer</th><th class="n">power</th><th class="n">fraction</th><th class="n">minus</th><th class="n">plus</th><th class="n">times</th></tr>
-<tr><td>Test</td><td class="n">90%</td><td class="n">90%</td><td class="n">89%</td><td class="n">93%</td><td class="n">90%</td><td class="n">93%</td></tr>
-<tr><td>Validation</td><td class="n">96%</td><td class="n">94%</td><td class="n">95%</td><td class="n">95%</td><td class="n">95%</td><td class="n">95%</td></tr>
+<tr><td>v1</td><td class="n">90%</td><td class="n">90%</td><td class="n">89%</td><td class="n">93%</td><td class="n">90%</td><td class="n">93%</td></tr>
+<tr class="hl"><td>v2</td><td class="n">98%</td><td class="n">96%</td><td class="n">96%</td><td class="n">97%</td><td class="n">96%</td><td class="n">96%</td></tr>
 </table>
-<p class="caption">Table 2. Exact match by layout, 100 rows each. Accuracy is flat across layouts: what remains
-is digit reading, not structure.</p>
-
-<h3>Checkpoint selection</h3>
 <table>
-<tr><th>Adapter</th><th class="n">Validation exact</th><th class="n">Bundles all right</th><th class="n">Train loss at end</th></tr>
-<tr><td>Epoch 1 (step 315)</td><td class="n">67.0%</td><td class="n">21%</td><td class="n">0.12</td></tr>
-<tr><td>Epoch 2 (step 630)</td><td class="n">91.0%</td><td class="n">76%</td><td class="n">0.014</td></tr>
-<tr class="hl"><td>Epoch 3 (step 945), selected</td><td class="n">95.0%</td><td class="n">86%</td><td class="n">0.001</td></tr>
+<tr><th>Symbol layout</th><th class="n">2.3</th><th class="n">2&lt;3</th><th class="n">2&gt;3</th><th class="n">2:3</th><th class="n">23%</th><th class="n">(2+3)</th><th class="n">2−3 ink</th></tr>
+<tr class="hl"><td>v2</td><td class="n">88%</td><td class="n">93%</td><td class="n">90%</td><td class="n">88%</td><td class="n">85%</td><td class="n">90%</td><td class="n">90%</td></tr>
 </table>
-<p class="caption">Table 3. Validation only. Epoch 3 beats epoch 2 by +4.0 points (paired bundle bootstrap
-+2.0 to +6.5). Validation to test drops 4 points: the 34 official test writers are a harder and more varied set
-than the 7 held-out validation writers.</p>
+<p class="caption">Table 3. Exact match by layout on the two test files (100 and 60 rows per layout). Accuracy is
+flat across layouts: what remains is reading digits, not structure.</p>
+
+<h3>Why v2: more of the same ink</h3>
+<p>v1 drew only 2,569 of the 22,632 traces, because the generator built a fixed number of groups. v2 changes only
+the data: every eligible training digit is used about twice (36,528 rows), and UJI's real symbol strokes add seven
+layouts. Writers are unchanged, so the gain comes from more variety per writer, not new people. Validation chose v2's
+second epoch (98.0% exact on the pilot validation file, against 95.0% for v1, and 100% on symbol validation).</p>
 
 <h3>Where it fails</h3>
-<p>Of the 55 test errors, 54 are misread digits with the layout right; one integer was read as a fraction. They are
-concentrated. 19 of the 34 writers are transcribed perfectly, and the errors fall in 19 of 100 bundles. Because a
-bundle's six rows share ink, one misread glyph usually fails several layouts at once. The commonest confusions are
-7→8 (11), 0→8 (6), 9→8, 7→4, 7→6 and 2→1 (5 each). By source, PenDigits writers score 93.9% and UJI writers 88.7%.
-Longer expressions are no harder: rows with two digits score 88.5%, with four 93.1%.</p>
+<p>v2 makes 21 errors on the pilot test, in 9 of 100 groups; 20 are misread digits with the layout right (one
+<code>9^{9}</code> read as <code>99</code>). The commonest confusions are 0→8 (6) and 7→2 (4). 26 of 34 writers are
+perfect. UJI writers score 95.2%, PenDigits writers 98.4%. On the symbol test 41 of 45 errors are again digits.</p>
 <figure>
-<svg class="strip" viewBox="0 0 760 160" width="100%" role="img" aria-label="Per-writer test accuracy for 34 writers">
-<title>Per-writer test accuracy, 34 writers, about 18 rows each</title>
+<svg class="strip" viewBox="0 0 760 160" width="100%" role="img" aria-label="Per-writer pilot test accuracy for 34 writers, v2">
+<title>Per-writer pilot test accuracy, v2, 34 writers, about 18 rows each</title>
 <line x1="40" y1="136" x2="740" y2="136"/>
 <g id="dots"></g>
 <text x="30" y="154">50%</text><text x="378" y="154">75%</text><text x="722" y="154">100%</text>
 </svg>
-<figcaption>Figure 2. Test exact match per writer, about 18 rows each; stacked dots share a value. Fifteen
-writers carry every error, and six of them, between 50% and 72%, carry most of them.</figcaption>
+<figcaption>Figure 3. v2's pilot test exact match per writer, about 18 rows each; stacked dots share a value. Eight
+writers carry every error; one, at 56%, carries the most.</figcaption>
 </figure>
 
 <h3>Rerunning the evaluation</h3>
-<p>The manifest's evaluation command (section 6) was rerun in the Halo 1.3.0 image on the base model and on the
-adapter with seeds 1, 2 and 3. Greedy decoding gives identical outputs for every seed: 0.0% and 90.8%, matching the
-frozen run exactly. Each model takes about one minute on an H100.</p>
+<p>The manifest's evaluation command was rerun in the Halo 1.3.0 image on the base model and on v2 with seeds 1, 2
+and 3. Greedy decoding gives identical outputs for every seed: 0.0% and 96.5%, matching the frozen run. Each model
+takes under a minute on an H100.</p>
 
-<h2>5. Demo and natural handwriting</h2>
-<p>The <a href="demo.html">demo</a> lets you draw an expression and shows the exact encoded trajectory the model
-reads, drawn back onto the 64 × 64 grid. Its encoder is a JavaScript port of the generator's, and it matches the
-Python on 799 of 800 test inputs. The odd one keeps a single point that sits on the simplification threshold,
-because JavaScript's <code>Math.hypot</code> is not correctly rounded. Recorded validation outputs of both models
-are shown side by side, rendered with KaTeX, with a copy button. Running the models live needs a GPU endpoint,
-which is off by default.</p>
-<p>The test above uses composed expressions. To measure natural handwriting, the demo's <em>Contribute</em> tab
-collects expressions written in one go, with consent, entirely in the browser. Nothing is uploaded until a
-contributor exports and sends the file. The protocol (<code>competition/COLLECTION_PROTOCOL.md</code>) asks for
-100–200 samples from 10–20 people. <strong>It had not been run by the deadline, so we make no claim about natural
-handwriting.</strong></p>
+<h2>5. Live demo</h2>
+<p>The <a href="DEMO_URL">demo</a> runs on Modal. Draw an
+expression and press Transcribe: it replays the exact trajectory the model reads on the 64 × 64 grid, then shows
+three answers side by side, the base model, v2 (the submitted model) and an experimental operator round. The GPU
+sleeps when idle, so the first request takes about a minute. The browser encoder is a JavaScript port of the
+generator's and matches it on 799 of 800 test inputs. A <a href="demo.html">copy of the page</a> lives in this Space.
+</p>
+<p><strong>Experimental operator round (not part of any scored result).</strong> A one-epoch continuation of v2 at
+half the learning rate on 1,860 rows: real handwritten <code>+ − × ∗ / ÷</code> strokes from the HWRT database
+(ODbL 1.0) composed with training digits, plus replay rows. It kept validation steady (98.2% pilot, 99.7% symbols),
+but its new marks have no test set, so it is shown in the demo for drawing tests only and its weights are not
+released.</p>
+<p>To measure natural handwriting, the demo's <em>Contribute</em> tab collects expressions written in one go, with
+consent, entirely in the browser (<code>competition/COLLECTION_PROTOCOL.md</code>). <strong>It had not been run by
+the deadline, so we make no claim about natural handwriting.</strong></p>
 
 <h2>6. Reproduce</h2>
 <pre>git clone -b ink2tex https://github.com/XERO47/halo &amp;&amp; cd halo
-# score base and fine-tuned on the test split (Halo 1.3.0 image, one GPU, ~1 min each)
+# score base and v2 on the pilot test (Halo 1.3.0 image, one GPU, about 1 min each)
 python -m ink2tex.evaluate --split test --out /tmp/ink2tex/base
 python -m ink2tex.evaluate --split test --adapter hemlo231/ink2tex-nemotron-mini-4b --out /tmp/ink2tex/finetuned
-# retrain (one H100, ~15 min)
-halo launch sft ink2tex/configs/sft.yaml -n 1
+# retrain v2 (one H100, about 35 min); v1 is ink2tex/configs/sft.yaml
+halo launch sft ink2tex/configs/sft-full.yaml -n 1
 # rebuild and check the data from the UCI archives
-python ink2tex/dataset/prepare.py &amp;&amp; python ink2tex/dataset/pilot.py &amp;&amp; python ink2tex/dataset/verify.py</pre>
-<p>As run, training and evaluation went through <code>ink2tex/modal_app.py</code>: Stage A for the baselines and
-the masking check, Stage C for SFT and per-epoch validation, then the one-time test. Every prediction, per-row score
-and report is committed under <code>ink2tex/runs/</code>. bf16 training with Halo's stochastic-rounding optimizer
-does not reproduce weights bit for bit, so a retrain should land near, not exactly on, these numbers.</p>
-<p><strong>Process notes.</strong> Two runs failed and are disclosed. The first smoke run hit the terminator refusal
-described in section 3. The first test run crashed before returning anything: the Windows shell rewrote the
-checkpoint path. No test output was seen. The rerun used the frozen generation and scoring code, verified by hash.</p>
+cd ink2tex/dataset &amp;&amp; python prepare.py &amp;&amp; python pilot.py &amp;&amp; python verify.py &amp;&amp; python full.py</pre>
+<p>As run, training and evaluation went through <code>ink2tex/modal_app.py</code> (<code>stage_c_full</code>, then
+<code>final_test_full</code>). Every prediction, per-row score and report is committed under
+<code>ink2tex/runs/</code>. v1 stays on the adapter repository's <code>v1-pilot</code> branch. bf16 training with
+Halo's stochastic-rounding optimizer does not reproduce weights bit for bit, so a retrain lands near, not exactly on,
+these numbers.</p>
+<p><strong>Process notes.</strong> Two v1 runs failed and are disclosed: the first smoke run hit the terminator
+refusal (section 3), and the first test run crashed before returning anything when the Windows shell rewrote the
+checkpoint path. No test output was seen; the rerun used the frozen code, verified by hash.</p>
 
 <h2>7. Limitations</h2>
 <ul>
-<li><strong>Synthetic composition.</strong> Digits are isolated glyphs placed by a generator, and operators are drawn
-by code. Real writers join digits, vary spacing and write operators their own way. The test measures new writers
-and digit strings within the generator.</li>
-<li><strong>Narrow scope.</strong> The model knows six layouts of two operands with one or two digits each. Longer
-expressions, nesting, letters and other symbols are untested and likely fail.</li>
-<li><strong>Writer variance.</strong> A few writers' glyphs (7s, 0s, 9s read as 8) account for most errors.</li>
+<li><strong>Synthetic composition.</strong> Glyphs were written in isolation and placed by a generator, and some
+operators are drawn by code. Real writers join digits, vary spacing and write operators their own way. The tests
+measure new writers and digit strings within the generator.</li>
+<li><strong>Narrow scope.</strong> Two operands of one or two digits in thirteen layouts. Longer expressions,
+nesting and letters are untested and likely fail. Symbol layouts come from UJI writers only.</li>
+<li><strong>Writer variance.</strong> A few writers' glyphs account for most errors.</li>
 <li><strong>No natural-handwriting result yet</strong> (section 5).</li>
 </ul>
 
 <h2>8. Platforms used</h2>
-<p><strong>Modal</strong> ran all GPU work: seven app runs, each a single H100 container, about 37 minutes in total
-(about 0.6 H100-hours). The training run itself took 14 minutes. The runs were: the masking check and baselines
-(twice, the first ending in the terminator refusal), the SFT run with per-epoch validation, the one-time test (twice,
-the first crashing before output), and the rerun of the evaluation command. Each container used the public
-<code>halo:hopper-1.3.0</code> image and a Modal volume for checkpoints. Hugging Face hosts the dataset, adapter and
-this page.</p>
+<p><strong>Modal</strong> ran all GPU work. Training and evaluation: eleven app runs, each a single H100 container
+in the public <code>halo:hopper-1.3.0</code> image with a Modal volume for checkpoints, about 87 minutes in total
+(about 1.5 H100-hours). The two training runs took 14 and 34 minutes; the rest were the masking check and baselines,
+per-epoch validation, the one-time tests, the operator round and reruns of the evaluation command. The live demo is a
+Modal web endpoint on one L4 that scales to zero after five idle minutes, holding the base model once with the
+adapters switched per request. <strong>Hugging Face</strong> hosts the dataset, adapter and this page.</p>
 
 <h2>9. Third-party materials and licences</h2>
 <ul>
 <li>Prat, F., Castro, M., Llorens, D., Marzal, A., &amp; Vilar, J. (2008). <a href="https://doi.org/10.24432/C5FG8S">UJI Pen Characters (Version 2)</a>. UCI Machine Learning Repository. CC BY 4.0.</li>
 <li>Alpaydin, E., &amp; Alimoglu, F. (1996). <a href="https://doi.org/10.24432/C5MG6K">Pen-Based Recognition of Handwritten Digits</a>. UCI Machine Learning Repository. CC BY 4.0.</li>
+<li>Thoma, M. (2015). <a href="https://doi.org/10.5281/zenodo.50022">HWRT database of handwritten symbols</a>, including Detexify data (Kirsch). ODbL 1.0. Used only by the experimental operator round in the demo.</li>
 <li>nvidia/Nemotron-Mini-4B-Instruct, NVIDIA Community Model License. The adapter is a Derivative Model, distributed
 with a copy of that licence and a notice of modification.</li>
 <li><a href="https://github.com/whitecircle/halo">Halo</a> 1.3.0 for training; KaTeX for rendering.</li>
 </ul>
-<p>The project was built with Claude Code (Claude Opus 5.5) as coding agent. Its session trajectory is part of the
-submission.</p>
+<p>Built with Claude Code (Claude Opus 5.5) as coding agent. Its session trajectory is part of the submission.</p>
 </article>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".tex").forEach((el) => katex.render(el.textContent, el, { throwOnError: false }));
-  const values = [0.5, 0.611, 0.667, 0.667, 0.722, 0.722, 0.833, 0.833, 0.889, 0.889, 0.889, 0.889, 0.944, 0.944, 0.944,
-    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
+  const values = [0.556, 0.778, 0.833, 0.889, 0.944, 0.944, 0.944, 0.944,
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
   const g = document.getElementById("dots"), seen = {};
   for (const v of values) {
     const k = v.toFixed(3); seen[k] = (seen[k] || 0) + 1;
     const x = 40 + (v - 0.5) / 0.5 * 700;
     const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-    c.setAttribute("cx", x); c.setAttribute("cy", 136 - seen[k] * 6.5); c.setAttribute("r", 4);
+    c.setAttribute("cx", x); c.setAttribute("cy", 136 - seen[k] * 4.2); c.setAttribute("r", 3.6);
     const t = document.createElementNS("http://www.w3.org/2000/svg", "title"); t.textContent = `${(v * 100).toFixed(1)}%`;
     c.append(t); g.append(c);
   }

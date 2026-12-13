@@ -9,15 +9,28 @@ configs:
     path: pilot/validation.jsonl
   - split: test
     path: pilot/test.jsonl
+- config_name: full
+  data_files:
+  - split: train
+    path: full/train.jsonl
+  - split: validation
+    path: full/validation.jsonl
+  - split: test
+    path: full/test.jsonl
 ---
 
 # Ink2TeX | Composed handwritten arithmetic
 
-Prepared for the White Circle Halo Competition. This pilot tests transcription of pen paths into LaTeX. It contains **real handwritten digits in generated arrangements**. The only upstream datasets are the two UCI releases credited below.
+Prepared for the White Circle Halo Competition. It tests transcription of pen paths into LaTeX by a text-only model. It contains **real handwritten digits and symbols in generated arrangements**. The only upstream datasets are the two UCI releases credited below.
+
+Two subsets share one generator, one set of writer partitions and one split of digit strings:
+
+- **`default` (`pilot/`)**: the first release. Six layouts, 1,680 training groups. Its test file is the benchmark both models are scored on.
+- **`full` (`full/`)**: v2, which trained the submitted model. Train covers every eligible training digit about twice in the six layouts (36,528 rows) and adds seven layouts whose symbols are each UJI writer's own ink. Its validation and test files hold symbol groups only.
 
 ## Use
 
-Start with the three chat files under `pilot/`. Each JSONL line has a `messages` array with system instructions, a user prompt containing pen paths, and the assistant's gold LaTeX transcription. Use only the train file for supervised fine-tuning. For evaluation, supply the first two messages and compare the prediction against the third. The matching `.meta.jsonl` files link each row to its layout, group, source glyph IDs and writer. Exclude all metadata from the model input.
+Start with the three chat files under `pilot/` or `full/`. Each JSONL line has a `messages` array with system instructions, a user prompt containing pen paths, and the assistant's gold LaTeX transcription. Use only the train file for supervised fine-tuning. For evaluation, supply the first two messages and compare the prediction against the third. The matching `.meta.jsonl` files link each row to its layout, group, source glyph IDs and writer. Exclude all metadata from the model input.
 
 | Split | Rows | Writers | Groups of six | Distinct LaTeX strings |
 | --- | ---: | ---: | ---: | ---: |
@@ -25,7 +38,7 @@ Start with the three chat files under `pilot/`. Each JSONL line has a `messages`
 | Validation | 600 | 7 | 100 | 412 |
 | Test | 600 | 34 | 100 | 448 |
 
-Each group uses the same writer and the same sampled digits in six layouts. For operands 2 and 3, the targets would be `23`, `2^{3}`, `\\frac{2}{3}`, `2-3`, `2+3` and `2\\times 3`. Score exact expression matches and the share of groups with all six correct. For uncertainty estimates, resample writers or groups since each set of six shares the underlying ink.
+Each group uses the same writer and the same sampled digits in six layouts. For operands 2 and 3, the targets would be `23`, `2^{3}`, `\frac{2}{3}`, `2-3`, `2+3` and `2\times 3`. Score exact expression matches and the share of groups with all six correct. For uncertainty estimates, resample writers or groups since each set of six shares the underlying ink.
 
 ## For the White Circle Halo Competition
 
@@ -39,11 +52,21 @@ nvidia/Nemotron-Mini-4B-Instruct made with [Halo](https://github.com/whitecircle
 - Scorer: [`ink2tex/latex_eval.py`](https://github.com/XERO47/halo/tree/ink2tex/ink2tex) and the one-command evaluation `python -m ink2tex.evaluate`
 
 **What is real and what is synthetic.** Every digit trajectory was handwritten by a person and comes from the two UCI
-datasets below. The six layouts, the spacing and sizes, and every operator stroke (`-`, `+`, `	imes`, fraction bars)
+datasets below. The six layouts, the spacing and sizes, and every operator stroke (`-`, `+`, `\times`, fraction bars)
 were composed by `pilot.py`. No model generated any part of the data.
 
 The model was selected on the validation split only. The test split was scored once, after the model, prompt,
 decoding settings and scorer were frozen.
+
+## The full subset (v2)
+
+| Split | Rows | Writers | Groups | Contents |
+| --- | ---: | ---: | ---: | --- |
+| Train | 36,528 | 63 | 5,998 | 5,458 digit groups in the six layouts, 540 symbol groups |
+| Validation | 364 | 4 (UJI) | 52 | symbol groups only |
+| Test | 420 | 20 (UJI) | 60 | symbol groups only |
+
+`full.py` reuses `pilot.py`: the same eligible-digit filter, writer partitions and string partitions, reproduced draw for draw from the pilot's seed, so no full row shares a writer, a digit glyph or a target string with a pilot validation or test row. Train gives each training writer max(27, ceil(2 × eligible digits / 3)) groups and draws digits from per-digit decks, so all 7,437 eligible training digits are used. Symbol groups use seven layouts, for operands 2 and 3: `2.3`, `2<3`, `2>3`, `2:3`, `23\%`, `(2+3)` and `2-3` drawn with the writer's own minus. The symbols (`. < > : % ( ) -`) are that UJI writer's real strokes, scaled with the writer's median digit height and placed by code; only the plus inside the parentheses is drawn by code. PenDigits has no symbols, so symbol groups come from UJI writers only. The generator seed is 20261214.
 
 ## How the data was made
 
@@ -68,12 +91,13 @@ The supplied ZIPs were retrieved on 13 December 2026. Their SHA-256 digests iden
 
 ## Reproduction
 
-Run `python verify.py` to check the existing data. Run these commands from the unpacked directory for a complete offline rebuild using Python 3.11 or newer. The first step also uses GNU gzip to decode the original Unix .Z streams. With the included glyphs file you can start at the second step.
+Run `python verify.py` to check the existing pilot data, and `python full.py` to rebuild `full/` byte for byte (it asserts unique inputs and split-exclusive targets as it writes). Run these commands from the unpacked directory for a complete offline rebuild using Python 3.11 or newer. The first step also uses GNU gzip to decode the original Unix .Z streams. With the included glyphs file you can start at the second step.
 
 ```sh
 python prepare.py
 python pilot.py
 python verify.py
+python full.py
 ```
 
 Verification checks row counts, coordinate bounds, group membership, source labels, official test separation and cross-split intersections of exact source paths, writer keys, glyph IDs, encoded inputs, digit sequences and LaTeX strings. Similar-looking handwriting can still occur across different writers. File hashes for this release are in `SHA256SUMS`. Compression metadata can vary across Python or zlib versions.
