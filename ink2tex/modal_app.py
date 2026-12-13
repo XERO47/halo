@@ -28,7 +28,7 @@ app = modal.App("ink2tex-halo")
 volume = modal.Volume.from_name("ink2tex-runs", create_if_missing=True, version=2)
 
 # Same image definition as the dictation runs, so Modal reuses the cached layers.
-halo_image = (
+halo_base = (
     modal.Image.from_registry("public.ecr.aws/whitecircle/halo:hopper-1.3.0")
     .entrypoint([])
     .run_commands("pip install --upgrade 'typing_extensions>=4.14' 'aiohttp>=3.12' 'whitehalo==1.3.0'")
@@ -44,8 +44,8 @@ halo_image = (
             "HALO_IN_CONTAINER": "1",
         }
     )
-    .add_local_python_source("ink2tex")
 )
+halo_image = halo_base.add_local_python_source("ink2tex")
 
 LORA_TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "up_proj", "down_proj"]
 SFT_SETTINGS = {
