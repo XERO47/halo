@@ -393,3 +393,53 @@ def final_test(data: str, checkpoint: str) -> None:
         "test_fewshot": few_shot_items(items, train, train_meta),
     }
     _save("final-test", run_final_test.remote(json.dumps(payload).encode()), {})
+
+
+@app.function(image=halo_image, gpu="H100", volumes={"/mnt/halo": volume}, timeout=2 * 3600)
+def run_eval_command(adapter: str, seeds: list[int]) -> dict:
+    """The manifest's eval command, as written, on the base model and on ``adapter``, reading the data from the
+    volume."""
+    _prepare_scratch()
+    base = _base_dir()
+    reports = {}
+    runs = [
+        (f"{name}-s{seed}", [*extra, "--seed", str(seed)])
+        for seed in seeds
+        for name, extra in (("base", []), ("finetuned", ["--adapter", adapter]))
+    ]
+    for name, extra in runs:
+        out = ROOT / "ink2tex" / "eval-command" / name
+        command = [
+            "python",
+            "-m",
+            "ink2tex.evaluate",
+            "--split",
+            "test",
+            "--data",
+            str(DATA),
+            "--model",
+            base,
+            "--out",
+            str(out),
+            *extra,
+        ]
+        start = time.time()
+        subprocess.run(command, check=True, cwd="/root", env={**os.environ, "PYTHONPATH": "/root:/workspace"})
+        reports[name] = json.loads((out / "report.json").read_text())
+        reports[name]["seconds"] = round(time.time() - start, 1)
+    return reports
+
+
+@app.local_entrypoint()
+def eval_check(data: str, adapter: str, seeds: str = "1,2,3") -> None:
+    with volume.batch_upload(force=True) as upload:
+        for split in ("train", "validation", "test"):
+            for suffix in ("jsonl", "meta.jsonl"):
+                upload.put_file(
+                    str(Path(data) / "pilot" / f"{split}.{suffix}"), f"/ink2tex/data/pilot/{split}.{suffix}"
+                )
+    reports = run_eval_command.remote(adapter, [int(s) for s in seeds.split(",")])
+    directory = Path("ink2tex/runs/eval-command")
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / "reports.json").write_text(json.dumps(reports, indent=2), encoding="utf-8")
+    os.write(1, json.dumps({k: v["overall"] for k, v in reports.items()}, indent=2).encode() + b"\n")

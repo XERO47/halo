@@ -31,12 +31,12 @@ Each group uses the same writer and the same sampled digits in six layouts. For 
 
 This dataset was made for the White Circle Halo Competition (track `ft-nemotron`). It trains and evaluates
 [hemlo231/ink2tex-nemotron-mini-4b](https://huggingface.co/hemlo231/ink2tex-nemotron-mini-4b), a LoRA fine-tune of
-nvidia/Nemotron-Mini-4B-Instruct made with [Halo](https://github.com/whitecircle-ai/halo).
+nvidia/Nemotron-Mini-4B-Instruct made with [Halo](https://github.com/whitecircle/halo).
 
-- Writeup: WRITEUP_URL
-- Generator code: [`ink2tex/dataset/`](CODE_URL) (`prepare.py`, `pilot.py`, `verify.py`, byte-identical to this
+- Writeup: https://huggingface.co/spaces/hemlo231/ink2tex
+- Generator code: [`ink2tex/dataset/`](https://github.com/XERO47/halo/tree/ink2tex/ink2tex) (`prepare.py`, `pilot.py`, `verify.py`, byte-identical to this
   repository's copies; `SHA256SUMS` pins every file)
-- Scorer: [`ink2tex/latex_eval.py`](CODE_URL) and the one-command evaluation `python -m ink2tex.evaluate`
+- Scorer: [`ink2tex/latex_eval.py`](https://github.com/XERO47/halo/tree/ink2tex/ink2tex) and the one-command evaluation `python -m ink2tex.evaluate`
 
 **What is real and what is synthetic.** Every digit trajectory was handwritten by a person and comes from the two UCI
 datasets below. The six layouts, the spacing and sizes, and every operator stroke (`-`, `+`, `	imes`, fraction bars)
