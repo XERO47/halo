@@ -15,7 +15,21 @@ import modal
 
 from ink2tex.modal_app import halo_base, volume
 
-ADAPTER = "/mnt/halo/checkpoints/sft-r64/checkpoint-945"
+# v2 (all eligible digits plus UJI symbols), then the operators-kit continuation trained on v2 merged into the base.
+# LoRA deltas add, so both active on the original base equal the continuation on the merged v2 weights.
+ADAPTERS = {
+    "v2": "/mnt/halo/checkpoints/sft-full-r64/checkpoint-2284",
+    "ops": "/mnt/halo/checkpoints/ops-v2/checkpoint-59",
+}
+LEDE = (
+    '<p class="lede">A text-only language model reads pen trajectories and writes LaTeX. This live model is '
+    "Nemotron-Mini-4B-Instruct fine-tuned with LoRA in Halo on real handwritten digits and symbols: numbers, powers, "
+    "stacked fractions, <code>+ − × * / ÷</code>, decimals, <code>&lt; &gt; :</code>, percent and "
+    "parentheses with two operands of one or two digits. The arrangements are generated; the ink is human.</p>"
+)
+HWRT_CREDIT = (
+    " Operator strokes: HWRT database of handwritten symbols (Thoma, 2015; includes Detexify data), ODbL 1.0."
+)
 SPACE = Path(__file__).parent / "space"
 SYSTEM = (
     "Transcribe pen strokes as LaTeX. Coordinates are x,y on a 64 by 64 grid with origin at the top left. "
@@ -49,7 +63,10 @@ class Demo:
             allow_patterns=["config.json", "pytorch_model.bin", "tokenizer*", "special_tokens_map.json"],
         )
         model = AutoModelForCausalLM.from_pretrained(base, dtype=torch.bfloat16, attn_implementation="sdpa")
-        self.model = PeftModel.from_pretrained(model, ADAPTER).cuda().eval()
+        model = PeftModel.from_pretrained(model, ADAPTERS["v2"], adapter_name="v2")
+        model.load_adapter(ADAPTERS["ops"], adapter_name="ops")
+        model.base_model.set_adapter(list(ADAPTERS))
+        self.model = model.cuda().eval()
         self.tokenizer = load_tokenizer(base)
         self.lock = threading.Lock()
 
@@ -83,6 +100,11 @@ class Demo:
         page = page.replace('inferUrl: ""', 'inferUrl: "transcribe"').replace(
             '<a href="index.html">', '<a href="https://huggingface.co/spaces/hemlo231/ink2tex">'
         )
+        start = page.index('<p class="lede">')
+        page = page[:start] + LEDE + page[page.index("</p>", start) + 4 :]
+        page = page.replace('"Fine-tuned with Halo"', '"Fine-tuned with Halo (v2 + operators)"')
+        page = page.replace("<th>Fine-tuned</th>", "<th>Fine-tuned v1 (stored)</th>")
+        page = page.replace('<span id="links"></span>', HWRT_CREDIT + ' <span id="links"></span>')
 
         @api.get("/")
         def index() -> HTMLResponse:

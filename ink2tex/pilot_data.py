@@ -12,18 +12,20 @@ from ink2tex.latex_eval import LAYOUTS
 SPLITS = ("train", "validation", "test")
 
 
-def read_split(data_dir: str | Path, split: str) -> tuple[list[dict], list[dict]]:
-    """Rows (``id`` plus ``messages``) and their metadata, aligned by position."""
+def read_split(data_dir: str | Path, split: str, subset: str = "pilot") -> tuple[list[dict], list[dict]]:
+    """Rows (``id`` plus ``messages``) and their metadata, aligned by position. ``subset`` is the folder: ``pilot``,
+    or ``full`` for v2, whose ids carry a ``full-`` prefix so both can be predicted in one batch."""
     if split not in SPLITS:
         raise ValueError(f"unknown split {split!r}; expected one of {SPLITS}")
-    pilot = Path(data_dir) / "pilot"
+    pilot = Path(data_dir) / subset
+    prefix = "" if subset == "pilot" else f"{subset}-"
     rows, meta = [], []
     with (
         (pilot / f"{split}.jsonl").open(encoding="utf-8") as data,
         (pilot / f"{split}.meta.jsonl").open(encoding="utf-8") as info,
     ):
         for index, (line, ref) in enumerate(zip(data, info, strict=True)):
-            rows.append({"id": f"{split}-{index:05d}", "messages": json.loads(line)["messages"]})
+            rows.append({"id": f"{prefix}{split}-{index:05d}", "messages": json.loads(line)["messages"]})
             meta.append(json.loads(ref))
     return rows, meta
 

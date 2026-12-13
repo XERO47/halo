@@ -189,7 +189,10 @@ def evaluate(predictions: dict[str, str], examples: list[dict], meta: list[dict]
         "exact_ci95_bundle_bootstrap": bundle_bootstrap(rows),
         "full_bundle_accuracy": mean(all(v) for v in bundles.values()),
         "bundles": len(bundles),
-        "by_layout": {name: _summary([r for r in rows if r["layout"] == name]) for name in LAYOUTS},
+        "by_layout": {
+            name: _summary([r for r in rows if r["layout"] == name])
+            for name in [*LAYOUTS, *sorted({r["layout"] for r in rows} - set(LAYOUTS))]
+        },
         "by_source": {s: _summary([r for r in rows if r["source"] == s]) for s in ("uji2", "pendigits")},
         "by_digit_count": {n: _summary([r for r in rows if r["operand_digits"] == n]) for n in (2, 3, 4)},
         "by_writer": {

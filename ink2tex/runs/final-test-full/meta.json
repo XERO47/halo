@@ -1,0 +1,16 @@
+{
+  "runs": [
+    {
+      "name": "full.pilot_test",
+      "adapter": "/mnt/halo/checkpoints/sft-full-r64/checkpoint-2284"
+    },
+    {
+      "name": "full.full_test",
+      "adapter": "/mnt/halo/checkpoints/sft-full-r64/checkpoint-2284"
+    },
+    {
+      "name": "pilot.full_test",
+      "adapter": "/mnt/halo/checkpoints/sft-r64/checkpoint-945"
+    }
+  ]
+}

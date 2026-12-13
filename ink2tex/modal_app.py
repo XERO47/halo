@@ -188,11 +188,17 @@ def _final_model_dir(output_dir: Path) -> Path:
     return checkpoints[-1]
 
 
-def _sft(name: str, base: str, *, rows_file: str, total_rows: int, max_steps: int = 0) -> dict:
+def _sft(
+    name: str, base: str, *, rows_file: str, total_rows: int, max_steps: int = 0, epochs: int = 0, lr: float = 0
+) -> dict:
     """Halo LoRA SFT. A full run saves an adapter per epoch; a smoke run saves its last step only."""
     import whitehalo as wh  # noqa: PLC0415
 
-    s = SFT_SETTINGS
+    s = {
+        **SFT_SETTINGS,
+        "num_train_epochs": epochs or SFT_SETTINGS["num_train_epochs"],
+        "learning_rate": lr or SFT_SETTINGS["learning_rate"],
+    }
     global_batch = s["per_device_train_batch_size"] * s["gradient_accumulation_steps"]
     steps = max_steps or math.ceil(total_rows / global_batch) * s["num_train_epochs"]
     output_dir = ROOT / "checkpoints" / name
@@ -248,12 +254,27 @@ def _sft(name: str, base: str, *, rows_file: str, total_rows: int, max_steps: in
         "seconds": round(time.time() - start, 1),
         "config": {
             **extras,
-            "model_name_or_path": f"{BASE_MODEL}@{BASE_REVISION}",
+            "model_name_or_path": base if base.startswith(str(ROOT / "ink2tex")) else f"{BASE_MODEL}@{BASE_REVISION}",
             "dataset": [rows_file],
             "planned_steps": steps,
         },
         "log_history": state.get("log_history", []),
     }
+
+
+def _merge(base: str, adapter: str, merged: Path) -> Path:
+    """``adapter`` folded into ``base`` as a bf16 checkpoint with the base tokenizer; reused when already written."""
+    import torch  # noqa: PLC0415
+    from transformers import AutoTokenizer  # noqa: PLC0415
+
+    from ink2tex.transcribe import load_model  # noqa: PLC0415
+
+    if not (merged / "config.json").exists():
+        model = load_model(base, adapter).to(torch.bfloat16)
+        model.save_pretrained(merged, safe_serialization=True)
+        AutoTokenizer.from_pretrained(base).save_pretrained(merged)
+        volume.commit()
+    return merged
 
 
 @app.function(image=halo_image, gpu="H100", volumes={"/mnt/halo": volume}, timeout=3 * 3600)
@@ -291,7 +312,10 @@ def run_stage_c(payload: bytes) -> dict:
     job = json.loads(payload)
     _prepare_scratch()
     base = _base_dir()
-    meta = {"sft": _sft(job["name"], base, rows_file=str(DATA / "train.jsonl"), total_rows=job["train_rows"])}
+    rows_file = str(ROOT / "ink2tex" / job.get("data_key", "data") / "train.jsonl")
+    meta = {
+        "sft": _sft(job["name"], base, rows_file=rows_file, total_rows=job["train_rows"], epochs=job.get("epochs", 0))
+    }
     outputs = {}
     for checkpoint in meta["sft"]["checkpoints"]:
         name = f"{Path(checkpoint).name}.validation"
@@ -303,9 +327,6 @@ def run_stage_c(payload: bytes) -> dict:
 @app.function(image=halo_image, gpu="H100", volumes={"/mnt/halo": volume}, timeout=2 * 3600)
 def run_final_test(payload: bytes) -> dict:
     """Test predictions from the base model (both prompts) and the selected adapter, then its merged export."""
-    import torch  # noqa: PLC0415
-    from transformers import AutoTokenizer  # noqa: PLC0415
-
     job = json.loads(payload)
     _prepare_scratch()
     base = _base_dir()
@@ -318,22 +339,16 @@ def run_final_test(payload: bytes) -> dict:
         ),
         "sft.test": _predictions("final-test", "sft.test", base, job["checkpoint"], job["test_zeroshot"]),
     }
-    merged = ROOT / "ink2tex" / "merged" / Path(job["checkpoint"]).name
-    from ink2tex.transcribe import load_model  # noqa: PLC0415
-
-    model = load_model(base, job["checkpoint"]).to(torch.bfloat16)
-    model.save_pretrained(merged, safe_serialization=True)
-    AutoTokenizer.from_pretrained(base).save_pretrained(merged)
-    volume.commit()
+    merged = _merge(base, job["checkpoint"], ROOT / "ink2tex" / "merged" / Path(job["checkpoint"]).name)
     return {"meta": {"checkpoint": job["checkpoint"], "merged_dir": str(merged)}, "outputs": outputs}
 
 
-def _upload_train(data_dir: str) -> str:
+def _upload_train(data_dir: str, subset: str = "pilot", key: str = "data") -> str:
     from ink2tex.pilot_data import file_sha256  # noqa: PLC0415
 
-    source = Path(data_dir) / "pilot" / "train.jsonl"
+    source = Path(data_dir) / subset / "train.jsonl"
     with volume.batch_upload(force=True) as upload:
-        upload.put_file(str(source), "/ink2tex/data/train.jsonl")
+        upload.put_file(str(source), f"/ink2tex/{key}/train.jsonl")
     return file_sha256(source)
 
 
@@ -443,3 +458,88 @@ def eval_check(data: str, adapter: str, seeds: str = "1,2,3") -> None:
     directory.mkdir(parents=True, exist_ok=True)
     (directory / "reports.json").write_text(json.dumps(reports, indent=2), encoding="utf-8")
     os.write(1, json.dumps({k: v["overall"] for k, v in reports.items()}, indent=2).encode() + b"\n")
+
+
+@app.function(image=halo_image, gpu="H100", volumes={"/mnt/halo": volume}, timeout=2 * 3600)
+def run_predict(payload: bytes) -> dict:
+    """Greedy predictions for each ``(name, adapter, items)`` run, kept under outputs/<stage>/ on the volume."""
+    job = json.loads(payload)
+    _prepare_scratch()
+    base = _base_dir()
+    outputs = {
+        run["name"]: _predictions(job["stage"], run["name"], base, run["adapter"], run["items"]) for run in job["runs"]
+    }
+    return {"meta": {"runs": [{"name": r["name"], "adapter": r["adapter"]} for r in job["runs"]]}, "outputs": outputs}
+
+
+@app.local_entrypoint()
+def stage_c_full(data: str, name: str = "sft-full-r64", epochs: int = 2) -> None:
+    """v2: the same recipe on full/train.jsonl; validation predictions on the pilot and full validation files."""
+    from ink2tex.pilot_data import prompt_items, read_split  # noqa: PLC0415
+
+    train, _ = read_split(data, "train", "full")
+    items = prompt_items(read_split(data, "validation")[0]) + prompt_items(read_split(data, "validation", "full")[0])
+    payload = {"name": name, "train_rows": len(train), "validation": items, "data_key": "data-full", "epochs": epochs}
+    sha = _upload_train(data, "full", "data-full")
+    _save(f"stage-c-{name}", run_stage_c.remote(json.dumps(payload).encode()), {"train_sha256": sha})
+
+
+@app.local_entrypoint()
+def final_test_full(
+    data: str, checkpoint: str, pilot_checkpoint: str = "/mnt/halo/checkpoints/sft-r64/checkpoint-945"
+):
+    """v2 test, once, after ink2tex/runs/freeze-full.json: the v2 adapter on the pilot and full test files, and the
+    pilot adapter on the full test file for comparison."""
+    from ink2tex.pilot_data import prompt_items, read_split  # noqa: PLC0415
+
+    if not Path("ink2tex/runs/freeze-full.json").exists():
+        raise SystemExit("ink2tex/runs/freeze-full.json is missing: freeze the v2 selection before its test")
+    pilot = prompt_items(read_split(data, "test")[0])
+    full = prompt_items(read_split(data, "test", "full")[0])
+    runs = [
+        {"name": "full.pilot_test", "adapter": checkpoint, "items": pilot},
+        {"name": "full.full_test", "adapter": checkpoint, "items": full},
+        {"name": "pilot.full_test", "adapter": pilot_checkpoint, "items": full},
+    ]
+    _save("final-test-full", run_predict.remote(json.dumps({"stage": "final-test-full", "runs": runs}).encode()), {})
+
+
+@app.function(image=halo_image, gpu="H100", volumes={"/mnt/halo": volume}, timeout=2 * 3600)
+def run_continue(payload: bytes) -> dict:
+    """A new LoRA on ``start`` merged into the base: the run begins exactly at the start adapter's behaviour. Then
+    validation predictions from it."""
+    job = json.loads(payload)
+    _prepare_scratch()
+    merged = str(_merge(_base_dir(), job["start"], ROOT / "ink2tex" / "merged" / job["start_name"]))
+    rows_file = str(ROOT / "ink2tex" / job["data_key"] / "train.jsonl")
+    meta = {"start": job["start"], "merged_start": merged}
+    meta["sft"] = _sft(
+        job["name"], merged, rows_file=rows_file, total_rows=job["train_rows"], epochs=1, lr=job["learning_rate"]
+    )
+    adapter = meta["sft"]["checkpoints"][-1]
+    stage = f"stage-c-{job['name']}"
+    outputs = {"validation": _predictions(stage, "validation", merged, adapter, job["validation"])}
+    return {"meta": meta, "outputs": outputs}
+
+
+@app.local_entrypoint()
+def continue_operators(
+    data: str, rows: str, start: str, start_name: str, name: str = "ops-continue", learning_rate: float = 5e-5
+) -> None:
+    """The operators kit's step 3: one epoch at half the peak rate on ``rows`` (a chat JSONL), from ``start``."""
+    from ink2tex.pilot_data import file_sha256, prompt_items, read_split  # noqa: PLC0415
+
+    items = prompt_items(read_split(data, "validation")[0]) + prompt_items(read_split(data, "validation", "full")[0])
+    with volume.batch_upload(force=True) as upload:
+        upload.put_file(rows, "/ink2tex/data-ops/train.jsonl")
+    total = len(Path(rows).read_text(encoding="utf-8").splitlines())
+    payload = {
+        "name": name,
+        "start": start,
+        "start_name": start_name,
+        "data_key": "data-ops",
+        "train_rows": total,
+        "learning_rate": learning_rate,
+        "validation": items,
+    }
+    _save(f"stage-c-{name}", run_continue.remote(json.dumps(payload).encode()), {"train_sha256": file_sha256(rows)})

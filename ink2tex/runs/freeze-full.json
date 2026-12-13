@@ -1,0 +1,14 @@
+{
+  "model": "nvidia/Nemotron-Mini-4B-Instruct@791833e92ebddb0bc2c1007f6d2b6764f886a2ae",
+  "adapter": "/mnt/halo/checkpoints/sft-full-r64/checkpoint-2284",
+  "selected_on": "validation only: pilot validation 0.980 exact (v1 0.950), full symbol validation 1.000; epoch 2 of 2",
+  "prompt": "dataset system prompt, zero-shot",
+  "decoding": "greedy, max_new_tokens 32, stop </s> and <extra_id_1>",
+  "scorer": "ink2tex/latex_eval.py (by_layout lists extra layouts; output identical on the pilot)",
+  "test_files": {
+    "pilot/test.jsonl": "a455229546adffe28b89b7a3181eb246f8b4abe6a8028655cac9deabb49160f9",
+    "full/test.jsonl": "41180b3efdbe5c2baac73062f18e4cee985009e575a627c5345e75b4a7f66dcc"
+  },
+  "note": "pilot test was already opened for v1 (runs/freeze.json); v2 made no decision on it. full/test is unopened.",
+  "test_opened": true
+}
